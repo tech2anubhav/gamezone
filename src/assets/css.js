@@ -1,0 +1,351 @@
+import { alpha, makeStyles } from "@material-ui/core/styles";
+
+const useStyles = makeStyles((theme) => ({
+  grow: {
+    flexGrow: 1,
+  },
+  root: {
+    backgroundColor: theme.palette.background.paper,
+    width: "100%",
+  },
+  gridContent: {
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    width: 150,
+  },
+  menuButton: {
+    marginRight: theme.spacing(2),
+  },
+  title: {
+    display: "none",
+    [theme.breakpoints.up("sm")]: {
+      display: "block",
+    },
+  },
+  search: {
+    position: "relative",
+    borderRadius: theme.shape.borderRadius,
+    backgroundColor: alpha(theme.palette.common.white, 0.15),
+    "&:hover": {
+      backgroundColor: alpha(theme.palette.common.white, 0.25),
+    },
+    marginRight: theme.spacing(2),
+    marginLeft: 0,
+    width: "100%",
+    [theme.breakpoints.up("sm")]: {
+      marginLeft: theme.spacing(3),
+      width: "auto",
+    },
+  },
+  searchIcon: {
+    padding: theme.spacing(0, 2),
+    height: "100%",
+    position: "absolute",
+    pointerEvents: "none",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  inputRoot: {
+    color: "inherit",
+  },
+  inputInput: {
+    padding: theme.spacing(1, 1, 1, 0),
+    // vertical padding + font size from searchIcon
+    paddingLeft: `calc(1em + ${theme.spacing(4)}px)`,
+    transition: theme.transitions.create("width"),
+    width: "100%",
+    [theme.breakpoints.up("md")]: {
+      width: "20ch",
+    },
+  },
+  sectionDesktop: {
+    display: "none",
+    [theme.breakpoints.up("md")]: {
+      display: "flex",
+    },
+  },
+  sectionMobile: {
+    display: "flex",
+    [theme.breakpoints.up("md")]: {
+      display: "none",
+    },
+  },
+  secAppbarDesktop: {
+    background: "#457b9d",
+    overflow: "hidden",
+    display: "none",
+    [theme.breakpoints.up("md")]: {
+      display: "flex",
+    },
+    borderTop: "5px solid #151b39",
+    borderBottom: "5px solid #151b39",
+  },
+  secAppbarMobile: {
+    background: "#151b39",
+    position: "absolute",
+    zIndex: 1,
+    display: "flex",
+    [theme.breakpoints.up("md")]: {
+      display: "none",
+    },
+    overflow: "hidden",
+  },
+  button: {
+    color: "#FFF",
+    width: 160,
+  },
+  paperStyles: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    justifyContent: "center",
+    padding: 10,
+    width: 350,
+    height: 200,
+    margin: 10,
+    borderTopLeftRadius: 30,
+    borderBottomRightRadius: 30,
+  },
+  paper: {
+    padding: theme.spacing(2),
+    textAlign: "center",
+    color: theme.palette.text.secondary,
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+  imageView: {
+    width: 160,
+    height: 133,
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    padding: 10,
+    margin: 2,
+    cursor: "pointer",
+
+    "&:hover": {
+      transform: "scale(1.25)",
+      transition: "all 0.5s ease 0s",
+    },
+  },
+  textStyles: {
+    fontSize: 24,
+    color: "#636e72",
+    fontWeight: 700,
+    display: "flex",
+    letterSpacing: 1,
+    marginTop: 20,
+    justifyContent: "center",
+  },
+
+  textStyles2: {
+    color: "#151b39",
+    display: "flex",
+    fontSize: 15,
+    fontFamily: 'Georgia,Times,"Times New Roman", serif',
+    justifyContent: "center",
+  },
+  root2: {
+    flexGrow: 1,
+    background: "#e63946",
+    padding: 5,
+  },
+
+  userData: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+
+  gridContent2: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    flexDirection: "column",
+  },
+  rootFooter: {
+    flexGrow: 1,
+  },
+  gridContentFooter: {
+    display: "flex",
+    background: "rgb(69, 123, 157)",
+  },
+  heading: {
+    fontSize: 14,
+    color: "ivory",
+    fontWeight: "bold",
+  },
+  divider: {
+    background: "#fff",
+  },
+  contentLink: {
+    fontSize: 14,
+    color: "#FFF",
+    marginTop: 10,
+    "&:hover": {
+      color: "brown",
+      cursor: "pointer",
+      transform: "scale(1.25)",
+      transition: "all 0.5s ease 0s",
+    },
+  },
+  activityHeading: {
+    color: "#32aeb1",
+    display: "flex",
+    fontSize: 20,
+    fontFamily: 'Georgia,Times,"Times New Roman", serif',
+    justifyContent: "left",
+  },
+  textField: {
+    marginLeft: theme.spacing(1),
+    marginRight: theme.spacing(1),
+    maxWidth: 250,
+  },
+  paperstyle: {
+    justifyContent: "flex-start",
+    display: "flex",
+    borderRadius: 10,
+    flexDirection: "column",
+    padding: 10,
+    margin: 10,
+    alignItems: "center",
+  },
+
+  imageview: {
+    width: 160,
+    height: 160,
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    padding: 10,
+    margin: 2,
+    cursor: "pointer",
+
+    "&:hover": {
+      transform: "scale(1.25)",
+      transition: "all 0.5s ease 0s",
+    },
+  },
+
+  tsBtn: {
+    background: "#FFF",
+    fontSize: 14,
+    fontFamily: "fantasy",
+    margin: 5,
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    border: "2px solid rgb(69, 123, 157)",
+    borderRadius: 5,
+    height: 30,
+    width: 110,
+    cursor: "pointer",
+  },
+  tsBtnActive: {
+    background: "rgb(69, 123, 157)",
+    color: "#FFF",
+    fontSize: 14,
+    fontFamily: "fantasy",
+    fontWeight: "bold",
+    margin: 5,
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    border: "2px solid rgb(69, 123, 157)",
+    borderRadius: 5,
+    height: 30,
+    width: 110,
+    cursor: "pointer",
+  },
+  tsBtnDisabled: {
+    margin: 5,
+    display: "flex",
+    fontSize: 14,
+    fontFamily: "fantasy",
+    justifyContent: "center",
+    alignItems: "center",
+    border: "2px solid rgb(69, 123, 157)",
+    borderRadius: 5,
+    height: 30,
+    width: 110,
+  },
+  defaultAddress: {},
+  address: {
+    color: "#FFF",
+    background: "rgb(69, 123, 157)",
+  },
+
+  editBtnHover: {
+    border: "2px solid rgb(69, 123, 157)",
+    background: "#FFF",
+    color: "rgb(69, 123, 157)",
+    fontWeight: "bold",
+    borderRadius: 15,
+    width: 80,
+    height: 30,
+    "&:hover": {
+      color: "#FFF",
+      background: "rgb(69, 123, 157)",
+      // transform: 'scale(1.25)',
+      // transition: 'all 0.5s ease 0s',
+    },
+  },
+
+  durationSelect: {
+    cursor: "pointer",
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "center",
+    alignItems: "center",
+    width: 100,
+    height: 30,
+    padding: 10,
+    color: "#FFF",
+    margin: 10,
+    borderRadius: 12,
+  },
+
+  payment_det_heading: {
+    fontWeight: 400,
+    color: "dimgrey",
+  },
+
+  cartAmount: {
+    fontWeight: 400,
+    display: "flex",
+    justifyContent: "flex-end",
+    alignItems: "center",
+  },
+
+  payment_det_divider: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    height: 20,
+    padding: 10,
+    borderBottom: "1px solid rgba(0, 0, 0, 0.12)",
+  },
+
+  payment_det: {
+    display: "flex",
+    flexDirection: "column",
+    fontSize: 18,
+    letterSpacing: 2,
+    fontWeight: "bold",
+    marginTop: 10,
+    marginBottom: 10,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+
+  cartItems: {
+    marginTop: 10,
+    display: "flex",
+    borderBottom: "1px solid rgba(0, 0, 0, 0.12)",
+  },
+}));
+
+export default useStyles;

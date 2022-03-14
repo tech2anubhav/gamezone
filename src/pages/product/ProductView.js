@@ -1,0 +1,317 @@
+import React, { useEffect, useRef, useState } from "react";
+import Grid from "@material-ui/core/Grid";
+import { getData, postData, serverURL } from "../../config/index";
+import renderHTML from "react-render-html";
+import { Tab, TabList, TabPanel, Tabs } from "react-tabs";
+import ArrowBackIosIcon from "@material-ui/icons/ArrowBackIos";
+import ArrowForwardIosIcon from "@material-ui/icons/ArrowForwardIos";
+import { useDispatch, useSelector } from "react-redux";
+import "react-tabs/style/react-tabs.css";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+import Slider from "react-slick";
+import { ProductSlider } from "../../component/ProductSlider";
+import { getProduct } from "../../redux/action/productAction";
+import ProductViewRent from "./ProductViewRent";
+import ProductViewPlay from "./ProductViewPlay";
+
+export default function ProductView(props) {
+  let consoleSlider = useRef();
+  let settings = {
+    dots: false,
+    infinite: true,
+    arrows: false,
+    speed: 1000,
+    slidesToShow: 4,
+    slidesToScroll: 1,
+    autoplaySpeed: 2000,
+  };
+
+  const productID = props.match.params.productID;
+  const productType = props.match.params.productType;
+  const productName = props.match.params.productName;
+
+  const product = useSelector((state) => state?.product?.data);
+
+  const [mode, setMode] = useState(localStorage.getItem("mode"));
+  const [startDate, setStartDate] = useState(getCurrentDate());
+  const [documents, setDocuments] = useState("");
+  const [tc, setTc] = useState("");
+  const [productPictures, setProductPictures] = useState([]);
+  const [getImage, setImage] = useState("");
+
+  useEffect(() => {
+    console.log("mode-------->", localStorage.getItem("mode"));
+    // eslint-disable-next-line
+  }, [JSON.parse(localStorage.getItem("mode"))]);
+
+  let dispatch = useDispatch();
+
+  function getCurrentDate() {
+    let d = new Date();
+    let dd = d.getDate();
+    if (dd <= 9) {
+      dd = "0" + dd;
+    }
+
+    let mm = d.getMonth() + 1;
+    if (mm <= 9) {
+      mm = "0" + mm;
+    }
+
+    let cd = d.getFullYear() + "-" + mm + "-" + dd;
+
+    return cd;
+  }
+
+  const fetchDocuments = async () => {
+    let result = await postData("document/displayall");
+    setDocuments(result[0].documents);
+  };
+
+  const fetchTC = async () => {
+    let result = await getData("terms/displayall");
+    setTc(result[0].conditioned);
+  };
+
+  const fetchProductPictures = async () => {
+    let result = [];
+    result = await postData(`${productType}picture/displaypic`, {
+      id: productID,
+    });
+
+    setProductPictures(result);
+  };
+
+  useEffect(() => {
+    let body = {};
+    if (productType === "accessory") body = { accessoryid: productID };
+    else if (productType === "game") body = { gameid: productID };
+    else body = { subcategoryid: productID };
+
+    dispatch(getProduct(body));
+
+    !documents && fetchDocuments();
+    !tc && fetchTC();
+    fetchProductPictures();
+    window.scrollTo(0, 0);
+    // eslint-disable-next-line
+  }, [productID]);
+
+  useEffect(() => {
+    product && setImage(product.picture);
+  }, [product]);
+  ////////////////////tabs///////////////////
+
+  const showTabs = () => (
+    <Tabs>
+      <TabList style={{ display: "flex" }}>
+        <Tab
+          style={{
+            fontWeight: "bold",
+            fontSize: 20,
+            letterSpacing: 1,
+          }}
+        >
+          Description
+        </Tab>
+        <Tab style={{ fontWeight: "bold", fontSize: 20, letterSpacing: 1 }}>
+          Terms & Condition
+        </Tab>
+        <Tab style={{ fontWeight: "bold", fontSize: 20, letterSpacing: 1 }}>
+          Documents
+        </Tab>
+      </TabList>
+
+      <TabPanel>
+        <h2>{product?.description}</h2>
+      </TabPanel>
+      <TabPanel>
+        <div>{renderHTML(tc)}</div>
+      </TabPanel>
+      <TabPanel>
+        <div>{renderHTML(documents)}</div>
+      </TabPanel>
+    </Tabs>
+  );
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+  const showProductPictures = () => {
+    let arr = [];
+    arr[0] = (
+      <div
+        style={{
+          padding: 10,
+          display: "flex",
+          justifyContent: "center",
+          alignContent: "center",
+        }}
+        onMouseEnter={() => setImage(product?.picture)}
+      >
+        <img
+          alt={""}
+          src={`${serverURL}/images/${product?.picture}`}
+          width={56}
+          height={56}
+        />
+      </div>
+    );
+    // eslint-disable-next-line
+    productPictures?.forEach(function (product, index) {
+      arr[index + 1] = (
+        <div
+          style={{
+            padding: 10,
+            display: "flex",
+            justifyContent: "center",
+            alignContent: "center",
+          }}
+          onMouseEnter={() => setImage(product?.picture)}
+        >
+          <img
+            alt={""}
+            src={`${serverURL}/images/${product?.picture}`}
+            width={56}
+            height={56}
+          />
+        </div>
+      );
+    });
+    return arr;
+  };
+
+  const handleNext = () => {
+    consoleSlider.current.slickNext();
+  };
+
+  const handleBack = () => {
+    consoleSlider.current.slickPrev();
+  };
+
+  return (
+    <div style={{ overflow: "hidden", padding: 20 }}>
+      <Grid container spacing={1}>
+        <Grid product xs={12} sm={6}>
+          <div
+            style={{
+              padding: 15,
+              display: "flex",
+              justifyContent: "center",
+              alignProducts: "center",
+            }}
+          >
+            <img
+              alt={""}
+              src={`${serverURL}/images/${getImage}`}
+              width="300"
+              height="300"
+            />
+          </div>
+
+          {productPictures?.length < 4 ? (
+            <div
+              style={{
+                marginBottom: 20,
+                display: "flex",
+                justifyContent: "center",
+                alignProducts: "center",
+              }}
+            >
+              <div
+                style={{
+                  width: "50%",
+                  marginBottom: 20,
+                  display: "flex",
+                  justifyContent: "center",
+                  alignProducts: "center",
+                }}
+              >
+                {showProductPictures()}
+              </div>
+            </div>
+          ) : (
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                alignProducts: "center",
+              }}
+            >
+              <div style={{ marginLeft: 10, fontSize: "small" }}>
+                <ArrowBackIosIcon onClick={() => handleBack()} />
+              </div>
+              <div
+                style={{
+                  padding: "30px 10px",
+                  display: "flex",
+                  justifyContent: "center",
+                  alignProducts: "center",
+                }}
+              >
+                <div style={{ width: 350 }}>
+                  <Slider {...settings} ref={consoleSlider}>
+                    {showProductPictures()}
+                  </Slider>
+                </div>
+              </div>
+              <div style={{ marginRight: 10, fontSize: "small" }}>
+                <ArrowForwardIosIcon onClick={() => handleNext()} />
+              </div>
+            </div>
+          )}
+        </Grid>
+        <Grid product xs={12} sm={6}>
+          <div
+            style={{
+              padding: 10,
+              fontSize: 20,
+              fontWeight: "bold",
+              letterSpacing: 1,
+            }}
+          >
+            {product?.gamename} {product?.subcategoryname}{" "}
+            {product?.accessoryname}
+          </div>
+
+          <div style={{ fontSize: 16, padding: 10 }}>
+            Price : <s>&#8377;{product?.rentamt}</s>{" "}
+            <span style={{ color: "green" }}>
+              <b>&#8377; {product?.offer}</b>
+            </span>
+          </div>
+
+          <div style={{ padding: 10 }}>
+            Availability : {product?.stock - product?.rented} in Stock
+          </div>
+
+          {mode === "rent" ? (
+            <ProductViewRent
+              product={product}
+              productName={productName}
+              startDate={startDate}
+              setStartDate={setStartDate}
+            />
+          ) : (
+            <ProductViewPlay
+              product={product}
+              productName={productName}
+              startDate={startDate}
+              setStartDate={setStartDate}
+            />
+          )}
+        </Grid>
+      </Grid>
+      <div style={{ display: "flex", flexDirection: "column" }}>
+        <ProductSlider
+          type={
+            productType === "accessory"
+              ? "ACCESSORIES"
+              : productType.toUpperCase() + "S"
+          }
+        />
+      </div>
+
+      <div style={{ width: "100%", marginTop: 50 }}>{showTabs()}</div>
+    </div>
+  );
+}
