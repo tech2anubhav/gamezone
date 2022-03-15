@@ -10,7 +10,7 @@ import Menu from "@material-ui/core/Menu";
 import MenuIcon from "@material-ui/icons/Menu";
 import SearchIcon from "@material-ui/icons/Search";
 import MoreIcon from "@material-ui/icons/MoreVert";
-import { getData, postData, serverURL } from "../config/index";
+import { postData, serverURL } from "../config/index";
 import { NavigateNext, ShoppingCart } from "@material-ui/icons";
 import { useDispatch, useSelector } from "react-redux";
 import CloseIcon from "@material-ui/icons/Close";
@@ -23,7 +23,6 @@ import Paper from "@material-ui/core/Paper";
 import Popper from "@material-ui/core/Popper";
 import clsx from "clsx";
 import Drawer from "@material-ui/core/Drawer";
-import Divider from "@material-ui/core/Divider";
 import { Grid } from "@material-ui/core";
 import Avatar from "@material-ui/core/Avatar";
 import { getCategories } from "../redux/action/categoryAction";
@@ -31,9 +30,8 @@ import { getSubcategories } from "../redux/action/subcategoryAction";
 import { getGames } from "../redux/action/gameAction";
 import { getAccessories } from "../redux/action/accessoryAction";
 import Cart from "./basket/cart";
-import { cartActionType } from "../redux/constant/cartActionType";
 import { toast } from "react-toastify";
-import { useHistory } from "react-router";
+import { useHistory } from "react-router-dom";
 
 const useStyle = makeStyles((theme) => ({
   grow: {
@@ -152,18 +150,12 @@ const useStyle = makeStyles((theme) => ({
 }));
 
 export default function Header(props) {
-  const [anchorEl2, setAnchorEl2] = React.useState(null);
-
+  const [anchorEl2, setAnchorEl2] = useState(null);
   const categories = useSelector((state) => state?.categories?.data);
   const consoles = useSelector((state) => state.subcategories?.data);
   const games = useSelector((state) => state?.games?.data);
   const accessories = useSelector((state) => state?.accessories?.data);
   const cartItems = useSelector((state) => state?.cart?.items);
-
-  const history = useHistory();
-
-  // const productID = props.match.params.productID;
-  // const productType = props.match.params.productType;
 
   const open2 = Boolean(anchorEl2);
 
@@ -171,6 +163,8 @@ export default function Header(props) {
     fetchAllSubCategoryByCategory(cid, cname).then((r) => 0);
     setAnchorEl2(event.currentTarget);
   };
+
+  const history = useHistory();
 
   const handleClose2 = () => {
     setAnchorEl2(null);
@@ -183,10 +177,6 @@ export default function Header(props) {
   const isMobileMenuOpen = Boolean(mobileMoreAnchorEl);
   const [anchorMEl, setAnchorMEl] = React.useState(null);
   const [placement, setPlacement] = React.useState();
-  const [listCategory, setListCategory] = useState([]);
-  const [listGame, setListGame] = useState([]);
-  const [listAccessory, setListAccessory] = useState([]);
-  const [listSubCategory, setListSubCategory] = useState([]);
   const [listGameBC, setListGameBC] = useState([]);
   const [listAccessoryBC, setListAccessoryBC] = useState([]);
   const [listSubCategoryBC, setListSubCategoryBC] = useState([]);
@@ -200,7 +190,7 @@ export default function Header(props) {
   const [open, setOpen] = useState(false);
   const [changeColor, setChangeColor] = useState(false);
   const [changeColor2, setChangeColor2] = useState(false);
-  const [mode, setMode] = useState(localStorage.getItem("mode") || "rent");
+  const [mode, setMode] = useState(props.mode);
 
   const [state, setState] = useState({
     left: false,
@@ -208,22 +198,6 @@ export default function Header(props) {
     top: false,
     bottom: false,
   });
-
-  let set = {
-    dots: false,
-    spacing: 4,
-    responsive: [
-      {
-        breakpoint: 300,
-        settings: {
-          centerMode: true,
-          display: "flex",
-          width: 300,
-          flexDirection: "column",
-        },
-      },
-    ],
-  };
 
   let dispatch = useDispatch();
   let keys = 0;
@@ -390,12 +364,6 @@ export default function Header(props) {
   };
 
   const showCategoryData = () => {
-    let itemList =
-      product === "Consoles"
-        ? consoles
-        : product === "Games"
-        ? listGame
-        : listAccessory;
     return (
       product === "Consoles"
         ? listSubCategoryBC
@@ -410,7 +378,7 @@ export default function Header(props) {
           ? item.gamename
           : item.accessoryname;
       return (
-        <div style={{ width: "100%" }}>
+        <div style={{ width: "100%" }} key={index}>
           <div
             style={{
               marginLeft: 20,
@@ -436,29 +404,13 @@ export default function Header(props) {
     });
   };
 
-  const showSubCategory2 = () => {
-    return consoles?.map((item, index) => {
-      return (
-        <div>
-          <MenuItem>{item.subcategoryname}</MenuItem>
-        </div>
-      );
-    });
-  };
-
   useEffect(() => {
-    checkMode();
     !categories && dispatch(getCategories());
     !consoles && dispatch(getSubcategories());
     !games && dispatch(getGames());
     !accessories && dispatch(getAccessories());
+    // eslint-disable-next-line
   }, []);
-
-  const checkMode = () => {
-    if (!localStorage.getItem("mode")) {
-      turnRentOn();
-    }
-  };
 
   const menuCategory = () => {
     return categories?.map((item, index) => {
@@ -527,7 +479,9 @@ export default function Header(props) {
             }}
             style={{ marginTop: 52 }}
           >
-            {showSubCategory2()}
+            {consoles?.map((item, index) => (
+              <MenuItem key={index}>{item.subcategoryname}</MenuItem>
+            ))}
           </Menu>
         </div>
       );
@@ -545,11 +499,8 @@ export default function Header(props) {
   };
 
   const turnPlayOn = () => {
-    if (
-      window.location.pathname.includes("/productview") &&
-      !window.location.pathname.includes("/game")
-    )
-      toast.warn("select a game to play");
+    const pathname = window.location.pathname;
+    if (pathname.includes("/console")) toast.warn("select a game to play");
     else if (localStorage.getItem("mode") === "rent") {
       localStorage.setItem("mode", "play");
       setMode("play");
@@ -602,35 +553,30 @@ export default function Header(props) {
       return;
     }
 
-    const largest = Math.max(
-      listSubCategory.length,
-      listAccessory.length,
-      listGame.length
-    );
+    const largest = Math.max(consoles.length, accessories.length, games.length);
 
     for (let i = 0, j = 0; i < largest; i++) {
       if (
-        i < listSubCategory.length &&
-        listSubCategory[i].subcategoryname.toUpperCase().includes(input)
+        i < consoles.length &&
+        consoles[i].subcategoryname.toUpperCase().includes(input)
       )
-        match[j++] = listSubCategory[i].subcategoryname;
+        match[j++] = consoles[i].subcategoryname;
       else if (
-        i < listAccessory.length &&
-        listAccessory[i].accessoryname.toUpperCase().includes(input)
+        i < accessories.length &&
+        accessories[i].accessoryname.toUpperCase().includes(input)
       )
-        match[j++] = listAccessory[i].accessoryname;
+        match[j++] = accessories[i].accessoryname;
       else if (
-        i < listGame.length &&
-        listGame[i].gamename.toUpperCase().includes(input)
+        i < games.length &&
+        games[i].gamename.toUpperCase().includes(input)
       )
-        match[j++] = listGame[i].gamename;
+        match[j++] = games[i].gamename;
     }
     setMyOptions(match);
   };
 
   const openDrawer = () => {
     setDrawer(!drawer);
-    props.sendData();
   };
 
   const playButton = (view) => {
@@ -758,12 +704,12 @@ export default function Header(props) {
       {!userData.mobileno ? (
         <MenuItem
           onClick={() =>
-            props.history.push(
+            history.push(
               { pathname: "/user_sign_in" },
               {
                 page: getCurrentUrl(),
-                item: props.item,
-                listItem: props.listItem,
+                item: {},
+                listItem: {},
               }
             )
           }
@@ -859,7 +805,7 @@ export default function Header(props) {
             </IconButton>
           </div>
           <div style={{ marginRight: 30, cursor: "pointer" }}>
-            <h3 onClick={() => props.history.push({ pathname: "/home" })}>
+            <h3 onClick={() => history.push({ pathname: "/home" })}>
               GameZone
             </h3>
           </div>

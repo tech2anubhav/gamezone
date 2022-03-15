@@ -1,12 +1,17 @@
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import Delete from "@material-ui/icons/Delete";
 import { serverURL } from "../../config";
-import { Button, Divider } from "@material-ui/core";
+import { Button } from "@material-ui/core";
 import useStyles from "../../assets/css";
 import { ShoppingCartOutlined } from "@material-ui/icons";
+import { removeFromCart } from "../../redux/action/cartAction";
+import { changeItem } from "../Common";
+import { useHistory } from "react-router-dom";
 
 const Cart = () => {
   const classes = useStyles();
+  const dispatch = useDispatch();
+  const history = useHistory();
   const { items } = useSelector((state) => state?.cart);
 
   const totalAmt = () => {
@@ -17,7 +22,7 @@ const Cart = () => {
           ? items[i].product.offer
           : items[i].product.rentamt) *
         items[i].duration *
-        items[i].cart_quantity;
+        (items[i].player ? items[i].player : items[i].cart_quantity);
     }
     return amt;
   };
@@ -28,7 +33,7 @@ const Cart = () => {
       saving +=
         (items[i].product.rentamt - items[i].product.offer) *
         items[i].duration *
-        items[i].cart_quantity;
+        (items[i].player ? items[i].player : items[i].cart_quantity);
     }
     return saving;
   };
@@ -37,7 +42,9 @@ const Cart = () => {
     let price = 0;
     for (let i = 0; i < items?.length; i++) {
       price +=
-        items[i].product.rentamt * items[i].duration * items[i].cart_quantity;
+        items[i].product.rentamt *
+        items[i].duration *
+        (items[i].player ? items[i].player : items[i].cart_quantity);
     }
     return price;
   };
@@ -64,10 +71,17 @@ const Cart = () => {
         </div>
 
         <div className={classes.payment_det_divider}>
-          <div className={classes.payment_det_heading}>Product Discount</div>
+          <div className={classes.payment_det_disc_heading}>
+            Product Discount
+          </div>
           <div className={classes.cartAmount}>
             <div style={{ width: 15 }}>&#8377;</div>{" "}
-            <div style={{ width: 40, textAlign: "right" }}>{totalSaving()}</div>
+            <div
+              className={classes.payment_det_disc_heading}
+              style={{ width: 40, textAlign: "right" }}
+            >
+              {totalSaving()}
+            </div>
           </div>
         </div>
 
@@ -80,10 +94,20 @@ const Cart = () => {
         </div>
 
         <div className={classes.payment_det_divider}>
-          <div className={classes.payment_det_heading}>Total Amount</div>
+          <div
+            className={classes.payment_det_total_heading}
+            style={{ fontWeight: 700 }}
+          >
+            Total Amount
+          </div>
           <div className={classes.cartAmount}>
             <div style={{ width: 15 }}>&#8377;</div>{" "}
-            <div style={{ width: 40, textAlign: "right" }}>{totalAmt()}</div>
+            <div
+              className={classes.payment_det_total_heading}
+              style={{ width: 40, textAlign: "right" }}
+            >
+              {totalAmt()}
+            </div>
           </div>
         </div>
 
@@ -110,7 +134,7 @@ const Cart = () => {
     return items?.map((item, index) => {
       const itemName = item.cart_item_id.substring(
         0,
-        item.cart_item_id.indexOf(" - on")
+        item.cart_item_id.indexOf(" - ")
       );
       return (
         <div key={index} className={classes.cartItems}>
@@ -123,9 +147,10 @@ const Cart = () => {
               }}
             >
               <img
-                alt={""}
+                alt={itemName}
                 src={`${serverURL}/images/${item.product.picture}`}
-                width="120"
+                width={120}
+                onClick={() => changeItem(item, history)}
               />
             </div>
             <div
@@ -154,7 +179,7 @@ const Cart = () => {
                 <b>&#8377; {item.product.rentamt - item.product.offer}</b>
               </div>
               <div style={{ fontSize: 12 }}>
-                {item.cart_quantity +
+                {(item.player ? item.player : item.cart_quantity) +
                   (item.cart_item_id.includes(" - to play") ? "p " : "u ")}
                 <b>x</b>{" "}
                 {item.duration +
@@ -185,14 +210,15 @@ const Cart = () => {
                 {(item.product.offer
                   ? item.product.offer
                   : item.product.rentamt) *
-                  item.cart_quantity *
+                  (item.player ? item.player : item.cart_quantity) *
                   item.duration}
               </div>
             </div>
 
-            <div>
-              <Delete style={{ fontSize: 20, color: "red" }} />
-            </div>
+            <Delete
+              style={{ fontSize: 20, color: "red", cursor: "pointer" }}
+              onClick={() => dispatch(removeFromCart(item.cart_item_id))}
+            />
           </div>
         </div>
       );

@@ -1,5 +1,5 @@
 import { Divider, Paper } from "@material-ui/core";
-import React, { useState } from "react";
+import React from "react";
 import { useSelector } from "react-redux";
 import { useHistory } from "react-router";
 import useStyles from "../assets/css";
@@ -19,15 +19,7 @@ export const ProductSlider = ({ type }) => {
   // const gameLoading = useSelector((state) => state?.games?.loading);
   // const accessoryLoading = useSelector((state) => state?.accessories?.loading);
 
-  let cart = useSelector((state) => state.cart);
-
   const history = useHistory();
-
-  const [rent, setRent] = useState(
-    localStorage.getItem("rent")
-      ? JSON.parse(localStorage.getItem("rent"))
-      : true
-  );
 
   const getItem =
     type === "CONSOLES" ? consoles : type === "GAMES" ? games : accessories;
@@ -51,7 +43,7 @@ export const ProductSlider = ({ type }) => {
             margin: 5,
           }}
           key={index}
-          onClick={() => changeItem(item, cart, history)}
+          onClick={() => changeItem(item, history)}
         >
           <Paper elevation={3} className={classes.paperstyle}>
             <div

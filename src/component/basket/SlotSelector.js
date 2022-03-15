@@ -1,92 +1,57 @@
-import React, { useEffect, useState } from "react";
+import React, { useState, useEffect } from "react";
 import Grid from "@material-ui/core/Grid";
 import useStyles from "../../assets/css";
 import Button from "@material-ui/core/Button";
+import { totalSlots } from "../../constant/defaultValues";
+import { removeFromCart } from "../../redux/action/cartAction";
+import { useDispatch, useSelector } from "react-redux";
 
 export default function SlotSelector(props) {
+  const { onChange, product, productName, slots } = props;
+  const cartItems = useSelector((state) => state?.cart?.items);
+
   const classes = useStyles();
-  const totalSlots = [
-    "10AM - 11AM",
-    "11AM - 12PM",
-    "12PM - 01PM",
-    "01PM - 02PM",
-    "02PM - 03PM",
-    "03PM - 04PM",
-    "04PM - 05PM",
-    "05PM - 06PM",
-    "06PM - 07PM",
-    "07PM - 08PM",
-  ];
-  const [item, setItem] = useState(props.product);
-  const [timeSlot, setTimeSlot] = useState([]);
-  const [value, setValue] = useState(props.value);
+  const dispatch = useDispatch();
 
-  const selectSlot = (id) => {
-    if (document.getElementById(id).className === classes.tsBtn) {
-      document.getElementById(id).className = classes.tsBtnActive;
-      timeSlot.push(document.getElementById(id).innerText);
+  const [selectedSlots, setSelectedSlots] = useState(slots);
 
-      props.selectSlot(document.getElementById(id).innerText, "push");
-      let c = value + 1;
-      setValue(c);
-      props.onChange(c);
-    } else {
-      document.getElementById(id).className = classes.tsBtn;
-      let index = timeSlot.indexOf(document.getElementById(id).innerText);
-      if (index !== -1) {
-        timeSlot.splice(index, 1);
-      }
-      props.selectSlot(document.getElementById(id).innerText, "pop");
-      let c = value - 1;
-      if (c >= 0) {
-        setValue(c);
-        props.onChange(c);
-      }
-    }
+  useEffect(() => {
+    setSelectedSlots(slots);
+    // eslint-disable-next-line
+  }, [product, cartItems.length]);
+
+  const selectSlot = (e) => {
+    let newSlots = slots;
+    if (newSlots.includes(e.target.name)) {
+      newSlots = newSlots.filter((slot) => slot !== e.target.name);
+    } else newSlots.push(e.target.name);
+    setSelectedSlots(newSlots);
+    onChange(newSlots);
   };
 
   const setSlots = () =>
-    totalSlots.map((slots, index) => (
+    totalSlots.map((slot, index) => (
       <Grid item xs key={index}>
         <button
-          disabled={!item?.slotsavailable?.includes(slots)}
+          disabled={!product?.slotsavailable?.includes(slot)}
           id={index}
-          onClick={() => selectSlot(index)}
-          className={classes.tsBtn}
+          onClick={selectSlot}
+          className={
+            !product?.slotsavailable?.includes(slot)
+              ? classes.tsBtnDisabled
+              : selectedSlots?.includes(slot)
+              ? classes.tsBtnActive
+              : classes.tsBtn
+          }
+          name={slot}
         >
-          {slots}
+          {slot}
         </button>
       </Grid>
     ));
 
-  // useEffect(
-  //   function () {
-  //     setValue(props.value);
-  //     setItem(props.props.product);
-  //     setTimeSlot(
-  //       props.rent === false
-  //         ? localStorage.getItem("cart")
-  //           ? Object.keys(JSON.parse(localStorage.getItem("cart"))).length
-  //             ? Object.keys(JSON.parse(localStorage.getItem("cart"))).includes(
-  //                 item.gamename.concat(" - to play")
-  //               )
-  //               ? JSON.parse(
-  //                   JSON.parse(localStorage.getItem("cart"))[
-  //                     item.gamename.concat(" - to play")
-  //                   ].slotsSelected
-  //                 )
-  //               : []
-  //             : []
-  //           : []
-  //         : []
-  //     );
-  //   },
-  //   // eslint-disable-next-line
-  //   [props.value, props.product]
-  // );
-
   return (
-    <div>
+    <>
       <Grid container spacing={0}>
         {setSlots()}
       </Grid>
@@ -95,19 +60,19 @@ export default function SlotSelector(props) {
         style={{
           alignItems: "center",
           display: "flex",
+          marginTop: 20,
         }}
       >
-        {timeSlot.length ? (
+        {slots?.length ? (
           <Button
             variant="contained"
-            style={{
-              background: "#1e6b7b",
-              color: "#FFF",
-              fontSize: 12,
-              width: 180,
+            className={classes.addToCart}
+            onClick={() => {
+              setSelectedSlots([]);
+              dispatch(removeFromCart(productName + " - to play"));
             }}
           >
-            SHOW CART
+            Clear Selection
           </Button>
         ) : (
           <p style={{ color: "darkcyan" }}>
@@ -115,6 +80,6 @@ export default function SlotSelector(props) {
           </p>
         )}
       </div>
-    </div>
+    </>
   );
 }

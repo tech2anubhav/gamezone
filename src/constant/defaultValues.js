@@ -72,3 +72,16 @@ export const sliderSettings = {
     },
   ],
 };
+
+export const totalSlots = [
+  "10AM - 11AM",
+  "11AM - 12PM",
+  "12PM - 01PM",
+  "01PM - 02PM",
+  "02PM - 03PM",
+  "03PM - 04PM",
+  "04PM - 05PM",
+  "05PM - 06PM",
+  "06PM - 07PM",
+  "07PM - 08PM",
+];

@@ -33,7 +33,7 @@ import Header from "./component/Header";
 import Footer from "./component/Footer";
 import { customerRoutes } from "./routes/customerRoutes";
 
-function App(props) {
+function App() {
   const customerRoute = customerRoutes.map((route, index) => {
     return route.component ? (
       <Route
@@ -66,7 +66,6 @@ function App(props) {
       />
 
       <Suspense fallback={<div className="loading">loading</div>}>
-        <Header />
         <Switch>
           {/* {authRoutes} */}
           {customerRoute}

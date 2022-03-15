@@ -233,7 +233,6 @@ const useStyles = makeStyles((theme) => ({
   tsBtn: {
     background: "#FFF",
     fontSize: 14,
-    fontFamily: "fantasy",
     margin: 5,
     display: "flex",
     justifyContent: "center",
@@ -243,13 +242,17 @@ const useStyles = makeStyles((theme) => ({
     height: 30,
     width: 110,
     cursor: "pointer",
+    "&:hover": {
+      background: "rgb(69, 123, 157)",
+      color: "#fff",
+      fontWeight: 500,
+    },
   },
   tsBtnActive: {
     background: "rgb(69, 123, 157)",
     color: "#FFF",
     fontSize: 14,
-    fontFamily: "fantasy",
-    fontWeight: "bold",
+    fontWeight: 500,
     margin: 5,
     display: "flex",
     justifyContent: "center",
@@ -264,7 +267,6 @@ const useStyles = makeStyles((theme) => ({
     margin: 5,
     display: "flex",
     fontSize: 14,
-    fontFamily: "fantasy",
     justifyContent: "center",
     alignItems: "center",
     border: "2px solid rgb(69, 123, 157)",
@@ -313,6 +315,16 @@ const useStyles = makeStyles((theme) => ({
     color: "dimgrey",
   },
 
+  payment_det_disc_heading: {
+    fontWeight: 400,
+    color: "green",
+  },
+
+  payment_det_total_heading: {
+    fontWeight: 700,
+    color: "dimgrey",
+  },
+
   cartAmount: {
     fontWeight: 400,
     display: "flex",
@@ -345,6 +357,25 @@ const useStyles = makeStyles((theme) => ({
     marginTop: 10,
     display: "flex",
     borderBottom: "1px solid rgba(0, 0, 0, 0.12)",
+  },
+
+  addToCart: {
+    background: "#1e6b7b",
+    color: "#FFF",
+    fontSize: 12,
+    width: 150,
+    "&:hover": {
+      background: "#1e6b7b",
+    },
+  },
+
+  countBtn: {
+    color: "#FFF",
+    background: "#1e6b7b",
+    width: theme.spacing(4),
+    height: theme.spacing(4),
+    cursor: "pointer",
+    margin: 5,
   },
 }));
 

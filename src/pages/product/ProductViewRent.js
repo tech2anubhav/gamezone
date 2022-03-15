@@ -6,6 +6,7 @@ import useStyles from "../../assets/css";
 import { useDispatch, useSelector } from "react-redux";
 import { addToCart, removeFromCart } from "../../redux/action/cartAction";
 import QtySpinner from "../../component/basket/QtySpinner";
+import { addDays, getCurrentDate } from "./Common";
 
 const ProductViewRent = ({ product, productName, startDate, setStartDate }) => {
   const classes = useStyles();
@@ -32,34 +33,6 @@ const ProductViewRent = ({ product, productName, startDate, setStartDate }) => {
 
     return diffDays;
   };
-
-  function getCurrentDate() {
-    let d = new Date();
-    let dd = d.getDate();
-    if (dd <= 9) dd = "0" + dd;
-
-    let mm = d.getMonth() + 1;
-    if (mm <= 9) mm = "0" + mm;
-
-    let cd = d.getFullYear() + "-" + mm + "-" + dd;
-
-    return cd;
-  }
-
-  function addDays(days, dt) {
-    let d = new Date(dt);
-    d.setDate(d.getDate() + days);
-
-    let dd = d.getDate();
-    if (dd <= 9) dd = "0" + dd;
-
-    let mm = d.getMonth() + 1;
-    if (mm <= 9) mm = "0" + mm;
-
-    let cd = d.getFullYear() + "-" + mm + "-" + dd;
-
-    return cd;
-  }
 
   const getPrice = (state, price) => {
     let days = 0;
@@ -161,14 +134,14 @@ const ProductViewRent = ({ product, productName, startDate, setStartDate }) => {
             label="End Date"
             variant="outlined"
             type="date"
-            onChange={(event) => handleDateDifference(event, rentamt)}
+            onChange={(e) => handleDateDifference(e.target.value, rentamt)}
             value={endDate}
             className={classes.textField}
             InputLabelProps={{
               shrink: true,
             }}
             inputProps={{
-              min: addDays(1, startDate),
+              min: (1, startDate),
             }}
           />
         </Grid>
@@ -177,9 +150,9 @@ const ProductViewRent = ({ product, productName, startDate, setStartDate }) => {
 
       <div style={{ padding: 10, marginBottom: 20 }}>
         <QtySpinner
-          quantity={findProductInCart(product)}
+          quantity={findProductInCart()}
           onChange={handleQtyChange}
-          ProductName={productName}
+          product={product}
         />
       </div>
     </div>

@@ -1,21 +1,14 @@
 import React, { useEffect, useState } from "react";
-import { makeStyles } from "@material-ui/core/styles";
 import Avatar from "@material-ui/core/Avatar";
 import Button from "@material-ui/core/Button";
+import useStyles from "../../assets/css";
+import { useSelector } from "react-redux";
 
-const useStyles = makeStyles((theme) => ({
-  orange: {
-    color: "#FFF",
-    background: "#1e6b7b",
-    width: theme.spacing(4),
-    height: theme.spacing(4),
-    cursor: "pointer",
-  },
-}));
-
-export default function QtySpinner({ quantity, onChange, productName }) {
+export default function QtySpinner({ quantity, onChange, product }) {
   const classes = useStyles();
   const [qty, setQty] = useState(quantity);
+
+  const cartItems = useSelector((state) => state?.cart?.items);
 
   const handleIncrement = () => {
     setQty(qty + 1);
@@ -30,7 +23,7 @@ export default function QtySpinner({ quantity, onChange, productName }) {
   useEffect(() => {
     setQty(quantity);
     // eslint-disable-next-line
-  }, [productName]);
+  }, [product, cartItems.length]);
 
   return (
     <div>
@@ -39,18 +32,11 @@ export default function QtySpinner({ quantity, onChange, productName }) {
           style={{
             alignItems: "center",
             display: "flex",
-            flexDirection: "row",
           }}
         >
           <Button
             variant="contained"
-            style={{
-              background: "#1e6b7b",
-              color: "#FFF",
-              fontSize: 14,
-              fontWeight: 600,
-              width: 180,
-            }}
+            className={classes.addToCart}
             onClick={handleIncrement}
           >
             ADD TO CART
@@ -61,14 +47,9 @@ export default function QtySpinner({ quantity, onChange, productName }) {
           style={{
             alignItems: "center",
             display: "flex",
-            flexDirection: "row",
           }}
         >
-          <Avatar
-            onClick={handleDecrement}
-            style={{ marginRight: 15, fontWeight: 900 }}
-            className={classes.orange}
-          >
+          <Avatar onClick={handleDecrement} className={classes.countBtn}>
             -
           </Avatar>
           <div
@@ -84,8 +65,7 @@ export default function QtySpinner({ quantity, onChange, productName }) {
           </div>
           <Avatar
             onClick={() => handleIncrement()}
-            style={{ marginLeft: 15, fontWeight: 900 }}
-            className={classes.orange}
+            className={classes.countBtn}
           >
             +
           </Avatar>
