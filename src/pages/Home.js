@@ -7,7 +7,7 @@ import "slick-carousel/slick/slick-theme.css";
 import Slider from "react-slick";
 import { Grid } from "@material-ui/core";
 import useStyles from "../assets/css";
-import Loader from "react-spinners/ScaleLoader";
+import Loader from "../component/Loader";
 import { ProductSlider } from "../component/ProductSlider";
 import Header from "../component/Header";
 
@@ -92,7 +92,7 @@ export default function Home(props) {
 
   return (
     <div style={{ overflow: "hidden" }}>
-      <Header />
+      <Header mode={localStorage.getItem("mode") || "rent"} />
       <div
         style={{
           display: "flex",
@@ -130,7 +130,13 @@ export default function Home(props) {
                 marginTop: 5,
               }}
             >
-              {showCategories()}
+              {loading ? (
+                <div className={classes.sliderLoader}>
+                  <Loader height={50} width={10} />
+                </div>
+              ) : (
+                showCategories()
+              )}
             </div>
           </Grid>
         </div>

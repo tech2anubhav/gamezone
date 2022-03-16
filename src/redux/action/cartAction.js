@@ -10,3 +10,13 @@ export const removeFromCart = (cart_item_id) => async (dispatch) => {
     payload: { cart_item_id },
   });
 };
+
+export const UpdateCartItem = (item, keys, values) => async (dispatch) => {
+  keys.forEach((key, index) => {
+    item[key] = values[index];
+  });
+  dispatch({
+    type: cartActionType.UPDATE_IN_CART,
+    payload: { item },
+  });
+};

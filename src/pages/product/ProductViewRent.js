@@ -1,10 +1,14 @@
 import Grid from "@material-ui/core/Grid";
 import TextField from "@material-ui/core/TextField";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import TodayIcon from "@material-ui/icons/Today";
 import useStyles from "../../assets/css";
 import { useDispatch, useSelector } from "react-redux";
-import { addToCart, removeFromCart } from "../../redux/action/cartAction";
+import {
+  addToCart,
+  removeFromCart,
+  UpdateCartItem,
+} from "../../redux/action/cartAction";
 import QtySpinner from "../../component/basket/QtySpinner";
 import { addDays, getCurrentDate } from "./Common";
 
@@ -19,43 +23,78 @@ const ProductViewRent = ({ product, productName, startDate, setStartDate }) => {
   const [msg, setMsg] = useState("");
 
   const handleSelectDate = (e) => {
-    const value = e.target.value;
-    setStartDate(value);
-    setEndDate(addDays(1, value));
+    const sd = e.target.value;
+    setStartDate(sd);
+    let duration = handleDateDifference(endDate, false);
+    let ed = addDays(duration, sd);
+    setEndDate(ed);
+    let itemInCart = findProductInCart();
+    if (itemInCart) {
+      dispatch(
+        UpdateCartItem(
+          itemInCart,
+          ["start_date", "end_date", "duration"],
+          [sd, ed, duration]
+        )
+      );
+      return;
+    }
   };
 
-  const handleDateDifference = (endDate) => {
+  const handleDateDifference = (endDate, updateItem = true) => {
     setEndDate(endDate);
     let sd = new Date(startDate);
     let ed = new Date(endDate);
     const diffTime = Math.abs(ed - sd);
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 
+    let itemInCart = findProductInCart();
+    if (itemInCart && updateItem) {
+      dispatch(
+        UpdateCartItem(
+          itemInCart,
+          ["start_date", "end_date", "duration"],
+          [startDate, endDate, diffDays]
+        )
+      );
+    }
+
     return diffDays;
   };
 
   const getPrice = (state, price) => {
     let days = 0;
-    let cd = startDate;
+    let sd = startDate;
     let ed = endDate;
     if (state === "Day") {
       days = 1;
-      ed = addDays(days, cd);
+      ed = addDays(days, sd);
     } else if (state === "Week") {
       days = 7;
-      ed = addDays(days, cd);
+      ed = addDays(days, sd);
     } else if (state === "Month") {
       days = 30;
-      ed = addDays(days, cd);
+      ed = addDays(days, sd);
     }
     setEndDate(ed);
     setMsg(`Rent for ${state} is Rs. ${price}`);
+
+    let itemInCart = findProductInCart();
+    if (itemInCart) {
+      dispatch(
+        UpdateCartItem(
+          itemInCart,
+          ["start_date", "end_date", "duration"],
+          [sd, ed, days]
+        )
+      );
+    }
   };
 
   const findProductInCart = () => {
     for (let i = 0; i < cartItems?.length; i++) {
       if (productName + " - on rent" === cartItems[i].cart_item_id)
-        return cartItems[i].cart_quantity;
+        return cartItems[i];
     }
     return 0;
   };
@@ -64,10 +103,15 @@ const ProductViewRent = ({ product, productName, startDate, setStartDate }) => {
     if (quantity === 0) {
       dispatch(removeFromCart(productName + " - on rent"));
     } else {
+      let itemInCart = findProductInCart();
+      if (itemInCart) {
+        dispatch(UpdateCartItem(itemInCart, ["cart_quantity"], [quantity]));
+        return;
+      }
       let item = {};
       item.cart_item_id = productName + " - on rent";
       item.cart_quantity = quantity;
-      item.duration = handleDateDifference(endDate, product.rentamt);
+      item.duration = handleDateDifference(endDate);
       item.time = "day";
       item.start_date = startDate;
       item.end_date = endDate;
@@ -76,6 +120,14 @@ const ProductViewRent = ({ product, productName, startDate, setStartDate }) => {
       dispatch(addToCart(item));
     }
   };
+
+  useEffect(() => {
+    let itemInCart = findProductInCart;
+    if (itemInCart) {
+      setStartDate(itemInCart.start_date);
+      setEndDate(itemInCart.end_date);
+    }
+  }, [product]); // eslint-disable-line
 
   const DurationTile = ({ type, rentamt }) => (
     <div
@@ -134,7 +186,7 @@ const ProductViewRent = ({ product, productName, startDate, setStartDate }) => {
             label="End Date"
             variant="outlined"
             type="date"
-            onChange={(e) => handleDateDifference(e.target.value, rentamt)}
+            onChange={(e) => handleDateDifference(e.target.value)}
             value={endDate}
             className={classes.textField}
             InputLabelProps={{
@@ -150,7 +202,7 @@ const ProductViewRent = ({ product, productName, startDate, setStartDate }) => {
 
       <div style={{ padding: 10, marginBottom: 20 }}>
         <QtySpinner
-          quantity={findProductInCart()}
+          quantity={findProductInCart().cart_quantity || 0}
           onChange={handleQtyChange}
           product={product}
         />

@@ -32,6 +32,7 @@ import { getAccessories } from "../redux/action/accessoryAction";
 import Cart from "./basket/cart";
 import { toast } from "react-toastify";
 import { useHistory } from "react-router-dom";
+import { changeItem } from "./Common";
 
 const useStyle = makeStyles((theme) => ({
   grow: {
@@ -150,6 +151,7 @@ const useStyle = makeStyles((theme) => ({
 }));
 
 export default function Header(props) {
+  console.log("props---------->", props);
   const [anchorEl2, setAnchorEl2] = useState(null);
   const categories = useSelector((state) => state?.categories?.data);
   const consoles = useSelector((state) => state.subcategories?.data);
@@ -409,8 +411,14 @@ export default function Header(props) {
     !consoles && dispatch(getSubcategories());
     !games && dispatch(getGames());
     !accessories && dispatch(getAccessories());
+    !localStorage.getItem("mode") && localStorage.setItem("mode", props.mode);
+
     // eslint-disable-next-line
   }, []);
+
+  useEffect(() => {
+    setMode(props.mode);
+  }, [props.mode]);
 
   const menuCategory = () => {
     return categories?.map((item, index) => {
@@ -495,6 +503,9 @@ export default function Header(props) {
     ) {
       localStorage.setItem("mode", "rent");
       setMode("rent");
+      if (props.product) {
+        changeItem(props.product, history, "rent");
+      }
     }
   };
 
@@ -504,6 +515,9 @@ export default function Header(props) {
     else if (localStorage.getItem("mode") === "rent") {
       localStorage.setItem("mode", "play");
       setMode("play");
+      if (props.product) {
+        changeItem(props.product, history, "play");
+      }
     }
   };
 

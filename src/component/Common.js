@@ -1,8 +1,11 @@
-export const changeItem = (item, history) => {
+export const changeItem = (
+  item,
+  history,
+  mode = localStorage.getItem("mode")
+) => {
   let productType = "";
   let ID = "";
   let name = "";
-  let mode = localStorage.getItem("mode");
   if (item.product) {
     mode = item.cart_item_id.includes(" - to play") ? "play" : "rent";
     item = item.product;

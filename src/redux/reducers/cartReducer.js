@@ -1,16 +1,13 @@
 import { cartActionType } from "../constant/cartActionType";
 const initialState = {
   loading: false,
-  items: JSON.parse(localStorage.getItem("cart")).items || [],
+  items: JSON.parse(localStorage.getItem("cart"))?.items || [],
 };
 
 // (state, action) --------destructure action------> (state, {type, payload})  -----------
 export const cartReducer = (state = initialState, { type, payload }) => {
   switch (type) {
     case cartActionType.ADD_TO_CART:
-      state.items = state?.items?.filter(
-        (item) => item.cart_item_id !== payload.item.cart_item_id
-      );
       state.items.push(payload.item);
       localStorage.setItem("cart", JSON.stringify(state));
       return (state = { ...state });
@@ -19,6 +16,17 @@ export const cartReducer = (state = initialState, { type, payload }) => {
       state.items = state?.items?.filter(
         (item) => item.cart_item_id !== payload.cart_item_id
       );
+      localStorage.setItem("cart", JSON.stringify(state));
+      return (state = { ...state });
+
+    case cartActionType.UPDATE_IN_CART:
+      let items = [];
+      for (let i = 0; i < state.items.length; i++) {
+        if (payload.item.cart_item_id === state.items[i].cart_item_id)
+          items[i] = payload.item;
+        else items[i] = state.items[i];
+      }
+      state.items = items;
       localStorage.setItem("cart", JSON.stringify(state));
       return (state = { ...state });
 

@@ -15,8 +15,13 @@ import { getProduct } from "../../redux/action/productAction";
 import ProductViewRent from "./ProductViewRent";
 import ProductViewPlay from "./ProductViewPlay";
 import Header from "../../component/Header";
+import { useHistory } from "react-router-dom";
+import Loader from "../../component/Loader";
+import useStyles from "../../assets/css";
 
 export default function ProductView(props) {
+  const history = useHistory();
+  const classes = useStyles();
   let consoleSlider = useRef();
   let settings = {
     dots: false,
@@ -34,6 +39,8 @@ export default function ProductView(props) {
   const mode = props.match.params.mode;
 
   const product = useSelector((state) => state?.product?.data);
+  const { error } = useSelector((state) => state?.product);
+  const { loading } = useSelector((state) => state?.product);
 
   const [startDate, setStartDate] = useState(getCurrentDate());
   const [documents, setDocuments] = useState("");
@@ -81,9 +88,11 @@ export default function ProductView(props) {
 
   useEffect(() => {
     let body = {};
-    if (productType === "accessory") body = { accessoryid: productID };
-    else if (productType === "game") body = { gameid: productID };
-    else body = { subcategoryid: productID };
+    if (productType === "accessory")
+      body = { accessoryid: productID, accessoryname: productName };
+    else if (productType === "game")
+      body = { gameid: productID, gamename: productName };
+    else body = { subcategoryid: productID, subcategoryname: productName };
 
     dispatch(getProduct(body));
 
@@ -96,7 +105,14 @@ export default function ProductView(props) {
 
   useEffect(() => {
     product && setImage(product.picture);
-  }, [product]);
+  }, [product]); // eslint-disable-line
+
+  useEffect(() => {
+    if (productType === "console" && mode === "play") {
+      history.replace(`/productview/rent/console/${productName}/${productID}`);
+    }
+  }, []); // eslint-disable-line
+
   ////////////////////tabs///////////////////
 
   const showTabs = () => (
@@ -185,129 +201,12 @@ export default function ProductView(props) {
 
   return (
     <>
-      <Header mode={mode} />
-      <div style={{ overflow: "hidden", padding: 20 }}>
-        <Grid container spacing={1}>
-          <Grid product xs={12} sm={6}>
-            <div
-              style={{
-                padding: 15,
-                display: "flex",
-                justifyContent: "center",
-                alignProducts: "center",
-              }}
-            >
-              <img
-                alt={""}
-                src={`${serverURL}/images/${getImage}`}
-                width="300"
-                height="300"
-              />
-            </div>
-
-            {productPictures?.length < 4 ? (
-              <div
-                style={{
-                  marginBottom: 20,
-                  display: "flex",
-                  justifyContent: "center",
-                  alignProducts: "center",
-                }}
-              >
-                <div
-                  style={{
-                    width: "50%",
-                    marginBottom: 20,
-                    display: "flex",
-                    justifyContent: "center",
-                    alignProducts: "center",
-                  }}
-                >
-                  {showProductPictures()}
-                </div>
-              </div>
-            ) : (
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "center",
-                  alignProducts: "center",
-                }}
-              >
-                <div style={{ marginLeft: 10, fontSize: "small" }}>
-                  <ArrowBackIosIcon onClick={() => handleBack()} />
-                </div>
-                <div
-                  style={{
-                    padding: "30px 10px",
-                    display: "flex",
-                    justifyContent: "center",
-                    alignProducts: "center",
-                  }}
-                >
-                  <div style={{ width: 350 }}>
-                    <Slider {...settings} ref={consoleSlider}>
-                      {showProductPictures()}
-                    </Slider>
-                  </div>
-                </div>
-                <div style={{ marginRight: 10, fontSize: "small" }}>
-                  <ArrowForwardIosIcon onClick={() => handleNext()} />
-                </div>
-              </div>
-            )}
-          </Grid>
-          <Grid product xs={12} sm={6}>
-            <div
-              style={{
-                padding: 10,
-                fontSize: 20,
-                fontWeight: "bold",
-                letterSpacing: 1,
-              }}
-            >
-              {product?.gamename} {product?.subcategoryname}{" "}
-              {product?.accessoryname}
-            </div>
-            {product?.stock - product?.rented ? (
-              <>
-                <div style={{ fontSize: 16, padding: 10 }}>
-                  Price : <s>&#8377;{product?.rentamt}</s>{" "}
-                  <span style={{ color: "green" }}>
-                    <b>&#8377; {product?.offer}</b>
-                  </span>
-                </div>
-
-                <div style={{ padding: 10 }}>
-                  Availability : {product?.stock - product?.rented} in Stock
-                </div>
-
-                {mode === "rent" ? (
-                  <ProductViewRent
-                    product={product}
-                    productName={productName}
-                    startDate={startDate}
-                    setStartDate={setStartDate}
-                  />
-                ) : (
-                  <ProductViewPlay
-                    product={product}
-                    productName={productName}
-                    startDate={startDate}
-                    setStartDate={setStartDate}
-                  />
-                )}
-              </>
-            ) : (
-              <img
-                alt="out of stock"
-                src="/out-of-stock.jpg"
-                width={300}
-                height={300}
-              />
-            )}
-          </Grid>
-        </Grid>
+      <Header mode={mode} product={product} />
+      {loading ? (
+        <div className={classes.productLoader}>
+          <Loader height={100} width={20} />
+        </div>
+      ) : error ? (
         <div style={{ display: "flex", flexDirection: "column" }}>
           <ProductSlider
             type={
@@ -317,9 +216,142 @@ export default function ProductView(props) {
             }
           />
         </div>
+      ) : (
+        <div style={{ overflow: "hidden", padding: 20 }}>
+          <Grid container spacing={1}>
+            <Grid product xs={12} sm={6}>
+              <div
+                style={{
+                  padding: 15,
+                  display: "flex",
+                  justifyContent: "center",
+                  alignProducts: "center",
+                }}
+              >
+                <img
+                  alt={""}
+                  src={`${serverURL}/images/${getImage}`}
+                  width="300"
+                  height="300"
+                />
+              </div>
 
-        <div style={{ width: "100%", marginTop: 50 }}>{showTabs()}</div>
-      </div>
+              {productPictures?.length < 4 ? (
+                <div
+                  style={{
+                    marginBottom: 20,
+                    display: "flex",
+                    justifyContent: "center",
+                    alignProducts: "center",
+                  }}
+                >
+                  <div
+                    style={{
+                      width: "50%",
+                      marginBottom: 20,
+                      display: "flex",
+                      justifyContent: "center",
+                      alignProducts: "center",
+                    }}
+                  >
+                    {showProductPictures()}
+                  </div>
+                </div>
+              ) : (
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "center",
+                    alignProducts: "center",
+                  }}
+                >
+                  <div style={{ marginLeft: 10, fontSize: "small" }}>
+                    <ArrowBackIosIcon onClick={() => handleBack()} />
+                  </div>
+                  <div
+                    style={{
+                      padding: "30px 10px",
+                      display: "flex",
+                      justifyContent: "center",
+                      alignProducts: "center",
+                    }}
+                  >
+                    <div style={{ width: 350 }}>
+                      <Slider {...settings} ref={consoleSlider}>
+                        {showProductPictures()}
+                      </Slider>
+                    </div>
+                  </div>
+                  <div style={{ marginRight: 10, fontSize: "small" }}>
+                    <ArrowForwardIosIcon onClick={() => handleNext()} />
+                  </div>
+                </div>
+              )}
+            </Grid>
+            <Grid product xs={12} sm={6}>
+              <div
+                style={{
+                  padding: 10,
+                  fontSize: 20,
+                  fontWeight: "bold",
+                  letterSpacing: 1,
+                }}
+              >
+                {product?.gamename} {product?.subcategoryname}{" "}
+                {product?.accessoryname}
+              </div>
+              {product?.stock - product?.rented ? (
+                <>
+                  <div style={{ fontSize: 16, padding: 10 }}>
+                    Price : <s>&#8377;{product?.rentamt}</s>{" "}
+                    <span style={{ color: "green" }}>
+                      <b>&#8377; {product?.offer}</b>
+                    </span>
+                  </div>
+
+                  <div style={{ padding: 10 }}>
+                    Availability : {product?.stock - product?.rented} in Stock
+                  </div>
+
+                  {mode === "rent" ? (
+                    <ProductViewRent
+                      product={product}
+                      productName={productName}
+                      startDate={startDate}
+                      setStartDate={setStartDate}
+                    />
+                  ) : (
+                    <ProductViewPlay
+                      product={product}
+                      productName={productName}
+                      startDate={startDate}
+                      setStartDate={setStartDate}
+                    />
+                  )}
+                </>
+              ) : (
+                <img
+                  alt="out of stock"
+                  src="/out-of-stock.jpg"
+                  width={300}
+                  height={300}
+                />
+              )}
+            </Grid>
+          </Grid>
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <ProductSlider
+              type={
+                productType === "accessory"
+                  ? "ACCESSORIES"
+                  : productType.toUpperCase() + "S"
+              }
+            />
+          </div>
+
+          <div style={{ width: "100%", marginTop: 50 }}>{showTabs()}</div>
+        </div>
+      )}
     </>
   );
 }

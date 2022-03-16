@@ -377,6 +377,20 @@ const useStyles = makeStyles((theme) => ({
     cursor: "pointer",
     margin: 5,
   },
+
+  productLoader: {
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    height: "50vh",
+  },
+
+  sliderLoader: {
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    height: 200,
+  },
 }));
 
 export default useStyles;

@@ -8,7 +8,11 @@ import {
   SportsEsports,
 } from "@material-ui/icons";
 import SlotSelector from "../../component/basket/SlotSelector";
-import { addToCart, removeFromCart } from "../../redux/action/cartAction";
+import {
+  addToCart,
+  removeFromCart,
+  UpdateCartItem,
+} from "../../redux/action/cartAction";
 import useStyles from "../../assets/css";
 import { getCurrentDate } from "./Common";
 
@@ -17,25 +21,29 @@ const ProductViewPlay = ({ productName, product, startDate, setStartDate }) => {
   const classes = useStyles();
   const cartItems = useSelector((state) => state?.cart?.items);
 
-  const [player, setPlayer] = useState(1);
-
   const findProductInCart = () => {
     for (let i = 0; i < cartItems?.length; i++) {
       if (productName + " - to play" === cartItems[i].cart_item_id)
-        return cartItems[i].slotsSelected;
+        return cartItems[i];
     }
     return [];
   };
+  const [player, setPlayer] = useState(findProductInCart().player || 1);
 
   const handleQtyChange = (slots) => {
     if (!slots.length) {
       dispatch(removeFromCart(productName + " - to play"));
     } else {
+      let itemInCart = findProductInCart();
+      if (itemInCart.slotsSelected) {
+        dispatch(UpdateCartItem(itemInCart, ["slotsSelected"], [slots]));
+        return;
+      }
       let item = {};
       item.cart_item_id = productName + " - to play";
       item.slotsSelected = slots;
       item.duration = slots.length;
-      item.player = 1;
+      item.player = player;
       item.time = "hour";
       item.play_date = startDate;
       item.product = product;
@@ -45,23 +53,19 @@ const ProductViewPlay = ({ productName, product, startDate, setStartDate }) => {
   };
 
   const handlePlayerChange = (value) => {
-    // if (slotsSelected?.length) {
-    //   setPlayer(value);
-    //   product["qtydemandPlay"] = value;
+    setPlayer(value);
+    let itemInCart = findProductInCart();
+    if (itemInCart.player) {
+      dispatch(UpdateCartItem(itemInCart, ["player"], [value]));
+    }
+  };
 
-    //   dispatch({
-    //     type: "ADD_CART",
-    //     payload: [
-    //       product?.gameid
-    //         ? product?.gamename + " - to play"
-    //         : product?.accessoryid
-    //         ? product?.accessoryname
-    //         : product?.subcategoryname,
-    //       product,
-    //     ],
-    //   });
-    // }
-    return 0;
+  const handleDateChange = (e) => {
+    setStartDate(e.target.value);
+    let itemInCart = findProductInCart();
+    if (itemInCart.play_date) {
+      dispatch(UpdateCartItem(itemInCart, ["play_date"], [e.target.value]));
+    }
   };
 
   return (
@@ -75,7 +79,7 @@ const ProductViewPlay = ({ productName, product, startDate, setStartDate }) => {
               id="date"
               label="Start Date"
               variant="outlined"
-              onChange={(e) => setStartDate(e.target.value)}
+              onChange={handleDateChange}
               type="date"
               value={startDate}
               className={classes.textField}
@@ -95,7 +99,7 @@ const ProductViewPlay = ({ productName, product, startDate, setStartDate }) => {
                 <button
                   // disabled={!slotsSelected?.length}
                   onClick={() => handlePlayerChange(1)}
-                  className={classes.tsBtn}
+                  className={player === 1 ? classes.tsBtnActive : classes.tsBtn}
                 >
                   <PersonOutline />
                   <SportsEsports />
@@ -116,7 +120,7 @@ const ProductViewPlay = ({ productName, product, startDate, setStartDate }) => {
       <div style={{ marginLeft: 10 }}>Select Your Play Time</div>
       <div style={{ marginLeft: 10 }}>
         <SlotSelector
-          slots={findProductInCart()}
+          slots={findProductInCart().slotsSelected || []}
           onChange={handleQtyChange}
           product={product}
           productName={productName}

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Grid from "@material-ui/core/Grid";
 import useStyles from "../assets/css";
 import ArrowForwardIosIcon from "@material-ui/icons/ArrowForwardIos";
@@ -23,16 +23,7 @@ export default function Footer(props) {
   const showCategory = () => {
     return categories?.map((item, index) => {
       return (
-        <div
-          onClick={() =>
-            props.history.push(
-              { pathname: "/consolelist" },
-              { categoryid: item.categoryid }
-            )
-          }
-          key={index}
-          className={classes.contentLink}
-        >
+        <div key={index} className={classes.contentLink}>
           <ArrowForwardIosIcon style={{ fontSize: 12 }} />
           {item.categoryname}
         </div>

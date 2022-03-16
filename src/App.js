@@ -43,7 +43,7 @@ function App() {
         name={route.name}
         render={(props) =>
           route.path === "/my_account" ? (
-            <Redirect to={"/:mode"} />
+            <Redirect to={"/"} />
           ) : (
             <route.component {...props} title={route.title} />
           )

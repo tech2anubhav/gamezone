@@ -2,7 +2,7 @@ import React from "react";
 import { css } from "@emotion/react";
 import ScaleLoader from "react-spinners/ScaleLoader";
 
-const Loader = ({ height, width }) => {
+const Loader = ({ height, width, color }) => {
   //--loader css--
   const override = css`
     display: flex !important;
@@ -14,11 +14,11 @@ const Loader = ({ height, width }) => {
   return (
     <>
       <ScaleLoader
-        color="#ec2475"
+        color={color ? color : "rgb(69, 123, 157)"}
         loading={true}
         css={override}
-        height={height ? height : 50}
-        width={width ? width : 10}
+        height={height ? height : 10}
+        width={width ? width : 5}
       />
     </>
   );

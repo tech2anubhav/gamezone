@@ -7,6 +7,7 @@ import { serverURL } from "../config/index";
 import { changeItem } from "./Common";
 import { sliderSettings } from "../constant/defaultValues";
 import Slider from "react-slick";
+import Loader from "./Loader";
 
 export const ProductSlider = ({ type }) => {
   const classes = useStyles();
@@ -15,9 +16,9 @@ export const ProductSlider = ({ type }) => {
   const games = useSelector((state) => state?.games?.data);
   const accessories = useSelector((state) => state?.accessories?.data);
 
-  // const consoleLoading = useSelector((state) => state?.subcategories?.loading);
-  // const gameLoading = useSelector((state) => state?.games?.loading);
-  // const accessoryLoading = useSelector((state) => state?.accessories?.loading);
+  const consoleLoading = useSelector((state) => state?.subcategories?.loading);
+  const gameLoading = useSelector((state) => state?.games?.loading);
+  const accessoryLoading = useSelector((state) => state?.accessories?.loading);
 
   const history = useHistory();
 
@@ -113,9 +114,18 @@ export const ProductSlider = ({ type }) => {
           alignItems: "center",
         }}
       >
-        <div style={{ width: "98%" }}>
-          <Slider {...sliderSettings}>{showOffers()}</Slider>
-        </div>
+        {/* type === "console" && consoleLoading */}
+        {(consoleLoading && type === "CONSOLES") ||
+        (gameLoading && type === "GAMES") ||
+        (accessoryLoading && type === "ACCESSORIES") ? (
+          <div className={classes.sliderLoader}>
+            <Loader height={50} width={10} />
+          </div>
+        ) : (
+          <div style={{ width: "98%" }}>
+            <Slider {...sliderSettings}>{showOffers()}</Slider>
+          </div>
+        )}
       </div>
     </>
   );
