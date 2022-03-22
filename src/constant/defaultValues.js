@@ -8,10 +8,14 @@ const SamplePrevArrow = (props) => {
       style={{
         ...style,
         position: "absolute",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
         zIndex: 1,
-        width: 50,
-        height: 50,
-        marginLeft: 7,
+        width: 30,
+        height: 30,
+        marginLeft: 15,
+        background: "#457b9d",
       }}
       onClick={onClick}
     />
@@ -26,10 +30,14 @@ const SampleNextArrow = (props) => {
       style={{
         ...style,
         position: "absolute",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
         zIndex: 1,
-        width: 50,
-        height: 50,
-        marginRight: 7,
+        width: 30,
+        height: 30,
+        marginRight: 15,
+        background: "#457b9d",
       }}
       onClick={onClick}
     />
@@ -38,11 +46,11 @@ const SampleNextArrow = (props) => {
 
 export const sliderSettings = {
   dots: false,
-  infinite: true,
+  infinite: false,
   speed: 500,
   slidesToShow: 5,
   slidesToScroll: 1,
-  autoplay: window.location.pathname.includes("game"),
+  autoplay: false,
   autoplaySpeed: 2000,
   nextArrow: <SampleNextArrow />,
   prevArrow: <SamplePrevArrow />,

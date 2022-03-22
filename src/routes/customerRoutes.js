@@ -1,5 +1,5 @@
 import ProductView from "../pages/product/ProductView";
-import Home from "../pages/Home";
+import Home from "../pages/index";
 import Consolelist from "../pages/ConsoleList";
 
 export const customerRoutes = [
@@ -23,7 +23,7 @@ export const customerRoutes = [
     strict: true,
     exact: true,
     component: Consolelist,
-    path: "/product_list/:categoryID",
+    path: "/product_list/:categoryName/:categoryID",
     title: "Console List",
     name: "console_list",
   },

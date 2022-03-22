@@ -37,19 +37,19 @@ const useStyles = makeStyles((theme) => ({
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
-    border: "2px solid rgb(69, 123, 157)",
+    border: "2px solid #457b9d",
     borderRadius: 5,
     height: 30,
     width: 110,
     cursor: "pointer",
   },
   tsBtnActive: {
-    background: "rgb(69, 123, 157)",
+    background: "#457b9d",
     margin: 5,
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
-    border: "2px solid rgb(69, 123, 157)",
+    border: "2px solid #457b9d",
     borderRadius: 5,
     height: 30,
     width: 110,
@@ -107,14 +107,20 @@ export default function GameInterface(props) {
 
   const fillCategory = () => {
     return listCategory.map((item, index) => {
-      return <MenuItem value={item.categoryid}>{item.categoryname}</MenuItem>;
+      return (
+        <MenuItem key={index} value={item.categoryid}>
+          {item.categoryname}
+        </MenuItem>
+      );
     });
   };
 
   const fillSubCategory = () => {
     return listSubCategory.map((item, index) => {
       return (
-        <MenuItem value={item.subcategoryid}>{item.subcategoryname}</MenuItem>
+        <MenuItem key={index} value={item.subcategoryid}>
+          {item.subcategoryname}
+        </MenuItem>
       );
     });
   };

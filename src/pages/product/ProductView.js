@@ -42,6 +42,7 @@ export default function ProductView(props) {
   const { error } = useSelector((state) => state?.product);
   const { loading } = useSelector((state) => state?.product);
 
+  const [refresh, setRefresh] = useState(false);
   const [startDate, setStartDate] = useState(getCurrentDate());
   const [documents, setDocuments] = useState("");
   const [tc, setTc] = useState("");
@@ -105,6 +106,7 @@ export default function ProductView(props) {
 
   useEffect(() => {
     product && setImage(product.picture);
+    window.scrollTo(0, 0);
   }, [product]); // eslint-disable-line
 
   useEffect(() => {
@@ -158,11 +160,12 @@ export default function ProductView(props) {
           justifyContent: "center",
           alignContent: "center",
         }}
+        key={0}
         onMouseEnter={() => setImage(product?.picture)}
       >
         <img
           alt={""}
-          src={`${serverURL}/images/${product?.picture}`}
+          src={product && `${serverURL}/images/${product.picture}`}
           width={56}
           height={56}
         />
@@ -177,6 +180,7 @@ export default function ProductView(props) {
             justifyContent: "center",
             alignContent: "center",
           }}
+          key={index}
           onMouseEnter={() => setImage(product?.picture)}
         >
           <img
@@ -219,7 +223,7 @@ export default function ProductView(props) {
       ) : (
         <div style={{ overflow: "hidden", padding: 20 }}>
           <Grid container spacing={1}>
-            <Grid product xs={12} sm={6}>
+            <Grid item xs={12} sm={6}>
               <div
                 style={{
                   padding: 15,
@@ -288,7 +292,7 @@ export default function ProductView(props) {
                 </div>
               )}
             </Grid>
-            <Grid product xs={12} sm={6}>
+            <Grid item xs={12} sm={6}>
               <div
                 style={{
                   padding: 10,
@@ -319,6 +323,8 @@ export default function ProductView(props) {
                       productName={productName}
                       startDate={startDate}
                       setStartDate={setStartDate}
+                      refresh={refresh}
+                      setRefresh={setRefresh}
                     />
                   ) : (
                     <ProductViewPlay
@@ -326,6 +332,8 @@ export default function ProductView(props) {
                       productName={productName}
                       startDate={startDate}
                       setStartDate={setStartDate}
+                      refresh={refresh}
+                      setRefresh={setRefresh}
                     />
                   )}
                 </>

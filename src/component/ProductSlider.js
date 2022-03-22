@@ -9,7 +9,7 @@ import { sliderSettings } from "../constant/defaultValues";
 import Slider from "react-slick";
 import Loader from "./Loader";
 
-export const ProductSlider = ({ type }) => {
+export const ProductSlider = ({ type, categoryName, categoryID }) => {
   const classes = useStyles();
 
   const consoles = useSelector((state) => state?.subcategories?.data);
@@ -26,7 +26,11 @@ export const ProductSlider = ({ type }) => {
     type === "CONSOLES" ? consoles : type === "GAMES" ? games : accessories;
 
   const showOffers = () => {
-    return getItem?.map((item, index) => {
+    return (
+      categoryID
+        ? getItem?.filter((item) => item.categoryid.toString() === categoryID)
+        : getItem
+    )?.map((item, index) => {
       const itemName =
         type === "CONSOLES"
           ? item?.subcategoryname
@@ -57,7 +61,7 @@ export const ProductSlider = ({ type }) => {
               className={classes.imageView}
             >
               <img
-                alt={""}
+                alt={itemName}
                 src={`${serverURL}/images/${item?.picture}`}
                 width="150"
               />
@@ -101,6 +105,8 @@ export const ProductSlider = ({ type }) => {
             {" "}
             Recommended For You
           </span>
+        ) : categoryName ? (
+          `${categoryName} - ${type}`
         ) : (
           `TOP ${type} OFFERS`
         )}

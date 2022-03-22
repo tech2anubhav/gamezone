@@ -107,14 +107,20 @@ export default function DisplayGames(props) {
 
   const fillCategory = () => {
     return listCategory.map((item, index) => {
-      return <MenuItem value={item.categoryid}>{item.categoryname}</MenuItem>;
+      return (
+        <MenuItem key={index} value={item.categoryid}>
+          {item.categoryname}
+        </MenuItem>
+      );
     });
   };
 
   const fillSubCategory = () => {
     return listSubCategory.map((item, index) => {
       return (
-        <MenuItem value={item.subcategoryid}>{item.subcategoryname}</MenuItem>
+        <MenuItem key={index} value={item.subcategoryid}>
+          {item.subcategoryname}
+        </MenuItem>
       );
     });
   };

@@ -12,7 +12,13 @@ import {
 import QtySpinner from "../../component/basket/QtySpinner";
 import { addDays, getCurrentDate } from "./Common";
 
-const ProductViewRent = ({ product, productName, startDate, setStartDate }) => {
+const ProductViewRent = ({
+  product,
+  productName,
+  startDate,
+  setStartDate,
+  setRefresh,
+}) => {
   const classes = useStyles();
   const dispatch = useDispatch();
 
@@ -100,6 +106,7 @@ const ProductViewRent = ({ product, productName, startDate, setStartDate }) => {
   };
 
   const handleQtyChange = (quantity) => {
+    setRefresh((r) => !r);
     if (quantity === 0) {
       dispatch(removeFromCart(productName + " - on rent"));
     } else {
@@ -116,17 +123,16 @@ const ProductViewRent = ({ product, productName, startDate, setStartDate }) => {
       item.start_date = startDate;
       item.end_date = endDate;
       item.product = product;
-
       dispatch(addToCart(item));
     }
   };
 
   useEffect(() => {
-    let itemInCart = findProductInCart;
+    let itemInCart = findProductInCart();
     if (itemInCart) {
       setStartDate(itemInCart.start_date);
       setEndDate(itemInCart.end_date);
-    }
+    } else setStartDate(getCurrentDate());
   }, [product]); // eslint-disable-line
 
   const DurationTile = ({ type, rentamt }) => (

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, Fragment } from "react";
 import { makeStyles } from "@material-ui/core/styles";
 import AppBar from "@material-ui/core/AppBar";
 import Toolbar from "@material-ui/core/Toolbar";
@@ -10,29 +10,23 @@ import Menu from "@material-ui/core/Menu";
 import MenuIcon from "@material-ui/icons/Menu";
 import SearchIcon from "@material-ui/icons/Search";
 import MoreIcon from "@material-ui/icons/MoreVert";
-import { postData, serverURL } from "../config/index";
-import { NavigateNext, ShoppingCart } from "@material-ui/icons";
+import { serverURL } from "../config/index";
+import { ShoppingCart } from "@material-ui/icons";
 import { useDispatch, useSelector } from "react-redux";
-import CloseIcon from "@material-ui/icons/Close";
 import TextField from "@material-ui/core/TextField";
 import Autocomplete from "@material-ui/lab/Autocomplete";
 import ShoppingBasketOutlined from "@material-ui/icons/ShoppingCart";
-import Typography from "@material-ui/core/Typography";
-import Fade from "@material-ui/core/Fade";
-import Paper from "@material-ui/core/Paper";
-import Popper from "@material-ui/core/Popper";
 import clsx from "clsx";
 import Drawer from "@material-ui/core/Drawer";
-import { Grid } from "@material-ui/core";
 import Avatar from "@material-ui/core/Avatar";
 import { getCategories } from "../redux/action/categoryAction";
 import { getSubcategories } from "../redux/action/subcategoryAction";
 import { getGames } from "../redux/action/gameAction";
 import { getAccessories } from "../redux/action/accessoryAction";
 import Cart from "./basket/cart";
-import { toast } from "react-toastify";
 import { useHistory } from "react-router-dom";
-import { changeItem } from "./Common";
+import ModeButton from "./Mode";
+import MobileDrawer from "./MobileDrawer";
 
 const useStyle = makeStyles((theme) => ({
   grow: {
@@ -75,18 +69,6 @@ const useStyle = makeStyles((theme) => ({
     borderBottomRightRadius: theme.shape.borderRadius,
   },
 
-  LocationIcon: {
-    padding: theme.spacing(0, 2),
-    color: "#747d8c",
-    //position: "absolute",
-    pointerEvents: "none",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: "#f1f2f6",
-    borderTopLeftRadius: theme.shape.borderRadius,
-    borderBottomLeftRadius: theme.shape.borderRadius,
-  },
   inputRoot: {
     color: "#000",
   },
@@ -151,9 +133,10 @@ const useStyle = makeStyles((theme) => ({
 }));
 
 export default function Header(props) {
-  console.log("props---------->", props);
   const [anchorEl2, setAnchorEl2] = useState(null);
+
   const categories = useSelector((state) => state?.categories?.data);
+  const userData = [];
   const consoles = useSelector((state) => state.subcategories?.data);
   const games = useSelector((state) => state?.games?.data);
   const accessories = useSelector((state) => state?.accessories?.data);
@@ -161,8 +144,8 @@ export default function Header(props) {
 
   const open2 = Boolean(anchorEl2);
 
-  const handleClick2 = (cid, cname) => (event) => {
-    fetchAllSubCategoryByCategory(cid, cname).then((r) => 0);
+  const handleClick2 = (cid) => (event) => {
+    fetchAllItemsInCategory(cid).then((r) => 0);
     setAnchorEl2(event.currentTarget);
   };
 
@@ -173,26 +156,14 @@ export default function Header(props) {
   };
 
   const classes = useStyle();
-  const [anchorEl, setAnchorEl] = React.useState(null);
-  const [mobileMoreAnchorEl, setMobileMoreAnchorEl] = React.useState(null);
+
+  const [allItemsInCategory, setAllItemsInCategory] = useState([]);
+  const [anchorEl, setAnchorEl] = useState(null);
+  const [mobileMoreAnchorEl, setMobileMoreAnchorEl] = useState(null);
   const isMenuOpen = Boolean(anchorEl);
   const isMobileMenuOpen = Boolean(mobileMoreAnchorEl);
-  const [anchorMEl, setAnchorMEl] = React.useState(null);
-  const [placement, setPlacement] = React.useState();
-  const [listGameBC, setListGameBC] = useState([]);
-  const [listAccessoryBC, setListAccessoryBC] = useState([]);
-  const [listSubCategoryBC, setListSubCategoryBC] = useState([]);
   const [drawer, setDrawer] = useState(false);
-  const [fetchNext, setFetchNext] = useState(false);
-  const [fetchNext2, setFetchNext2] = useState(false);
-  const [catName, setCatName] = useState("");
-  const [product, setProduct] = useState("");
   const [myOptions, setMyOptions] = useState([]);
-  const [userData, setUserData] = useState([]);
-  const [open, setOpen] = useState(false);
-  const [changeColor, setChangeColor] = useState(false);
-  const [changeColor2, setChangeColor2] = useState(false);
-  const [mode, setMode] = useState(props.mode);
 
   const [state, setState] = useState({
     left: false,
@@ -202,43 +173,15 @@ export default function Header(props) {
   });
 
   let dispatch = useDispatch();
-  let keys = 0;
 
   /////////////////////Menu Design////////////////////////
 
-  const fetchCategoryData = (cid, cname) => {
-    setCatName(cname);
-    fetchAllSubCategoryByCategory(cid).then((r) => 0);
-    fetchAllAccessoriesByCategory(cid).then((r) => 0);
-    fetchAllGamesByCategory(cid).then((r) => 0);
-    setFetchNext(!fetchNext);
-  };
-
-  const fetchAllSubCategoryByCategory = async (cid) => {
-    let body = { categoryid: cid };
-    let result = await postData(
-      "subcategory/displaysubcategorybycategoryid",
-      body
-    );
-    setListSubCategoryBC(result);
-  };
-
-  const fetchAllAccessoriesByCategory = async (cid) => {
-    let body = { categoryId: cid };
-    let result = await postData("accessories/findaccessory", body);
-    setListAccessoryBC(result);
-  };
-
-  const fetchAllGamesByCategory = async (cid) => {
-    let body = { value: cid };
-    let list = await postData("game/searchgamesbycategory", body);
-    setListGameBC(list);
-  };
-
-  const handleClick = (newPlacement) => (event) => {
-    setAnchorEl(event.currentTarget);
-    setOpen((prev) => placement !== newPlacement || !prev);
-    setPlacement(newPlacement);
+  const fetchAllItemsInCategory = async (cid) => {
+    let allItems = [];
+    allItems.push(...consoles.filter((item) => item.categoryid === cid));
+    allItems.push(...games.filter((item) => item.categoryid === cid));
+    allItems.push(...accessories.filter((item) => item.categoryid === cid));
+    setAllItemsInCategory(allItems);
   };
 
   const toggleDrawer = (anchor, open) => (event) => {
@@ -266,203 +209,22 @@ export default function Header(props) {
     </div>
   );
 
-  const menuCategoryItems = () => {
-    return consoles?.map((item, index) => {
-      return (
-        <Grid item xs={12} spacing={6} key={index}>
-          <div>
-            <MenuItem onClick={handleClose}>{item.subcategoryname}</MenuItem>
-          </div>
-        </Grid>
-      );
-    });
-  };
-
-  const handleClose = () => {
-    setAnchorMEl(null);
-  };
-
-  const list1 = (anchor, item) => (
-    <Grid
-      xs={12}
-      style={{ display: "block", justifyContent: "left", alignItems: "left" }}
-    >
-      <div
-        className={clsx(classes.list, {
-          [classes.fullList]: anchor === "top" || anchor === "bottom",
-        })}
-        role="presentation"
-        onClick={toggleDrawer(anchor, true)}
-        onKeyDown={toggleDrawer(anchor, true)}
-      >
-        <Grid
-          item
-          xs={12}
-          fullWidth
-          style={{
-            display: "flex",
-            justifyContent: "left",
-            alignItems: "left",
-            flexDirection: "column",
-            marginTop: 25,
-            padding: 5,
-          }}
-        >
-          <div
-            style={{
-              fontSize: 16,
-              fontWeight: "bold",
-              letterSpacing: 1,
-              padding: 3,
-              display: "stretch",
-              alignItems: "left",
-            }}
-          >
-            <Popper
-              open={open}
-              anchorEl={anchorEl}
-              placement={placement}
-              transition
-            >
-              {({ TransitionProps }) => (
-                <Fade {...TransitionProps} timeout={350}>
-                  <Paper>
-                    <Typography className={classes.typography}>
-                      <Button onClick={handleClick("right-start")}>
-                        {menuCategoryItems()}
-                      </Button>
-                    </Typography>
-                  </Paper>
-                </Fade>
-              )}
-            </Popper>
-
-            {menuCategory()}
-            <Menu
-              id="simple-menu"
-              anchorEl={anchorMEl}
-              keepMounted
-              open={Boolean(anchorMEl)}
-              onClose={handleClose}
-              getContentAnchorEl={null}
-              anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
-              transformOrigin={{ vertical: "top", horizontal: "right" }}
-            >
-              {menuCategoryItems()}
-            </Menu>
-
-            {/* {menuCategoryItems()} */}
-          </div>
-        </Grid>
-      </div>
-    </Grid>
-  );
-
-  const setDrawerItem = (product) => {
-    setChangeColor(false);
-    setChangeColor2(false);
-    setProduct(product);
-    setFetchNext2(true);
-  };
-
-  const showCategoryData = () => {
-    return (
-      product === "Consoles"
-        ? listSubCategoryBC
-        : product === "Games"
-        ? listGameBC
-        : listAccessoryBC
-    ).map((item, index) => {
-      let itemName =
-        product === "Consoles"
-          ? item.subcategoryname
-          : product === "Games"
-          ? item.gamename
-          : item.accessoryname;
-      return (
-        <div style={{ width: "100%" }} key={index}>
-          <div
-            style={{
-              marginLeft: 20,
-              width: "90%",
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              cursor: "pointer",
-            }}
-          >
-            <span>{itemName}</span>
-
-            <img
-              src={`${serverURL}/images/${item.picture}`}
-              width="100px"
-              height="100px"
-              alt={itemName}
-            />
-          </div>
-          <hr color={"aliceblue"} />
-        </div>
-      );
-    });
-  };
-
   useEffect(() => {
     !categories && dispatch(getCategories());
     !consoles && dispatch(getSubcategories());
     !games && dispatch(getGames());
     !accessories && dispatch(getAccessories());
     !localStorage.getItem("mode") && localStorage.setItem("mode", props.mode);
-
-    // eslint-disable-next-line
-  }, []);
-
-  useEffect(() => {
-    setMode(props.mode);
-  }, [props.mode]);
-
-  const menuCategory = () => {
-    return categories?.map((item, index) => {
-      return (
-        <>
-          <Button
-            className={classes.textStyles2}
-            style={{
-              width: "90%",
-              color: "#000",
-              marginRight: 25,
-              cursor: "pointer",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-            }}
-            onClick={() =>
-              fetchCategoryData(item.categoryid, item.categoryname)
-            }
-          >
-            <img
-              alt={""}
-              src={`${serverURL}/images/${item.icon}`}
-              width="80"
-              height="80"
-            />
-            <span>{item.categoryname}</span>
-            <NavigateNext />
-          </Button>
-          {!index ? <hr color={"aliceblue"} width="100%" /> : <></>}
-        </>
-      );
-    });
-  };
+  }, []); // eslint-disable-line
 
   const menuCategory2 = () => {
     return categories?.map((item, index) => {
       return (
-        <div>
+        <div key={index}>
           <Button
             id="basic-button"
             aria-controls="basic-menu"
             aria-haspopup="true"
-            aria-expanded={open ? "true" : undefined}
             onClick={handleClick2(item.categoryid, item.categoryname)}
             style={{
               color: "#FFF",
@@ -487,38 +249,17 @@ export default function Header(props) {
             }}
             style={{ marginTop: 52 }}
           >
-            {consoles?.map((item, index) => (
-              <MenuItem key={index}>{item.subcategoryname}</MenuItem>
+            {allItemsInCategory?.map((item, index) => (
+              <MenuItem key={index}>
+                {item.subcategoryname}
+                {item.gamename}
+                {item.accessoryname}
+              </MenuItem>
             ))}
           </Menu>
         </div>
       );
     });
-  };
-
-  const turnRentOn = () => {
-    if (
-      !localStorage.getItem("mode") ||
-      localStorage.getItem("mode") === "play"
-    ) {
-      localStorage.setItem("mode", "rent");
-      setMode("rent");
-      if (props.product) {
-        changeItem(props.product, history, "rent");
-      }
-    }
-  };
-
-  const turnPlayOn = () => {
-    const pathname = window.location.pathname;
-    if (pathname.includes("/console")) toast.warn("select a game to play");
-    else if (localStorage.getItem("mode") === "rent") {
-      localStorage.setItem("mode", "play");
-      setMode("play");
-      if (props.product) {
-        changeItem(props.product, history, "play");
-      }
-    }
   };
 
   const showSearchBar = () => {
@@ -593,94 +334,6 @@ export default function Header(props) {
     setDrawer(!drawer);
   };
 
-  const playButton = (view) => {
-    return (
-      <Button
-        className={
-          view === "desktop" ? classes.sectionDesktop : classes.sectionMobile
-        }
-        style={{
-          marginLeft: 30,
-          background: "aliceblue",
-          borderRadius: 20,
-          minWidth: 150,
-        }}
-      >
-        {mode === "rent" ? (
-          <>
-            <Button
-              style={{
-                cursor: "pointer",
-                zIndex: 1,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                borderRadius: 20,
-                background: "rgb(69, 123, 157)",
-                minWidth: "50%",
-                color: "#FFF",
-              }}
-              onClick={turnRentOn}
-            >
-              <strong>RENT</strong>
-            </Button>
-            <Button
-              style={{
-                cursor: "pointer",
-                zIndex: 1,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                borderRadius: 20,
-                background: "aliceblue",
-                width: "50%",
-                color: "cyan",
-              }}
-              onClick={turnPlayOn}
-            >
-              <strong>PLAY</strong>
-            </Button>
-          </>
-        ) : (
-          <>
-            <Button
-              style={{
-                cursor: "pointer",
-                zIndex: 1,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                borderRadius: 20,
-                background: "aliceblue",
-                minWidth: "50%",
-                color: "cyan",
-              }}
-              onClick={turnRentOn}
-            >
-              <strong>RENT</strong>
-            </Button>
-            <Button
-              style={{
-                cursor: "pointer",
-                zIndex: 1,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                borderRadius: 20,
-                background: "rgb(69, 123, 157)",
-                minWidth: "50%",
-                color: "#FFF",
-              }}
-              onClick={turnPlayOn}
-            >
-              <strong>PLAY</strong>
-            </Button>
-          </>
-        )}
-      </Button>
-    );
-  };
-
   ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
   const handleProfileMenuOpen = (event) => {
@@ -694,10 +347,6 @@ export default function Header(props) {
   const handleMenuClose = () => {
     setAnchorEl(null);
     handleMobileMenuClose();
-  };
-
-  const getCurrentUrl = () => {
-    return window.location.href.slice(window.location.href.lastIndexOf("/"));
   };
 
   const handleMobileMenuOpen = (event) => {
@@ -716,20 +365,7 @@ export default function Header(props) {
       onClose={handleMenuClose}
     >
       {!userData.mobileno ? (
-        <MenuItem
-          onClick={() =>
-            history.push(
-              { pathname: "/user_sign_in" },
-              {
-                page: getCurrentUrl(),
-                item: {},
-                listItem: {},
-              }
-            )
-          }
-        >
-          Sign In
-        </MenuItem>
+        <MenuItem onClick={() => history.push("/sign_in")}>Sign In</MenuItem>
       ) : (
         <>
           <MenuItem>My account</MenuItem>
@@ -757,10 +393,10 @@ export default function Header(props) {
             justifyContent: "space-between",
             alignItems: "center",
           }}
-          aria-label={"show" + keys.length + "new items"}
+          aria-label={"show" + cartItems.length + "new items"}
           color="inherit"
         >
-          <Badge badgeContent={keys.length} color="secondary">
+          <Badge badgeContent={cartItems.length} color="secondary">
             <ShoppingCart />
           </Badge>
           <div style={{ fontSize: 14, fontWeight: 500 }}>Cart</div>
@@ -777,7 +413,9 @@ export default function Header(props) {
         >
           <Avatar
             style={{ background: "#000", width: 30, height: 30 }}
-            src={`${serverURL}/images/${userData.picture}`}
+            src={
+              userData.picture ? `${serverURL}/images/${userData.picture}` : ""
+            }
           />
           <span style={{ fontSize: 14, fontWeight: 500 }}>
             {" "}
@@ -788,16 +426,6 @@ export default function Header(props) {
     </Menu>
   );
 
-  const handleFetchNext = (value) => {
-    if (value === 1) {
-      setFetchNext(false);
-      setFetchNext2(false);
-    } else setFetchNext2(false);
-
-    setChangeColor(false);
-    setChangeColor2(false);
-  };
-
   return (
     <div
       style={{ display: "flex", flexDirection: "column" }}
@@ -805,7 +433,7 @@ export default function Header(props) {
     >
       <AppBar
         position="fixed"
-        style={{ background: "rgb(69, 123, 157)", boxShadow: "inherit" }}
+        style={{ background: "#457b9d", boxShadow: "inherit" }}
       >
         <Toolbar>
           <div className={classes.sectionMobile}>
@@ -814,16 +442,19 @@ export default function Header(props) {
               className={classes.menuButton}
               color="inherit"
               aria-label="open drawer"
+              onClick={openDrawer}
             >
-              <MenuIcon style={{ marginLeft: 20 }} onClick={openDrawer} />
+              <MenuIcon style={{ marginLeft: 20 }} />
             </IconButton>
           </div>
           <div style={{ marginRight: 30, cursor: "pointer" }}>
-            <h3 onClick={() => history.push({ pathname: "/home" })}>
-              GameZone
-            </h3>
+            <h3 onClick={() => history.push({ pathname: "/" })}>GameZone</h3>
           </div>
-          {playButton("desktop")}
+          <ModeButton
+            view="desktop"
+            mode={props.mode}
+            product={props.product}
+          />
           <div
             style={{ width: "100%", justifyContent: "center" }}
             className={classes.sectionDesktop}
@@ -863,13 +494,17 @@ export default function Header(props) {
               >
                 <Avatar
                   style={{
-                    color: "rgb(69, 123, 157)",
+                    color: "#457b9d",
                     background: "#FFF",
                     cursor: "pointer",
                     width: 30,
                     height: 30,
                   }}
-                  src={`${serverURL}/images/${userData.picture}`}
+                  src={
+                    userData.picture
+                      ? `${serverURL}/images/${userData.picture}`
+                      : ""
+                  }
                 />
                 <span style={{ fontSize: 14, fontWeight: "bold" }}>
                   {" "}
@@ -897,7 +532,7 @@ export default function Header(props) {
           alignItems: "center",
           marginTop: 64,
           minHeight: 50,
-          background: "rgb(69, 123, 157)",
+          background: "#457b9d",
         }}
         className={classes.sectionDesktop}
       >
@@ -917,310 +552,20 @@ export default function Header(props) {
 
       {renderMobileMenu}
       {renderMenu}
-      {!drawer ? (
-        <></>
-      ) : (
-        <>
-          <div
-            style={{
-              overflow: "hidden",
-              borderTop: "10px solid #FFF",
-              background: "#FFF",
-              display: "flex",
-              justifyContent: "center",
-              flexDirection: "column",
-              alignItems: "center",
-              marginTop: 55,
-              width: "100%",
-              zIndex: 1,
-            }}
-            className={classes.secAppbarMobile}
-          >
-            <div
-              style={{
-                width: "100%",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-around",
-              }}
-            >
-              {playButton("mobile")}
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "flex-end",
-                  width: "33%",
-                }}
-              >
-                <CloseIcon
-                  style={{
-                    cursor: "pointer",
-                    marginBottom: 30,
-                    marginRight: 10,
-                  }}
-                  onClick={() => openDrawer()}
-                />
-              </div>
-            </div>
-          </div>
-          {!fetchNext ? (
-            <div
-              className={classes.textStyles2}
-              style={{
-                marginTop: 70,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                flexDirection: "column",
-              }}
-            >
-              <span>POPULAR CATEGORIES</span>
-              <hr color={"cyan"} width="100%" />
-              {menuCategory()}
-              <div style={{ width: "100%" }}>
-                <hr color={"cyan"} width="100%" />
-                <div
-                  style={{
-                    marginLeft: 20,
-                    marginTop: 20,
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "flex-start",
-                  }}
-                >
-                  <a
-                    href={() => false}
-                    style={{ marginBottom: 10, cursor: "pointer" }}
-                  >
-                    Order Tracker
-                  </a>
-                  <a
-                    href={() => false}
-                    style={{ marginBottom: 10, cursor: "pointer" }}
-                  >
-                    Help & Customer Service
-                  </a>
-                  <a
-                    href={() => false}
-                    style={{ marginBottom: 10, cursor: "pointer" }}
-                  >
-                    Returns
-                  </a>
-                  {!Object.keys(userData).length ? (
-                    <a
-                      href={() => false}
-                      style={{ marginBottom: 10, cursor: "pointer" }}
-                    >
-                      Signup
-                    </a>
-                  ) : (
-                    <a
-                      href={() => false}
-                      style={{ marginBottom: 10, cursor: "pointer" }}
-                    >
-                      My Account
-                    </a>
-                  )}
-                </div>
-              </div>
-            </div>
-          ) : !fetchNext2 ? (
-            <div
-              className={classes.textStyles2}
-              style={{
-                marginTop: 90,
-                width: "100%",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "flex-start",
-              }}
-            >
-              <div
-                style={{ width: "100%", display: "flex", alignItems: "center" }}
-              >
-                <span
-                  onClick={() => handleFetchNext(1)}
-                  style={{
-                    cursor: "pointer",
-                    color: changeColor ? "red" : "navy",
-                  }}
-                >
-                  {changeColor ? (
-                    <u onMouseOut={() => setChangeColor(false)}>Categories</u>
-                  ) : (
-                    <div onMouseOver={() => setChangeColor(true)}>
-                      Categories
-                    </div>
-                  )}
-                </span>
-                <NavigateNext style={{ fontSize: 12, margin: 5 }} />
-                <span style={{ color: "red" }}>{catName}</span>
-              </div>
-              <hr color={"cyan"} width="100%" />
-              <div
-                style={{
-                  width: "100%",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  flexDirection: "column",
-                }}
-              >
-                <Button
-                  className={classes.textStyles2}
-                  style={{
-                    width: "90%",
-                    color: "#000",
-                    marginRight: 25,
-                    cursor: "pointer",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                  }}
-                  onClick={() => setDrawerItem("Consoles")}
-                >
-                  <img
-                    alt={""}
-                    src={`${serverURL}/images/${
-                      catName.includes("Sony") ? "G2.PNG" : "G1.PNG"
-                    }`}
-                    width="80"
-                    height="80"
-                  />
-                  <span>Consoles</span>
-                  <NavigateNext />
-                </Button>
-                <hr color={"aliceblue"} width="100%" />
-                <Button
-                  className={classes.textStyles2}
-                  style={{
-                    width: "90%",
-                    color: "#000",
-                    marginRight: 25,
-                    cursor: "pointer",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                  }}
-                  onClick={() => setDrawerItem("Accessories")}
-                >
-                  <img
-                    alt={""}
-                    src={`${serverURL}/images/${
-                      catName.includes("Sony")
-                        ? "Controller One.jpg"
-                        : "nithodrivepro.webp"
-                    }`}
-                    width="80"
-                    height="80"
-                  />
-                  <span>Accessories</span>
-                  <NavigateNext />
-                </Button>
-                <hr color={"aliceblue"} width="100%" />
-                <Button
-                  className={classes.textStyles2}
-                  style={{
-                    width: "90%",
-                    color: "#000",
-                    marginRight: 25,
-                    cursor: "pointer",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                  }}
-                  onClick={() => setDrawerItem("Games")}
-                >
-                  <img
-                    alt={""}
-                    src={`${serverURL}/images/${
-                      catName.includes("Sony") ? "ps31.jpg" : "ps35.jpg"
-                    }`}
-                    width="80"
-                    height="80"
-                  />
-                  <span>Games</span>
-                  <NavigateNext />
-                </Button>
-                <hr color={"aliceblue"} width="100%" />
-              </div>
-            </div>
-          ) : (
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                marginTop: 90,
-                width: "100%",
-              }}
-              className={classes.textStyles2}
-            >
-              <div
-                style={{
-                  width: "100%",
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "flex-start",
-                }}
-              >
-                <div
-                  style={{
-                    width: "100%",
-                    display: "flex",
-                    alignItems: "center",
-                  }}
-                >
-                  <span
-                    onClick={() => handleFetchNext(1)}
-                    style={{
-                      cursor: "pointer",
-                      color: changeColor ? "red" : "navy",
-                    }}
-                  >
-                    {changeColor ? (
-                      <u onMouseOut={() => setChangeColor(false)}>Categories</u>
-                    ) : (
-                      <div onMouseOver={() => setChangeColor(true)}>
-                        Categories
-                      </div>
-                    )}
-                  </span>
-                  <NavigateNext style={{ fontSize: 12, margin: 5 }} />
-                  <span
-                    onClick={() => handleFetchNext(2)}
-                    style={{
-                      cursor: "pointer",
-                      color: changeColor2 ? "red" : "navy",
-                    }}
-                  >
-                    {changeColor2 ? (
-                      <u onMouseOut={() => setChangeColor2(false)}>{catName}</u>
-                    ) : (
-                      <div onMouseOver={() => setChangeColor2(true)}>
-                        {catName}
-                      </div>
-                    )}
-                  </span>
-                  <NavigateNext style={{ fontSize: 12, margin: 5 }} />
-                  <span style={{ color: "red" }}>{product}</span>
-                </div>
-                <hr color={"cyan"} width="100%" />
-              </div>
-              {showCategoryData()}
-            </div>
-          )}
-        </>
-      )}
-      {!drawer ? (
-        <div className={classes.sectionMobile} style={{ width: "100%" }}>
-          {showSearchBar()}
-        </div>
-      ) : (
-        <></>
-      )}
+
+      <div className={classes.sectionMobile} style={{ width: "100%" }}>
+        {showSearchBar()}
+      </div>
+
+      <MobileDrawer
+        mode={props.mode}
+        drawer={drawer}
+        setDrawer={setDrawer}
+        product={props.product}
+      />
 
       <div>
-        <React.Fragment key={"right"}>
+        <Fragment key={"right"}>
           <Drawer
             anchor={"right"}
             open={state["right"]}
@@ -1228,18 +573,7 @@ export default function Header(props) {
           >
             {list("right")}
           </Drawer>
-        </React.Fragment>
-      </div>
-      <div>
-        <React.Fragment key={"left"}>
-          <Drawer
-            anchor={"left"}
-            open={state["left"]}
-            onClose={toggleDrawer("left", false)}
-          >
-            {list1("left")}
-          </Drawer>
-        </React.Fragment>
+        </Fragment>
       </div>
     </div>
   );

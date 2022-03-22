@@ -4,11 +4,10 @@ import useStyles from "../../assets/css";
 import Button from "@material-ui/core/Button";
 import { totalSlots } from "../../constant/defaultValues";
 import { removeFromCart } from "../../redux/action/cartAction";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 
 export default function SlotSelector(props) {
   const { onChange, product, productName, slots } = props;
-  const cartItems = useSelector((state) => state?.cart?.items);
 
   const classes = useStyles();
   const dispatch = useDispatch();
@@ -18,7 +17,7 @@ export default function SlotSelector(props) {
   useEffect(() => {
     setSelectedSlots(slots);
     // eslint-disable-next-line
-  }, [product, cartItems.length]);
+  }, [product]);
 
   const selectSlot = (e) => {
     let newSlots = slots;

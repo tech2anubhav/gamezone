@@ -16,7 +16,13 @@ import {
 import useStyles from "../../assets/css";
 import { getCurrentDate } from "./Common";
 
-const ProductViewPlay = ({ productName, product, startDate, setStartDate }) => {
+const ProductViewPlay = ({
+  productName,
+  product,
+  startDate,
+  setStartDate,
+  setRefresh,
+}) => {
   const dispatch = useDispatch();
   const classes = useStyles();
   const cartItems = useSelector((state) => state?.cart?.items);
@@ -31,6 +37,7 @@ const ProductViewPlay = ({ productName, product, startDate, setStartDate }) => {
   const [player, setPlayer] = useState(findProductInCart().player || 1);
 
   const handleQtyChange = (slots) => {
+    setRefresh((r) => !r);
     if (!slots.length) {
       dispatch(removeFromCart(productName + " - to play"));
     } else {
@@ -71,7 +78,7 @@ const ProductViewPlay = ({ productName, product, startDate, setStartDate }) => {
   return (
     <div>
       <Grid container spacing={1}>
-        <Grid product item xs={12} sm={6}>
+        <Grid item xs={12} sm={6}>
           <div style={{ padding: 10 }}>
             <div style={{ marginBottom: 10 }}>Select Play Date</div>
             <TextField
@@ -91,7 +98,7 @@ const ProductViewPlay = ({ productName, product, startDate, setStartDate }) => {
           </div>
         </Grid>
 
-        <Grid product item xs={12} sm={6}>
+        <Grid item xs={12} sm={6}>
           <div style={{ padding: 10 }}>
             <div>
               <div>Select Players</div>

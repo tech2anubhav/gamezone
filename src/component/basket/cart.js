@@ -118,7 +118,7 @@ const Cart = () => {
             olor="primary"
             fullWidth
             style={{
-              background: "rgb(69, 123, 157)",
+              background: "#457b9d",
               color: "#FFF",
               fontWeight: 600,
             }}
@@ -163,7 +163,7 @@ const Cart = () => {
               <div
                 style={{
                   fontWeight: 500,
-                  color: "rgb(69, 123, 157)",
+                  color: "#457b9d",
                 }}
               >
                 {itemName.length > 17
@@ -246,18 +246,18 @@ const Cart = () => {
               fontWeight: 400,
               display: "flex",
               alignItems: "center",
-              color: "rgb(69, 123, 157)",
+              color: "#457b9d",
               margin: 10,
             }}
           >
-            <ShoppingCartOutlined style={{ color: "rgb(69, 123, 157)" }} /> Cart
+            <ShoppingCartOutlined style={{ color: "#457b9d" }} /> Cart
           </div>
           <div
             style={{
               fontWeight: 400,
               display: "flex",
               alignItems: "center",
-              color: "rgb(69, 123, 157)",
+              color: "#457b9d",
               margin: 10,
             }}
           >
@@ -268,7 +268,7 @@ const Cart = () => {
 
       <div style={{ borderTop: "1px solid rgb(96, 163, 188)" }}>
         {listCartItems()}
-        {paymentDetails()}
+        {items.length ? paymentDetails() : null}
       </div>
     </div>
   );

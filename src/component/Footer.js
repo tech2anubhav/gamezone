@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React from "react";
 import Grid from "@material-ui/core/Grid";
 import useStyles from "../assets/css";
 import ArrowForwardIosIcon from "@material-ui/icons/ArrowForwardIos";
@@ -245,9 +245,9 @@ export default function Footer(props) {
         style={{
           padding: "5px",
           fontSize: 13,
-          background: "#457b9d",
+          background: "#1e6b7b",
           color: "#FFF",
-          border: "5px solid #457b9d",
+          border: "5px solid #1e6b7b",
           textAlign: "center",
         }}
       >

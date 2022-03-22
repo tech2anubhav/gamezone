@@ -60,7 +60,11 @@ export default function SubCategoryInterface(props) {
 
   const showCategory = () => {
     return listCategory.map((item, index) => {
-      return <MenuItem value={item.categoryid}>{item.categoryname}</MenuItem>;
+      return (
+        <MenuItem key={index} value={item.categoryid}>
+          {item.categoryname}
+        </MenuItem>
+      );
     });
   };
 

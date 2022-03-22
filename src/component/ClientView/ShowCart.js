@@ -31,7 +31,7 @@ const useStyles = makeStyles((theme) => ({
   defaultAddress: {},
   address: {
     color: "#FFF",
-    background: "rgb(69, 123, 157)",
+    background: "#457b9d",
   },
 }));
 export default function ShowCart(props) {
@@ -273,7 +273,7 @@ export default function ShowCart(props) {
   const showAddress = () => {
     return listAddress.map((item, index) => {
       return (
-        <Grid container spacing={2} style={{ padding: 10 }}>
+        <Grid container spacing={2} style={{ padding: 10 }} key={index}>
           <Grid item xs={12}>
             <div
               style={{
@@ -592,7 +592,7 @@ export default function ShowCart(props) {
             Payment Details
           </div>
 
-          <div style={{ display: "flex", flexDirection: "row" }}>
+          <div style={{ display: "flex" }}>
             <div
               style={{
                 fontWeight: 400,
@@ -617,7 +617,7 @@ export default function ShowCart(props) {
             </div>
           </div>
           <Divider />
-          <div style={{ display: "flex", flexDirection: "row" }}>
+          <div style={{ display: "flex" }}>
             <div
               style={{
                 fontWeight: 400,
@@ -642,7 +642,7 @@ export default function ShowCart(props) {
             </div>
           </div>
           <Divider />
-          <div style={{ display: "flex", flexDirection: "row" }}>
+          <div style={{ display: "flex" }}>
             <div
               style={{
                 fontWeight: 400,
@@ -667,7 +667,7 @@ export default function ShowCart(props) {
             </div>
           </div>
           <Divider />
-          <div style={{ display: "flex", flexDirection: "row" }}>
+          <div style={{ display: "flex" }}>
             <div
               style={{
                 fontWeight: 400,
@@ -700,7 +700,7 @@ export default function ShowCart(props) {
             onClick={() => props.history.push({ pathname: "/paymentgateway" })}
             olor="primary"
             fullWidth
-            style={{ background: "rgb(69, 123, 157)", color: "#FFF" }}
+            style={{ background: "#457b9d", color: "#FFF" }}
           >
             Make Payment
           </Button>
@@ -915,7 +915,7 @@ export default function ShowCart(props) {
                   <div
                     style={{
                       display: "flex",
-                      flexDirection: "row",
+
                       justifyContent: "space-between",
                       marginBottom: 10,
                     }}

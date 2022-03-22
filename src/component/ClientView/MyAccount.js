@@ -27,7 +27,7 @@ const style = {
   transform: "translate(-50%, -50%)",
   width: 400,
   bgcolor: "background.paper",
-  border: "2px solid rgb(69, 123, 157)",
+  border: "2px solid #457b9d",
   boxShadow: 24,
   borderRadius: 20,
   p: 4,
@@ -541,7 +541,7 @@ export default function MyAccount(props) {
   const fillAddresses = () => {
     return listAddress.map((item, index) => {
       return (
-        <Grid item xs={12} sm={4}>
+        <Grid item xs={12} sm={4} key={index}>
           <div
             style={{
               padding: 10,

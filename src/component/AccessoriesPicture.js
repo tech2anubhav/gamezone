@@ -85,7 +85,9 @@ export default function AccessoriesPicture(props) {
   const fillSubCategory = () => {
     return listSubCategory.map((item, index) => {
       return (
-        <MenuItem value={item.subcategoryid}>{item.subcategoryname}</MenuItem>
+        <MenuItem key={index} value={item.subcategoryid}>
+          {item.subcategoryname}
+        </MenuItem>
       );
     });
   };

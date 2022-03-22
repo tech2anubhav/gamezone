@@ -171,10 +171,9 @@ const useStyles = makeStyles((theme) => ({
   },
   gridContentFooter: {
     display: "flex",
-    background: "rgb(69, 123, 157)",
+    background: "#457b9d",
   },
   heading: {
-    fontSize: 14,
     color: "ivory",
     fontWeight: "bold",
   },
@@ -182,11 +181,9 @@ const useStyles = makeStyles((theme) => ({
     background: "#fff",
   },
   contentLink: {
-    fontSize: 14,
     color: "#FFF",
     marginTop: 10,
     "&:hover": {
-      color: "brown",
       cursor: "pointer",
       transform: "scale(1.25)",
       transition: "all 0.5s ease 0s",
@@ -237,19 +234,21 @@ const useStyles = makeStyles((theme) => ({
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
-    border: "2px solid rgb(69, 123, 157)",
+    border: "2px solid rgb(96, 163, 188)",
+    color: "#457b9d",
     borderRadius: 5,
     height: 30,
     width: 110,
     cursor: "pointer",
     "&:hover": {
-      background: "rgb(69, 123, 157)",
+      border: "2px solid rgb(96, 163, 188)",
+      background: "rgb(96, 163, 188)",
       color: "#fff",
       fontWeight: 500,
     },
   },
   tsBtnActive: {
-    background: "rgb(69, 123, 157)",
+    background: "#457b9d",
     color: "#FFF",
     fontSize: 14,
     fontWeight: 500,
@@ -257,7 +256,7 @@ const useStyles = makeStyles((theme) => ({
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
-    border: "2px solid rgb(69, 123, 157)",
+    border: "2px solid #457b9d",
     borderRadius: 5,
     height: 30,
     width: 110,
@@ -269,7 +268,6 @@ const useStyles = makeStyles((theme) => ({
     fontSize: 14,
     justifyContent: "center",
     alignItems: "center",
-    border: "2px solid rgb(69, 123, 157)",
     borderRadius: 5,
     height: 30,
     width: 110,
@@ -277,20 +275,20 @@ const useStyles = makeStyles((theme) => ({
   defaultAddress: {},
   address: {
     color: "#FFF",
-    background: "rgb(69, 123, 157)",
+    background: "#457b9d",
   },
 
   editBtnHover: {
-    border: "2px solid rgb(69, 123, 157)",
+    border: "2px solid #457b9d",
     background: "#FFF",
-    color: "rgb(69, 123, 157)",
+    color: "#457b9d",
     fontWeight: "bold",
     borderRadius: 15,
     width: 80,
     height: 30,
     "&:hover": {
       color: "#FFF",
-      background: "rgb(69, 123, 157)",
+      background: "#457b9d",
       // transform: 'scale(1.25)',
       // transition: 'all 0.5s ease 0s',
     },
@@ -360,18 +358,16 @@ const useStyles = makeStyles((theme) => ({
   },
 
   addToCart: {
-    background: "#1e6b7b",
-    color: "#FFF",
+    background: "#457b9d !important",
+    color: "#fff !important",
     fontSize: 12,
-    width: 150,
-    "&:hover": {
-      background: "#1e6b7b",
-    },
+    fontWeight: "bold !important",
   },
 
   countBtn: {
-    color: "#FFF",
-    background: "#1e6b7b",
+    color: "#FFF !important",
+    background: "#457b9d !important",
+    fontWeight: "bold !important",
     width: theme.spacing(4),
     height: theme.spacing(4),
     cursor: "pointer",
@@ -390,6 +386,30 @@ const useStyles = makeStyles((theme) => ({
     justifyContent: "center",
     alignItems: "center",
     height: 200,
+  },
+
+  modeButtonActive: {
+    cursor: "pointer !important",
+    zIndex: 1,
+    display: "flex !important",
+    alignItems: "center !important",
+    justifyContent: "center !important",
+    borderRadius: "20px !important",
+    background: "#457b9d !important",
+    minWidth: "50%",
+    color: "#fff !important",
+  },
+
+  modeButton: {
+    cursor: "pointer !important",
+    zIndex: 1,
+    display: "flex !important",
+    alignItems: "center !important",
+    justifyContent: "center !important",
+    borderRadius: "20px !important",
+    background: "aliceblue !important",
+    width: "50% !important",
+    color: "cyan !important",
   },
 }));
 

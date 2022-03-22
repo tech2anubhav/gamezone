@@ -29,9 +29,9 @@ import { Redirect, Route, Switch } from "react-router-dom";
 // import SignInWithOtp from "./Component/ClientView/SignInWithOtp";
 // import MyAccount from "./Component/ClientView/MyAccount";
 import { ToastContainer } from "react-toastify";
-import Header from "./component/Header";
 import Footer from "./component/Footer";
 import { customerRoutes } from "./routes/customerRoutes";
+import { authRoutes } from "./routes/authRoutes";
 
 function App() {
   const customerRoute = customerRoutes.map((route, index) => {
@@ -52,6 +52,18 @@ function App() {
     ) : null;
   });
 
+  const authRoute = authRoutes.map((route, index) => {
+    return route.component ? (
+      <Route
+        key={index}
+        path={route.path}
+        exact={route.exact}
+        name={route.name}
+        render={(props) => <route.component {...props} title={route.title} />}
+      />
+    ) : null;
+  });
+
   return (
     <>
       <ToastContainer
@@ -67,7 +79,7 @@ function App() {
 
       <Suspense fallback={<div className="loading">loading</div>}>
         <Switch>
-          {/* {authRoutes} */}
+          {authRoute}
           {customerRoute}
         </Switch>
         <Footer />

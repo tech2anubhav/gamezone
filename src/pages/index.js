@@ -27,27 +27,6 @@ export default function Home(props) {
     autoplaySpeed: 2000,
   };
 
-  let consolers = {
-    display: "flex",
-    centerMode: false,
-    flexDirection: "column",
-    responsive: [
-      {
-        breakpoint: 325,
-        setting: {
-          slidesToShow: 1,
-          display: "flex",
-          centerMode: false,
-          flexDirection: "center",
-          alignItems: "center",
-          flexGrow: 1,
-          maxWidth: "100 rem",
-          height: "auto",
-        },
-      },
-    ],
-  };
-
   const showCategories = () =>
     loading ? (
       <Loader />
@@ -65,13 +44,14 @@ export default function Home(props) {
           }}
           key={index}
           onClick={() =>
-            props?.history?.push(`/product_list/${item.categoryid}`)
+            props?.history?.push(
+              `/product_list/${item.categoryname}/${item.categoryid}`
+            )
           }
         >
           <img
             alt={""}
             src={`${serverURL}/images/${item.icon}`}
-            {...consolers}
             width="40%"
             style={{
               justifyContent: "center",
@@ -125,7 +105,6 @@ export default function Home(props) {
             <div
               style={{
                 display: "flex",
-                flexDirection: "row",
                 justifyContent: "center",
                 marginTop: 5,
               }}
@@ -141,15 +120,9 @@ export default function Home(props) {
           </Grid>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <ProductSlider type={"CONSOLES"} />
-        </div>
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <ProductSlider type={"GAMES"} />
-        </div>
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <ProductSlider type={"ACCESSORIES"} />
-        </div>
+        <ProductSlider type={"CONSOLES"} />
+        <ProductSlider type={"GAMES"} />
+        <ProductSlider type={"ACCESSORIES"} />
       </div>
     </div>
   );
