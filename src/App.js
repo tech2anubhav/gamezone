@@ -32,8 +32,11 @@ import { ToastContainer } from "react-toastify";
 import Footer from "./component/Footer";
 import { customerRoutes } from "./routes/customerRoutes";
 import { authRoutes } from "./routes/authRoutes";
+import { useSelector } from "react-redux";
 
 function App() {
+  const { reload } = useSelector((state) => state?.auth);
+
   const customerRoute = customerRoutes.map((route, index) => {
     return route.component ? (
       <Route
@@ -59,7 +62,13 @@ function App() {
         path={route.path}
         exact={route.exact}
         name={route.name}
-        render={(props) => <route.component {...props} title={route.title} />}
+        render={(props) =>
+          route.path === "/sign_in" && reload ? (
+            <Redirect to={"/"} />
+          ) : (
+            <route.component {...props} title={route.title} />
+          )
+        }
       />
     ) : null;
   });

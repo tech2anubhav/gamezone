@@ -1,16 +1,17 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import TextField from "@material-ui/core/TextField";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import Paper from "@material-ui/core/Paper";
 import Grid from "@material-ui/core/Grid";
 import Typography from "@material-ui/core/Typography";
 import { makeStyles } from "@material-ui/core/styles";
 import InputAdornment from "@material-ui/core/InputAdornment";
-import { postData } from "../../config/index";
 import "../../assets/css";
 import { Email, Visibility } from "@material-ui/icons";
 import Button from "@material-ui/core/Button";
 import Header from "../../component/Header";
+import { handleUserSingIn } from "../../redux/action/authAction";
+import { checkMobileNumber, checkPassword } from "../../constant/validation";
 
 const useStyles = makeStyles((theme) => ({
   root: {
@@ -64,112 +65,48 @@ const useStyles = makeStyles((theme) => ({
 
 export default function SignIn(props) {
   const classes = useStyles();
-  const [mobileNumber, setMobileNumber] = useState("");
+  const [inputs, setInputs] = useState({ userName: "", password: "" });
   const [showPassword, setShowPassword] = useState(false);
-  const [password, setPassword] = useState("");
-  const [msg, setMsg] = useState("");
-  const [msgMobile, setMsgMobile] = useState("");
-  const [msgPassword, setMsgPassword] = useState("");
+  const [errors, setErrors] = useState(null);
   let dispatch = useDispatch();
 
-  const handleSignIn = async () => {
-    let body = { mobileno: mobileNumber, password: password };
-    if (mobileNumber.length === 10 || isNaN(parseInt(mobileNumber))) {
-      if (password.length > 7) {
-        let result = await postData("userdetail/checkUser", body);
+  const { reload } = useSelector((state) => state?.auth);
 
-        if (result.result) {
-          dispatch({
-            type: "ADD_USER",
-            payload: [result.data.mobileno, result.data],
-          });
-          if (result.data.cart ? result.data.cart.length > 5 : false) {
-            let cart = JSON.parse(result.data.cart);
-            let keys = Object.keys(cart);
-            for (let i = 0; i < keys.length; i++) {
-              let item = cart[keys[i]];
-              let itemName = item.gamename
-                ? item.slotsSelected
-                  ? item.gamename + " - to play"
-                  : item.gamename + " - on rent"
-                : item.accessoryname
-                ? item.accessoryname
-                : item.subcategoryname;
-              dispatch({
-                type: "ADD_CART",
-                payload: [itemName, item],
-              });
-            }
-          } else {
-            if (localStorage.getItem("cart")) {
-              let body = {
-                cart: localStorage.getItem("cart"),
-                mobileno: mobileNumber,
-              };
+  useEffect(() => {
+    if (reload) {
+      window.location.reload();
+    }
+  }, [reload]);
 
-              let result = await postData("userdetail/addCart", body);
+  const handleSignIn = () => {
+    if (handleValidations())
+      dispatch(
+        handleUserSingIn({
+          userName: inputs.userName,
+          password: inputs.password,
+        })
+      );
+  };
 
-              if (!result.result) {
-                alert("Error");
-              }
-            }
-          }
-        } else {
-          setMsg("INVALID MOBILE_NUMBER or Password");
-          setMsgPassword("");
-          setMsgMobile("");
-        }
-      } else {
-        setMsg("");
-        setMsgMobile("");
-        setMsgPassword("Password must contain minimum 8 characters");
-      }
+  const handleValidations = () => {
+    let error = {
+      userName: checkMobileNumber(inputs.userName),
+      password: checkPassword(inputs.password),
+    };
+    if (error.userName || error.password) {
+      setErrors(error);
+      return false;
     } else {
-      if (password.length <= 7) {
-        setMsg("INVALID MOBILE_NUMBER and Password");
-        setMsgPassword("");
-        setMsgMobile("");
-      } else {
-        setMsg("");
-        setMsgMobile("");
-        setMsgPassword("Password must contain minimum 8 characters");
-      }
+      setErrors(null);
+      return true;
     }
   };
 
-  const checkMobileNumber = (value) => {
-    setMobileNumber(value);
-    if (!value.length) {
-      setMsgMobile("");
-      return 0;
-    }
-    if (!isNaN(value)) {
-      if (value.slice(0, 1) < 6 || value.length !== 10) {
-        setMsgMobile("INVALID_MOBILE_NUMBER");
-        setMsgPassword("");
-        setMsg("");
-      } else {
-        setMsgMobile("");
-      }
-    } else {
-      if (/^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/.test(value))
-        setMsgMobile("");
-      else {
-        setMsgMobile("INVALID_EMAIL");
-        setMsgPassword("");
-        setMsg("");
-      }
-    }
-  };
-
-  const checkPassword = (value) => {
-    setPassword(value);
-    if (value.length > 7) setMsgPassword("");
-    else {
-      checkMobileNumber(mobileNumber);
-      setMsgPassword("Password must contain minimum 8 characters");
-      setMsg("");
-    }
+  const handleChange = (e) => {
+    setInputs((inputs) => ({
+      ...inputs,
+      [e.target.name]: e.target.value,
+    }));
   };
 
   return (
@@ -213,25 +150,29 @@ export default function SignIn(props) {
                     variant="outlined"
                     margin="normal"
                     required
-                    id="mobilenumber"
-                    onChange={(event) => checkMobileNumber(event.target.value)}
+                    id="mobileNumber"
                     label="Email/Mobile"
-                    name="mobilenumber"
-                    autoComplete="mobilenumber"
+                    onChange={handleChange}
+                    name="userName"
+                    autoComplete="userName"
                     autoFocus
                     InputProps={{
                       startAdornment: (
                         <InputAdornment position="start">
-                          {isNaN(parseInt(mobileNumber)) ? <Email /> : "+91 |"}{" "}
+                          {isNaN(parseInt(inputs.userName)) ? (
+                            <Email />
+                          ) : (
+                            "+91 |"
+                          )}{" "}
                         </InputAdornment>
                       ),
                     }}
                   />
-                  {msgMobile !== "" ? (
-                    <div className={classes.textStyles2}>{msgMobile}</div>
-                  ) : (
-                    ""
-                  )}
+                  {errors?.userName ? (
+                    <div className={classes.textStyles2}>
+                      {errors?.userName}
+                    </div>
+                  ) : null}
                 </div>
                 <div
                   style={{
@@ -247,10 +188,10 @@ export default function SignIn(props) {
                     required
                     style={{ width: 280 }}
                     id="password"
-                    onChange={(event) => checkPassword(event.target.value)}
                     label="Password"
+                    onChange={handleChange}
                     name="password"
-                    autoComplete="mobilenumber"
+                    autoComplete="password"
                     InputProps={{
                       startAdornment: (
                         <InputAdornment position="start">
@@ -263,17 +204,12 @@ export default function SignIn(props) {
                       ),
                     }}
                   />
-                  {msgPassword !== "" ? (
-                    <div className={classes.textStyles2}>{msgPassword}</div>
-                  ) : (
-                    ""
-                  )}
+                  {errors?.password ? (
+                    <div className={classes.textStyles2}>
+                      {errors?.password}
+                    </div>
+                  ) : null}
                 </div>
-                {msg !== "" ? (
-                  <div className={classes.textStyles2}>{msg}</div>
-                ) : (
-                  ""
-                )}
                 <Button
                   style={{
                     background: "#457b9d",
@@ -284,7 +220,7 @@ export default function SignIn(props) {
                     height: 30,
                     cursor: "pointer",
                   }}
-                  onClick={() => handleSignIn()}
+                  onClick={handleSignIn}
                 >
                   SIGN-IN
                 </Button>

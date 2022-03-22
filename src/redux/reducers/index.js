@@ -1,5 +1,6 @@
 import { combineReducers } from "redux";
 import { accessoryReducer } from "./accessoryReducer";
+import { authReducer } from "./authReducer";
 import { cartReducer } from "./cartReducer";
 import { categoryReducer } from "./categoryReducer";
 import { gameReducer } from "./gameReducer";
@@ -8,12 +9,13 @@ import { productReducer } from "./productReducer";
 import { subcategoryReducer } from "./subcategoryReducer";
 
 const rootReducers = combineReducers({
-  categories: categoryReducer,
-  subcategories: subcategoryReducer,
-  games: gameReducer,
   accessories: accessoryReducer,
-  product: productReducer,
+  auth: authReducer,
   cart: cartReducer,
+  categories: categoryReducer,
+  games: gameReducer,
+  product: productReducer,
+  subcategories: subcategoryReducer,
 });
 
 const reducers = function combinedRootReducer(state, action) {

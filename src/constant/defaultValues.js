@@ -93,3 +93,40 @@ export const totalSlots = [
   "06PM - 07PM",
   "07PM - 08PM",
 ];
+
+export const accountCards = [
+  {
+    heading: "Your Orders",
+    description: "Track, return, or buy things again",
+    image: "/orders.jpg",
+  },
+  {
+    heading: "Login & Security",
+    description: "Edit login, name, and mobile number",
+    image:
+      "https://images-na.ssl-images-amazon.com/images/G/31/x-locale/cs/ya/images/sign-in-lock._CB485931504_.png",
+    path: "/my_account/my_profile",
+  },
+  {
+    heading: "Premium",
+    description: "View benefits and payment settings",
+    image: "/premium.jpg",
+  },
+  {
+    heading: "Your Addresses",
+    description: "Track, return, or buy things again",
+    image:
+      "https://images-na.ssl-images-amazon.com/images/G/31/x-locale/cs/ya/images/address-map-pin._CB485934183_.png",
+  },
+  {
+    heading: "Payment options",
+    description: "Edit or add payment methods",
+    image:
+      "https://images-na.ssl-images-amazon.com/images/G/31/x-locale/cs/ya/images/Payments._CB485926359_.png",
+  },
+  {
+    heading: "G - points",
+    description: "Earn & use gaming points for new purchases",
+    image: "/gamingpoint.jpg",
+  },
+];

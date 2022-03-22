@@ -27,6 +27,7 @@ import Cart from "./basket/cart";
 import { useHistory } from "react-router-dom";
 import ModeButton from "./Mode";
 import MobileDrawer from "./MobileDrawer";
+import { changeItem } from "./Common";
 
 const useStyle = makeStyles((theme) => ({
   grow: {
@@ -136,7 +137,7 @@ export default function Header(props) {
   const [anchorEl2, setAnchorEl2] = useState(null);
 
   const categories = useSelector((state) => state?.categories?.data);
-  const userData = [];
+  const { user } = useSelector((state) => state?.auth);
   const consoles = useSelector((state) => state.subcategories?.data);
   const games = useSelector((state) => state?.games?.data);
   const accessories = useSelector((state) => state?.accessories?.data);
@@ -144,9 +145,8 @@ export default function Header(props) {
 
   const open2 = Boolean(anchorEl2);
 
-  const handleClick2 = (cid) => (event) => {
-    fetchAllItemsInCategory(cid).then((r) => 0);
-    setAnchorEl2(event.currentTarget);
+  const handleClick2 = (cid) => {
+    fetchAllItemsInCategory(cid);
   };
 
   const history = useHistory();
@@ -225,7 +225,10 @@ export default function Header(props) {
             id="basic-button"
             aria-controls="basic-menu"
             aria-haspopup="true"
-            onClick={handleClick2(item.categoryid, item.categoryname)}
+            onClick={(e) => {
+              setAnchorEl2(e.currentTarget);
+              handleClick2(item.categoryid);
+            }}
             style={{
               color: "#FFF",
               display: "flex",
@@ -250,7 +253,7 @@ export default function Header(props) {
             style={{ marginTop: 52 }}
           >
             {allItemsInCategory?.map((item, index) => (
-              <MenuItem key={index}>
+              <MenuItem key={index} onClick={() => changeItem(item, history)}>
                 {item.subcategoryname}
                 {item.gamename}
                 {item.accessoryname}
@@ -364,11 +367,13 @@ export default function Header(props) {
       open={isMenuOpen}
       onClose={handleMenuClose}
     >
-      {!userData.mobileno ? (
+      {!user.phone ? (
         <MenuItem onClick={() => history.push("/sign_in")}>Sign In</MenuItem>
       ) : (
         <>
-          <MenuItem>My account</MenuItem>
+          <MenuItem onClick={() => history.push("/my_account")}>
+            My account
+          </MenuItem>
           <MenuItem>Log Out</MenuItem>
         </>
       )}
@@ -413,13 +418,11 @@ export default function Header(props) {
         >
           <Avatar
             style={{ background: "#000", width: 30, height: 30 }}
-            src={
-              userData.picture ? `${serverURL}/images/${userData.picture}` : ""
-            }
+            src={user.picture ? `${serverURL}/images/${user.picture}` : ""}
           />
           <span style={{ fontSize: 14, fontWeight: 500 }}>
             {" "}
-            {userData.firstname ? userData.firstname : "Login"}{" "}
+            {user.firstname ? user.firstname : "Login"}{" "}
           </span>
         </div>
       </MenuItem>
@@ -501,14 +504,12 @@ export default function Header(props) {
                     height: 30,
                   }}
                   src={
-                    userData.picture
-                      ? `${serverURL}/images/${userData.picture}`
-                      : ""
+                    user.picture ? `${serverURL}/images/${user.picture}` : ""
                   }
                 />
                 <span style={{ fontSize: 14, fontWeight: "bold" }}>
                   {" "}
-                  {userData.firstname}{" "}
+                  {user.firstname}{" "}
                 </span>
               </div>
             </div>

@@ -1,0 +1,57 @@
+import { Grid } from "@material-ui/core";
+import { useHistory } from "react-router-dom";
+import useStyles from "../../../assets/css";
+
+export default function Card(props) {
+  const classes = useStyles();
+  const history = useHistory();
+  const { heading, image, description, key, path } = props;
+
+  return (
+    <Grid item xs={12} sm={4} key={key}>
+      <div
+        style={{
+          display: "flex",
+          height: 100,
+          width: 300,
+          border: "1px solid cyan",
+          borderRadius: 10,
+          cursor: "pointer",
+        }}
+        onClick={() => history.push(path)}
+      >
+        <div
+          style={{
+            width: 60,
+            display: "flex",
+            justifyContent: "flex-start",
+            alignItems: "center",
+          }}
+        >
+          <img
+            alt={"orders"}
+            src={image}
+            style={{ maxWidth: 70, maxHeight: 70 }}
+          />
+        </div>
+        <div
+          style={{
+            margin: 20,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "flex-start",
+            justifyContent: "flex-start",
+          }}
+        >
+          <span style={{ fontSize: 18 }}>{heading}</span>
+          <span
+            className={classes.textStyles2}
+            style={{ color: "dimgrey", marginTop: 5 }}
+          >
+            {description}
+          </span>
+        </div>
+      </div>
+    </Grid>
+  );
+}
