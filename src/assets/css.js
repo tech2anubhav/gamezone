@@ -132,7 +132,7 @@ const useStyles = makeStyles((theme) => ({
     },
   },
   textStyles: {
-    fontSize: 24,
+    fontSize: 22,
     color: "#636e72",
     fontWeight: 700,
     display: "flex",
@@ -148,21 +148,30 @@ const useStyles = makeStyles((theme) => ({
     fontFamily: 'Georgia,Times,"Times New Roman", serif',
     justifyContent: "center",
   },
+
+  error: {
+    color: "red",
+    fontSize: 12,
+  },
+
   root2: {
     flexGrow: 1,
     background: "#e63946",
     padding: 5,
   },
 
-  userData: {
+  userProfileImage: {
     display: "flex",
-    justifyContent: "space-between",
+    flexDirection: "column",
     alignItems: "center",
+  },
+
+  userProfileForm: {
+    display: "block",
   },
 
   gridContent2: {
     display: "flex",
-    alignItems: "center",
     justifyContent: "center",
     flexDirection: "column",
   },
@@ -368,8 +377,8 @@ const useStyles = makeStyles((theme) => ({
     color: "#FFF !important",
     background: "#457b9d !important",
     fontWeight: "bold !important",
-    width: theme.spacing(4),
-    height: theme.spacing(4),
+    width: "30px !important",
+    height: "30px !important",
     cursor: "pointer",
     margin: 5,
   },
@@ -410,6 +419,15 @@ const useStyles = makeStyles((theme) => ({
     background: "aliceblue !important",
     width: "50% !important",
     color: "cyan !important",
+  },
+
+  imageInput: {
+    display: "none",
+  },
+
+  inputWithError: {
+    display: "flex",
+    flexDirection: "column",
   },
 }));
 

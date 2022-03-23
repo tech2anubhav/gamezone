@@ -26,6 +26,42 @@ export const authReducer = (state = initialState, { type, payload }) => {
         error: payload.error,
       });
 
+    case authActionType.UPDATE_USER_IMAGE_REQUEST:
+      return (state = {
+        ...state,
+      });
+
+    case authActionType.UPDATE_USER_IMAGE_SUCCESS:
+      state.user.picture = payload.newImage;
+      return (state = {
+        ...state,
+      });
+
+    case authActionType.UPDATE_USER_PROFILE_REQUEST:
+      return (state = {
+        ...state,
+        loading: true,
+      });
+
+    case authActionType.UPDATE_USER_PROFILE_SUCCESS:
+      state.user.firstName = payload.user.firstName;
+      state.user.lastName = payload.user.lastName;
+      state.user.email = payload.user.email;
+      state.user.phone = payload.user.phone;
+      state.user.password = payload.user.password;
+      return (state = {
+        ...state,
+        loading: false,
+        error: null,
+      });
+
+    case authActionType.UPDATE_USER_PROFILE_FAILED:
+      return (state = {
+        ...state,
+        loading: false,
+        error: payload.error,
+      });
+
     default:
       return state;
   }

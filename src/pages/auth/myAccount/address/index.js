@@ -1,22 +1,25 @@
 import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import useStyles from "../../../../assets/css";
-import { NavigateNext } from "@material-ui/icons";
+import { CheckCircle, Delete, NavigateNext } from "@material-ui/icons";
+import EditOutlinedIcon from "@material-ui/icons/EditOutlined";
 import AddBoxIcon from "@material-ui/icons/AddBox";
 import { fetchAllAddresses } from "../../../../redux/action/authAction";
 import { Grid } from "@material-ui/core";
+import { Button } from "@mui/material";
 
-const MyAddresses = () => {
+const MyAddresses = (props) => {
   const classes = useStyles();
 
   const { user } = useSelector((state) => state?.auth);
+  const { phone } = props?.match?.params;
   const { addresses } = user;
   const dispatch = useDispatch();
 
   const [changeColor, setChangeColor] = useState(false);
 
   const fillAddresses = () => {
-    return addresses.map((address, index) => {
+    return addresses?.map((address, index) => {
       return (
         <Grid item xs={12} sm={4} key={index}>
           <div
@@ -34,10 +37,7 @@ const MyAddresses = () => {
             <div>
               <div>
                 {user.firstName + " " + user.lastName}{" "}
-                <sup
-                  onClick={() => handleEditAddress(item, true)}
-                  style={{ color: "darkcyan", cursor: "pointer" }}
-                >
+                <sup style={{ color: "darkcyan", cursor: "pointer" }}>
                   <EditOutlinedIcon style={{ fontSize: "small" }} />
                   edit
                 </sup>
@@ -55,20 +55,16 @@ const MyAddresses = () => {
                 alignItems: "center",
               }}
             >
-              <Delete
-                onClick={() => handleDeleteAddress(item)}
-                style={{ fontSize: 20, color: "red" }}
-              />
+              <Delete style={{ fontSize: 20, color: "red" }} />
               <Button
-                disabled={currUser.addressone === address.addressone}
-                onClick={() => handleDefaultAddress(item)}
+                disabled={user.addressone === address.addressone}
                 className={
-                  currUser.addressone === address.addressone
+                  user.addressone === address.addressone
                     ? classes.defaultAddress
                     : classes.address
                 }
               >
-                {currUser.addressone === address.addressone ? (
+                {user.addressone === address.addressone ? (
                   <>
                     <CheckCircle /> Delivering Here
                   </>
@@ -84,8 +80,8 @@ const MyAddresses = () => {
   };
 
   useEffect(() => {
-    dispatch(fetchAllAddresses({ mobileno: user.phone }));
-  }, []);
+    dispatch(fetchAllAddresses({ phone: phone }));
+  }, []); // eslint-disable-line
 
   return (
     <div style={{ width: "100%" }} className={classes.gridContent2}>
@@ -132,10 +128,7 @@ const MyAddresses = () => {
                   alignItems: "flex-start",
                 }}
               >
-                <Button
-                  onClick={() => handleEditAddress(true, false)}
-                  style={{ padding: 10 }}
-                >
+                <Button style={{ padding: 10 }}>
                   <AddBoxIcon style={{ color: "cyan" }} />
                   ADD NEW
                 </Button>

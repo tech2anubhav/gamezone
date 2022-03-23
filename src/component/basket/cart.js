@@ -250,18 +250,10 @@ const Cart = () => {
               margin: 10,
             }}
           >
-            <ShoppingCartOutlined style={{ color: "#457b9d" }} /> Cart
-          </div>
-          <div
-            style={{
-              fontWeight: 400,
-              display: "flex",
-              alignItems: "center",
-              color: "#457b9d",
-              margin: 10,
-            }}
-          >
-            {items?.length ? `${items?.length} Items` : "Cart is empty"}
+            <ShoppingCartOutlined style={{ color: "#457b9d" }} />{" "}
+            {items?.length
+              ? items.length + (items.length > 1 ? " items" : " item")
+              : "Cart is empty"}
           </div>
         </div>
       </div>

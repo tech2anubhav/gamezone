@@ -197,8 +197,7 @@ export default function SignIn(props) {
                         <InputAdornment position="start">
                           {" "}
                           <Visibility
-                            onMouseOver={() => setShowPassword(true)}
-                            onMouseOut={() => setShowPassword(false)}
+                            onClick={() => setShowPassword(!showPassword)}
                           />{" "}
                         </InputAdornment>
                       ),

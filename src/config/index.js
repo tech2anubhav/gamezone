@@ -1,5 +1,5 @@
-let axios = require("axios");
-let serverURL = "http://localhost:4000";
+import axios from "axios";
+const serverURL = "http://localhost:4000";
 
 const getData = async (url) => {
   try {

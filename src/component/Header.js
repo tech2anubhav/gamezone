@@ -278,7 +278,7 @@ export default function Header(props) {
         autoComplete
         autoHighlight
         options={myOptions}
-        id="myInput"
+        // id="myInput"
         renderInput={(params) => (
           <>
             <TextField
@@ -371,7 +371,7 @@ export default function Header(props) {
         <MenuItem onClick={() => history.push("/sign_in")}>Sign In</MenuItem>
       ) : (
         <>
-          <MenuItem onClick={() => history.push("/my_account")}>
+          <MenuItem onClick={() => history.push(`/my_account/${user.phone}`)}>
             My account
           </MenuItem>
           <MenuItem>Log Out</MenuItem>
@@ -489,6 +489,7 @@ export default function Header(props) {
                 style={{
                   width: "50%",
                   display: "flex",
+                  flexDirection: "column",
                   justifyContent: "center",
                   alignItems: "center",
                 }}
@@ -509,7 +510,7 @@ export default function Header(props) {
                 />
                 <span style={{ fontSize: 14, fontWeight: "bold" }}>
                   {" "}
-                  {user.firstname}{" "}
+                  {user.firstName}{" "}
                 </span>
               </div>
             </div>

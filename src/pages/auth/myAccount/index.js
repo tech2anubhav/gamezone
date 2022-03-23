@@ -5,9 +5,9 @@ import Grid from "@material-ui/core/Grid";
 import Card from "./Cards";
 import { accountCards } from "../../../constant/defaultValues";
 
-export default function MyAccount() {
+export default function MyAccount(props) {
   const classes = useStyles();
-
+  const { phone } = props?.match?.params;
   return (
     <div style={{ overflow: "hidden" }}>
       <Header mode={localStorage.getItem("mode")} />
@@ -21,7 +21,11 @@ export default function MyAccount() {
       >
         <div style={{ width: "70%" }} className={classes.gridContent2}>
           <div
-            style={{ width: "100%", justifyContent: "flex-start" }}
+            style={{
+              width: "100%",
+              justifyContent: "flex-start",
+              color: "#457b9d",
+            }}
             className={classes.textStyles}
           >
             Your Account
@@ -37,7 +41,7 @@ export default function MyAccount() {
                   heading={card.heading}
                   description={card.description}
                   image={card.image}
-                  path={card.path}
+                  path={`${card.path}${phone}`}
                 />
               ))}
             </Grid>
