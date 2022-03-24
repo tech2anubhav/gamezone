@@ -37,7 +37,7 @@ export const cartReducer = (state = initialState, { type, payload }) => {
       return (state = {
         ...state,
         loading: false,
-        data: payload.data,
+        items: payload.data ? payload.data : [],
         error: null,
       });
 

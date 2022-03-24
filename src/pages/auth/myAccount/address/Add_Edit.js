@@ -1,5 +1,14 @@
 import { Box, Button, Grid, Modal, TextField } from "@material-ui/core";
 import CloseIcon from "@material-ui/icons/Close";
+import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import useStyles from "../../../../assets/css";
+import { addressFields } from "../../../../constant/defaultValues";
+import {
+  addNewAddress,
+  updateAddress,
+} from "../../../../redux/action/authAction";
+import Loader from "../../../../component/Loader";
 
 const style = {
   position: "absolute",
@@ -16,134 +25,138 @@ const style = {
 };
 
 export default function AddEditModal(props) {
-  const { addAddress, editAddress, handleClose, user, handleAddAddress } =
-    props;
+  const classes = useStyles();
+  const dispatch = useDispatch();
+  const { address, setAddress, add, edit, close } = props;
 
-  const [address1, setAddress1] = useState("");
-  const [address2, setAddress2] = useState("");
-  const [city, setCity] = useState("");
-  const [states, setStates] = useState("");
-  const [zipcode, setZipcode] = useState("");
-  const [currUser, setCurrUser] = useState([]);
-  const [addAddress, setAddAddress] = useState(false);
-  const [editAddress, setEditAddress] = useState(false);
-  const [addressId, setAddressId] = useState("");
-  const [defaultAddress, setDefaultAddress] = useState("");
+  const currAddress = address;
+  const { user, loading } = useSelector((state) => state?.auth);
+  const [addressLookup, setAddressLookup] = useState(false);
+  const [errors, setErrors] = useState(addressFields);
 
-  // const handleDefaultAddress = async (address) => {
-  //   let body = {
-  //     address1: address.addressone,
-  //     address2: address.addresstwo,
-  //     state: address.state,
-  //     city: address.city,
-  //     zipcode: address.zipcode,
-  //     mobileno: address.mobileno,
-  //   };
+  const handleAddAddress = async () => {
+    if (!handleValidations()) {
+      let body = {
+        ...address,
+        phone: user.phone,
+        default: 0,
+      };
 
-  //   let result = await postData("userdetail/defaultAddress", body);
+      if (add) {
+        dispatch(addNewAddress(body, close));
+      } else {
+        body["addressId"] = address.addressId;
 
-  //   if (result.result) {
-  //     alert("Default address changed.");
-  //   } else {
-  //     alert("Fail to change default address.");
-  //   }
+        dispatch(updateAddress(body, close));
+      }
+    }
+  };
+
+  const handleErrors = ({ name, msg }) => {
+    if (name && msg)
+      setErrors((errors) => ({
+        ...errors,
+        [name]: msg,
+      }));
+  };
+
+  // const activateButton = () => {
+  //   if (
+  //     (formFields.name === `${user.firstName} ${user.lastName}` &&
+  //       formFields.email === user.email &&
+  //       formFields.phone === user.phone &&
+  //       formFields.password === user.password) ||
+  //     loading
+  //   )
+  //     return true;
+  //   return false;
   // };
 
-  // const handleAddAddress = async () => {
-  //   let body = {
-  //     address1: address1,
-  //     address2: address2,
-  //     state: states,
-  //     city: city,
-  //     zipcode: zipcode,
-  //     mobileno: user.phone,
-  //     addressid: addressId,
-  //     default: false,
-  //   };
+  const handleValidations = () => {
+    let error = 0;
+    if (!address.addressOne) {
+      handleErrors({ name: "addressOne", msg: "Address is required." });
+      error++;
+    }
 
-  //   if (addAddress) {
-  //     let result = await postData("userAddress/addAddress", body);
-  //     if (result.result === "exist") {
-  //       alert("Address already exist");
-  //       fetchAllAddresses().then((r) => setAddAddress(!addAddress));
-  //     } else if (result.result) {
-  //       alert("Address added successfully");
-  //       await fetchAllAddresses();
-  //       setAddAddress(false);
-  //     }
-  //   } else {
-  //     if (currUser.addressone === defaultAddress) body.default = true;
+    if (!address.addressTwo) {
+      handleErrors({ name: "addressTwo", msg: "Address is required." });
+      error++;
+    }
 
-  //     let result = await postData("userdetail/editAddress", body);
+    if (!address.zipcode) {
+      handleErrors({ name: "zipcode", msg: "Zipcode is required." });
+      error++;
+    }
 
-  //     if (result.result) {
-  //       alert("Address updated successfully.");
-  //       await fetchAllAddresses();
-  //       setEditAddress(false);
-  //     } else {
-  //       alert("Fail to update address.");
-  //     }
-  //   }
-  // };
+    if (
+      (address.zipcode && address.zipcode.length !== 6) ||
+      isNaN(address.zipcode) ||
+      errors.zipcode
+    ) {
+      handleErrors({ name: "zipcode", msg: "Invalid zipcode." });
+      error++;
+    }
 
-  // const handleDeleteAddress = async (address) => {
-  //   if (currUser.addressone === address.addressone)
-  //     alert("Default address cannot be deleted");
-  //   else {
-  //     let result = await postData("userAddress/deleteAddress", {
-  //       addressid: address.addressid,
-  //     });
+    if (!address.state) {
+      handleErrors({ name: "state", msg: "State is required." });
+      error++;
+    }
 
-  //     if (result.result) {
-  //       alert("Address deleted successfully.");
-  //       fetchAllAddresses().then((r) => 0);
-  //     } else alert("Failed to delete address");
-  //   }
-  // };
+    if (!address.city) {
+      handleErrors({ name: "city", msg: "City is required." });
+      error++;
+    }
 
-  // const fetchStateCity = async (value) => {
-  //   setZipcode(value);
-  //   if (value.length === 6) {
-  //     const response = await fetch(
-  //       "https://api.postalpincode.in/pincode/" + value
-  //     );
-  //     const result = await response.json();
-  //     if (result[0].PostOffice) {
-  //       setStates(result[0].PostOffice[0].State);
-  //       setCity(result[0].PostOffice[0].District);
-  //     }
-  //   }
-  // };
+    return error;
+  };
 
-  // const handleEditAddress = (address, current) => {
-  //   if (current) {
-  //     setEditAddress(current);
-  //     setAddAddress(!current);
-  //     setAddress1(address.addressone);
-  //     setAddress2(address.addresstwo);
-  //     setCity(address.city);
-  //     setDefaultAddress(address.addressone);
-  //     setStates(address.state);
-  //     setZipcode(address.zipcode);
-  //     setAddressId(address.addressid);
-  //   } else if (!address && !current) {
-  //     setAddAddress(current);
-  //     setEditAddress(current);
-  //   } else {
-  //     setAddAddress(!current);
-  //     setEditAddress(current);
-  //     setAddress1("");
-  //     setAddress2("");
-  //     setCity("");
-  //     setStates("");
-  //     setZipcode("");
-  //   }
-  // };
+  const handleAddressChange = (e) => {
+    if (e.target.name === "zipcode" && e.target.value.length === 6)
+      lookupAddress(e.target.value);
+    setAddress((address) => ({
+      ...address,
+      [e.target.name]: e.target.value,
+    }));
+    setErrors((errors) => ({ ...errors, [e.target.name]: "" }));
+
+    console.log(address);
+    console.log(currAddress);
+  };
+
+  const lookupAddress = async (zipcode) => {
+    if (zipcode.length === 6) {
+      setAddressLookup(true);
+      const response = await fetch(
+        "https://api.postalpincode.in/pincode/" + zipcode
+      );
+      const result = await response.json();
+      setAddressLookup(false);
+      console.log(result);
+      if (result[0].Status === "Success") {
+        handleAddressChange({
+          target: { name: "state", value: result[0].PostOffice[0].State },
+        });
+        handleAddressChange({
+          target: { name: "city", value: result[0].PostOffice[0].District },
+        });
+        setErrors(addressFields);
+      } else {
+        handleAddressChange({
+          target: { name: "state", value: "" },
+        });
+        handleAddressChange({
+          target: { name: "city", value: "" },
+        });
+        handleErrors({ name: "zipcode", msg: result[0].Message });
+      }
+    }
+  };
 
   return (
     <Modal
-      open={addAddress || editAddress}
-      onClose={handleClose}
+      open={add || edit}
+      onClose={close}
       aria-labelledby="modal-modal-title"
       aria-describedby="modal-modal-description"
     >
@@ -155,46 +168,99 @@ export default function AddEditModal(props) {
             alignItems: "flex-start",
           }}
         >
-          <div
-            onClick={handleClose}
-            style={{
-              border: "outset",
-              background: "blue",
-              color: "primary",
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              cursor: "pointer",
-            }}
-          >
-            <CloseIcon style={{ color: "#FFF" }} />
+          <div onClick={close} className={classes.closeIcon}>
+            <CloseIcon />
           </div>
         </div>
-        <Grid container spacing={1} style={{ padding: 10 }}>
+        <Grid container spacing={2}>
           <Grid item xs={12}>
             <h4>
-              Hi {user.firstname} {user.lastname}{" "}
+              Hi, {user.firstName} {user.lastName}{" "}
             </h4>
-            <h5>{addAddress ? "Add" : "Edit"} your address..</h5>
+            <div style={{ marginBottom: 10 }}>
+              {add ? "Add" : "Edit"} your address..
+            </div>
           </Grid>
           <Grid item xs={12}>
-            <TextField fullWidth variant="outlined" label="Flat, House no." />
+            <div className={classes.inputWithError}>
+              <TextField
+                value={address.addressOne}
+                fullWidth
+                name={"addressOne"}
+                onChange={handleAddressChange}
+                variant="outlined"
+                label="Flat, House no."
+              />
+              {errors?.addressOne ? (
+                <div className={classes.error}>{errors?.addressOne}</div>
+              ) : null}
+            </div>
           </Grid>
 
           <Grid item xs={12}>
-            <TextField fullWidth variant="outlined" label="Area, Street" />
+            <div className={classes.inputWithError}>
+              <TextField
+                value={address.addressTwo}
+                fullWidth
+                name={"addressTwo"}
+                onChange={handleAddressChange}
+                variant="outlined"
+                label="Area, Street"
+              />
+              {errors?.addressTwo ? (
+                <div className={classes.error}>{errors?.addressTwo}</div>
+              ) : null}
+            </div>
           </Grid>
 
           <Grid item xs={12}>
-            <TextField fullWidth variant="outlined" label="Zipcode" />
+            <div className={classes.inputWithError}>
+              <TextField
+                value={address.zipcode}
+                fullWidth
+                name={"zipcode"}
+                onChange={handleAddressChange}
+                variant="outlined"
+                label="Zipcode"
+              />
+              {errors?.zipcode ? (
+                <div className={classes.error}>{errors?.zipcode}</div>
+              ) : null}
+            </div>
           </Grid>
 
           <Grid item xs={12}>
-            <TextField fullWidth variant="outlined" label="State" />
+            <div className={classes.inputWithError}>
+              <TextField
+                value={addressLookup ? "loading.." : address.state}
+                fullWidth
+                name={"state"}
+                disabled={addressLookup}
+                onChange={handleAddressChange}
+                variant="outlined"
+                label="State"
+              />
+              {errors?.state ? (
+                <div className={classes.error}>{errors?.state}</div>
+              ) : null}
+            </div>
           </Grid>
 
           <Grid item xs={12}>
-            <TextField fullWidth variant="outlined" label="City" />
+            <div className={classes.inputWithError}>
+              <TextField
+                value={addressLookup ? "loading.." : address.city}
+                fullWidth
+                name={"city"}
+                disabled={addressLookup}
+                onChange={handleAddressChange}
+                variant="outlined"
+                label="City"
+              />
+              {errors?.city ? (
+                <div className={classes.error}>{errors?.city}</div>
+              ) : null}
+            </div>
           </Grid>
 
           <Grid item xs={12}>
@@ -202,9 +268,15 @@ export default function AddEditModal(props) {
               fullWidth
               variant="contained"
               onClick={handleAddAddress}
-              color="primary"
+              className={classes.addToCart}
             >
-              {addAddress ? "Add Address" : "Update Address"}
+              {loading ? (
+                <Loader color={"#fff"} />
+              ) : add ? (
+                "Add Address"
+              ) : (
+                "Update Address"
+              )}
             </Button>
           </Grid>
         </Grid>

@@ -252,7 +252,7 @@ const Cart = () => {
           >
             <ShoppingCartOutlined style={{ color: "#457b9d" }} />{" "}
             {items?.length
-              ? items.length + (items.length > 1 ? " items" : " item")
+              ? items?.length + (items?.length > 1 ? " items" : " item")
               : "Cart is empty"}
           </div>
         </div>
@@ -260,7 +260,7 @@ const Cart = () => {
 
       <div style={{ borderTop: "1px solid rgb(96, 163, 188)" }}>
         {listCartItems()}
-        {items.length ? paymentDetails() : null}
+        {items?.length ? paymentDetails() : null}
       </div>
     </div>
   );

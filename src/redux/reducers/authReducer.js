@@ -8,12 +8,15 @@ export const authReducer = (state = initialState, { type, payload }) => {
       return (state = { ...state, loading: true, authenticating: true });
 
     case authActionType.USER_SIGNIN_SUCCESS:
+      let user = { ...state.user, ...payload.data };
+      delete user.cart;
+
       return (state = {
         ...state,
         loading: false,
         authenticating: false,
         token: payload.token,
-        user: payload.data,
+        user: user,
         error: null,
         reload: true,
       });
@@ -56,6 +59,116 @@ export const authReducer = (state = initialState, { type, payload }) => {
       });
 
     case authActionType.UPDATE_USER_PROFILE_FAILED:
+      return (state = {
+        ...state,
+        loading: false,
+        error: payload.error,
+      });
+
+    case authActionType.GET_USER_ADDRESS_REQUEST:
+      return (state = {
+        ...state,
+        loading: true,
+      });
+
+    case authActionType.GET_USER_ADDRESS_SUCCESS:
+      state.user.addresses = payload.addresses;
+      return (state = {
+        ...state,
+        loading: false,
+      });
+
+    case authActionType.GET_USER_ADDRESS_FAILED:
+      return (state = {
+        ...state,
+        loading: false,
+        error: payload.error,
+      });
+
+    case authActionType.ADD_NEW_ADDRESS_REQUEST:
+      return (state = {
+        ...state,
+        loading: true,
+      });
+
+    case authActionType.ADD_NEW_ADDRESS_SUCCESS:
+      state.user.addresses.push(payload.newAddress);
+      return (state = {
+        ...state,
+        loading: false,
+      });
+
+    case authActionType.ADD_NEW_ADDRESS_FAILED:
+      return (state = {
+        ...state,
+        loading: false,
+        error: payload.error,
+      });
+
+    case authActionType.UPDATE_ADDRESS_REQUEST:
+      return (state = {
+        ...state,
+        loading: true,
+      });
+
+    case authActionType.UPDATE_ADDRESS_SUCCESS:
+      state.user.addresses.forEach((address, index) => {
+        if (address.addressId === payload.address.addressId) {
+          state.user.addresses[index] = payload.address;
+        }
+      });
+      return (state = {
+        ...state,
+        loading: false,
+      });
+
+    case authActionType.UPDATE_ADDRESS_FAILED:
+      return (state = {
+        ...state,
+        loading: false,
+        error: payload.error,
+      });
+
+    case authActionType.DELETE_ADDRESS_REQUEST:
+      return (state = {
+        ...state,
+        loading: true,
+      });
+
+    case authActionType.DELETE_ADDRESS_SUCCESS:
+      state.user.addresses = state.user.addresses.filter(
+        (address) => address.addressId !== payload.addressId
+      );
+      return (state = {
+        ...state,
+        loading: false,
+      });
+
+    case authActionType.DELETE_ADDRESS_FAILED:
+      return (state = {
+        ...state,
+        loading: false,
+        error: payload.error,
+      });
+
+    case authActionType.MAKE_DEFAULT_ADDRESS_REQUEST:
+      return (state = {
+        ...state,
+        loading: true,
+      });
+
+    case authActionType.MAKE_DEFAULT_ADDRESS_SUCCESS:
+      state.user.addresses.forEach((address, index) => {
+        if (address.addressId === payload.addressId) {
+          state.user.addresses[index].isDefault = 1;
+        } else state.user.addresses[index].isDefault = 0;
+      });
+      return (state = {
+        ...state,
+        loading: false,
+      });
+
+    case authActionType.MAKE_DEFAULT_ADDRESS_FAILED:
       return (state = {
         ...state,
         loading: false,

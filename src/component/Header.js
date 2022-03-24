@@ -398,10 +398,10 @@ export default function Header(props) {
             justifyContent: "space-between",
             alignItems: "center",
           }}
-          aria-label={"show" + cartItems.length + "new items"}
+          aria-label={"show" + cartItems?.length + "new items"}
           color="inherit"
         >
-          <Badge badgeContent={cartItems.length} color="secondary">
+          <Badge badgeContent={cartItems?.length} color="secondary">
             <ShoppingCart />
           </Badge>
           <div style={{ fontSize: 14, fontWeight: 500 }}>Cart</div>
@@ -480,7 +480,7 @@ export default function Header(props) {
                   onClick={toggleDrawer("right", true)}
                   color="inherit"
                 >
-                  <Badge badgeContent={cartItems.length} color="secondary">
+                  <Badge badgeContent={cartItems?.length} color="secondary">
                     <ShoppingBasketOutlined />
                   </Badge>
                 </IconButton>
