@@ -23,7 +23,7 @@ export default function QtySpinner({ quantity, onChange, product }) {
   useEffect(() => {
     setQty(quantity);
     // eslint-disable-next-line
-  }, [product, cartItems?.length]);
+  }, [product, cartItems]);
 
   return (
     <div>

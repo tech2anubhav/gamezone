@@ -71,6 +71,7 @@ export default function SignIn(props) {
   let dispatch = useDispatch();
 
   const { reload } = useSelector((state) => state?.auth);
+  const cartItems = useSelector((state) => state?.cart?.items);
 
   useEffect(() => {
     if (reload) {
@@ -84,6 +85,7 @@ export default function SignIn(props) {
         handleUserSingIn({
           userName: inputs.userName,
           password: inputs.password,
+          cartItems: JSON.stringify(cartItems),
         })
       );
   };

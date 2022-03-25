@@ -17,7 +17,7 @@ export default function SlotSelector(props) {
   useEffect(() => {
     setSelectedSlots(slots);
     // eslint-disable-next-line
-  }, [product]);
+  }, [product, slots]);
 
   const selectSlot = (e) => {
     let newSlots = slots;

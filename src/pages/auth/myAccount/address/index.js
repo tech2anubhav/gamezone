@@ -38,78 +38,84 @@ const MyAddresses = (props) => {
   }
 
   const FillAddresses = () =>
-    addresses?.map((address, index) => (
-      <Grid
-        item
-        xs={12}
-        sm={4}
-        key={index}
-        style={{ opacity: selected === address.addressId && loading && 0.5 }}
-      >
-        <div className={classes.addressCont}>
-          <div>
-            <div>
-              {user.firstName + " " + user.lastName}{" "}
-              <sup
-                style={{ color: "darkcyan", cursor: "pointer" }}
-                onClick={() => {
-                  setEditAddress(true);
-                  setAddress(address);
-                }}
-              >
-                <EditOutlinedIcon style={{ fontSize: "small" }} />
-                edit
-              </sup>
-            </div>
-            <div>
-              {address?.zipcode}, {address?.addressOne}, {address?.addressTwo},{" "}
-              {address?.city}, {address?.state}
-            </div>
-          </div>
-          <div
+    addresses
+      ? addresses.map((address, index) => (
+          <Grid
+            item
+            xs={12}
+            sm={4}
+            key={index}
             style={{
-              width: "100%",
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
+              opacity: selected === address.addressId && loading && 0.5,
             }}
           >
-            <Delete
-              style={{ fontSize: 20, color: "red", cursor: "pointer" }}
-              onClick={() => {
-                if (address.isDefault)
-                  toast.warn("Default address cannot be deleted.");
-                else {
-                  dispatch(deleteAddress({ addressId: address.addressId }));
-                  setSelected(address.addressId);
-                }
-              }}
-            />
-            <Button
-              onClick={() => {
-                setSelected(address.addressId);
-                dispatch(makeDefault({ addressId: address.addressId }));
-              }}
-              disabled={address?.isDefault}
-              className={
-                address?.isDefault ? classes.defaultAddress : classes.address
-              }
-            >
-              {loading && address.addressId === selected ? (
-                <Loader />
-              ) : address.isDefault ? (
-                <>
-                  <CheckCircle style={{ fontSize: 16 }} />
-                  {"  "} Default
-                </>
-              ) : (
-                "Make default"
-              )}
-            </Button>
-          </div>
-        </div>
-      </Grid>
-    ));
+            <div className={classes.addressCont}>
+              <div>
+                <div>
+                  {user.firstName + " " + user.lastName}{" "}
+                  <sup
+                    style={{ color: "darkcyan", cursor: "pointer" }}
+                    onClick={() => {
+                      setEditAddress(true);
+                      setAddress(address);
+                    }}
+                  >
+                    <EditOutlinedIcon style={{ fontSize: "small" }} />
+                    edit
+                  </sup>
+                </div>
+                <div>
+                  {address?.zipcode}, {address?.addressOne},{" "}
+                  {address?.addressTwo}, {address?.city}, {address?.state}
+                </div>
+              </div>
+              <div
+                style={{
+                  width: "100%",
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}
+              >
+                <Delete
+                  style={{ fontSize: 20, color: "red", cursor: "pointer" }}
+                  onClick={() => {
+                    if (address.isDefault)
+                      toast.warn("Default address cannot be deleted.");
+                    else {
+                      dispatch(deleteAddress({ addressId: address.addressId }));
+                      setSelected(address.addressId);
+                    }
+                  }}
+                />
+                <Button
+                  onClick={() => {
+                    setSelected(address.addressId);
+                    dispatch(makeDefault({ addressId: address.addressId }));
+                  }}
+                  disabled={address?.isDefault === 1}
+                  className={
+                    address?.isDefault
+                      ? classes.defaultAddress
+                      : classes.address
+                  }
+                >
+                  {loading && address.addressId === selected ? (
+                    <Loader />
+                  ) : address.isDefault ? (
+                    <>
+                      <CheckCircle style={{ fontSize: 16 }} />
+                      {"  "} Default
+                    </>
+                  ) : (
+                    "Make default"
+                  )}
+                </Button>
+              </div>
+            </div>
+          </Grid>
+        ))
+      : null;
 
   const view = () => (
     <Grid container spacing={3}>
@@ -132,7 +138,7 @@ const MyAddresses = (props) => {
   );
 
   useEffect(() => {
-    !addresses.length && dispatch(getAllAddresses({ phone: phone }));
+    !addresses && dispatch(getAllAddresses({ phone: phone }));
   }, []); // eslint-disable-line
 
   return (

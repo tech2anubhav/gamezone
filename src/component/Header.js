@@ -214,7 +214,8 @@ export default function Header(props) {
     !consoles && dispatch(getSubcategories());
     !games && dispatch(getGames());
     !accessories && dispatch(getAccessories());
-    !localStorage.getItem("mode") && localStorage.setItem("mode", props.mode);
+    !localStorage.getItem("mode") &&
+      localStorage.setItem("mode", props.mode ? props.mode : "rent");
   }, []); // eslint-disable-line
 
   const menuCategory2 = () => {
@@ -374,7 +375,7 @@ export default function Header(props) {
           <MenuItem onClick={() => history.push(`/my_account/${user.phone}`)}>
             My account
           </MenuItem>
-          <MenuItem>Log Out</MenuItem>
+          <MenuItem onClick={() => localStorage.clear()}>Log Out</MenuItem>
         </>
       )}
     </Menu>

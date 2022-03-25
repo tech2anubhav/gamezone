@@ -8,15 +8,11 @@ export const authReducer = (state = initialState, { type, payload }) => {
       return (state = { ...state, loading: true, authenticating: true });
 
     case authActionType.USER_SIGNIN_SUCCESS:
-      let user = { ...state.user, ...payload.data };
-      delete user.cart;
-
       return (state = {
         ...state,
         loading: false,
         authenticating: false,
-        token: payload.token,
-        user: user,
+        user: payload.data,
         error: null,
         reload: true,
       });

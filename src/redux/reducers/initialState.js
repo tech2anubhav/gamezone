@@ -1,5 +1,4 @@
 const initialState = {
-  token: null,
   user: {
     addresses: [],
     firstName: "",
@@ -7,6 +6,7 @@ const initialState = {
     email: "",
     phone: "",
     picture: "",
+    token: null,
   },
 
   reload: false,

@@ -3,30 +3,44 @@ import { postData, postDataAndImage } from "../../config";
 import { authActionType } from "../constant/authActionType";
 import { cartActionType } from "../constant/cartActionType";
 
-export const handleUserSingIn = (data) => async (dispatch) => {
-  dispatch({ type: authActionType.USER_SIGNIN_REQUEST });
-  const response = await postData("userdetail/checkUser", data);
+export const handleUserSingIn =
+  ({ userName, password, cartItems }) =>
+  async (dispatch) => {
+    dispatch({ type: authActionType.USER_SIGNIN_REQUEST });
+    const response = await postData("userdetail/checkUser", {
+      userName,
+      password,
+    });
 
+    if (response.status === 200) {
+      const data = response.data;
+      toast.success(response.message);
+      dispatch({
+        type: authActionType.USER_SIGNIN_SUCCESS,
+        payload: { data: data },
+      });
+      dispatch(getUserCart({ phone: data?.phone, cartItems: cartItems }));
+    } else {
+      const error = response.error;
+      dispatch({ type: authActionType.USER_SIGNIN_FAILED, payload: { error } });
+      toast.error(error);
+    }
+  };
+
+export const getUserCart = (body) => async (dispatch) => {
+  dispatch({ type: cartActionType.GET_USER_CART_REQUEST });
+  let response = await postData("userCart/getCart", body);
   if (response.status === 200) {
-    const data = response.data;
     dispatch({
-      type: authActionType.USER_SIGNIN_SUCCESS,
-      payload: { data: data.data, token: data.token },
+      type: cartActionType.GET_USER_CART_SUCCESS,
+      payload: { cart: response.data },
     });
-    dispatch({
-      type: authActionType.USER_SIGNIN_SUCCESS,
-      payload: { data: data.data, token: data.token },
-    });
-    dispatch({
-      type: cartActionType.GET_CART_SUCCESS,
-      payload: { data: JSON.parse(data.data.cart) },
-    });
-    toast.success(response.message);
   } else {
-    console.log(response);
-    const error = response.error;
-    dispatch({ type: authActionType.USER_SIGNIN_FAILED, payload: { error } });
-    toast.error(error);
+    dispatch({
+      type: cartActionType.GET_USER_CART_FAILED,
+      payload: { error: response.error },
+    });
+    toast.error(response.error);
   }
 };
 

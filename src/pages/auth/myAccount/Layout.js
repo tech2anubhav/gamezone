@@ -37,7 +37,10 @@ export default function AccountContainer(props) {
             {accountCards
               .filter((card) => path === `${card.path}:phone`)
               .map((card, index) => (
-                <>
+                <div
+                  style={{ display: "flex", alignItems: "flex-end" }}
+                  key={index}
+                >
                   <NavigateNext style={{ color: "#457b9d" }} />
                   <div
                     key={index}
@@ -46,7 +49,7 @@ export default function AccountContainer(props) {
                   >
                     {card.heading}
                   </div>
-                </>
+                </div>
               ))}
           </div>
           <div

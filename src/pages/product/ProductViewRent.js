@@ -4,13 +4,9 @@ import { useEffect, useState } from "react";
 import TodayIcon from "@material-ui/icons/Today";
 import useStyles from "../../assets/css";
 import { useDispatch, useSelector } from "react-redux";
-import {
-  addToCart,
-  removeFromCart,
-  UpdateCartItem,
-} from "../../redux/action/cartAction";
+import { removeFromCart, addToCart } from "../../redux/action/cartAction";
 import QtySpinner from "../../component/basket/QtySpinner";
-import { addDays, getCurrentDate } from "./Common";
+import { addDays, getCurrentDate, updateItemInCart } from "./Common";
 
 const ProductViewRent = ({
   product,
@@ -23,6 +19,8 @@ const ProductViewRent = ({
   const dispatch = useDispatch();
 
   const cartItems = useSelector((state) => state?.cart?.items);
+  const { cartId } = useSelector((state) => state?.cart);
+  const { token } = useSelector((state) => state?.auth?.user);
   const rentamt = product?.offer > 0 ? product?.offer : product?.rentamt;
 
   const [endDate, setEndDate] = useState(addDays(1, getCurrentDate()));
@@ -36,12 +34,14 @@ const ProductViewRent = ({
     setEndDate(ed);
     let itemInCart = findProductInCart();
     if (itemInCart) {
-      dispatch(
-        UpdateCartItem(
-          itemInCart,
-          ["start_date", "end_date", "duration"],
-          [sd, ed, duration]
-        )
+      updateItemInCart(
+        cartId,
+        cartItems,
+        itemInCart,
+        ["start_date", "end_date", "duration"],
+        [sd, ed, duration],
+        dispatch,
+        token
       );
       return;
     }
@@ -56,12 +56,14 @@ const ProductViewRent = ({
 
     let itemInCart = findProductInCart();
     if (itemInCart && updateItem) {
-      dispatch(
-        UpdateCartItem(
-          itemInCart,
-          ["start_date", "end_date", "duration"],
-          [startDate, endDate, diffDays]
-        )
+      updateItemInCart(
+        cartId,
+        cartItems,
+        itemInCart,
+        ["start_date", "end_date", "duration"],
+        [startDate, endDate, diffDays],
+        dispatch,
+        token
       );
     }
 
@@ -87,12 +89,14 @@ const ProductViewRent = ({
 
     let itemInCart = findProductInCart();
     if (itemInCart) {
-      dispatch(
-        UpdateCartItem(
-          itemInCart,
-          ["start_date", "end_date", "duration"],
-          [sd, ed, days]
-        )
+      updateItemInCart(
+        cartId,
+        cartItems,
+        itemInCart,
+        ["start_date", "end_date", "duration"],
+        [sd, ed, days],
+        dispatch,
+        token
       );
     }
   };
@@ -112,7 +116,15 @@ const ProductViewRent = ({
     } else {
       let itemInCart = findProductInCart();
       if (itemInCart) {
-        dispatch(UpdateCartItem(itemInCart, ["cart_quantity"], [quantity]));
+        updateItemInCart(
+          cartId,
+          cartItems,
+          itemInCart,
+          ["cart_quantity"],
+          [quantity],
+          dispatch,
+          token
+        );
         return;
       }
       let item = {};
@@ -123,7 +135,10 @@ const ProductViewRent = ({
       item.start_date = startDate;
       item.end_date = endDate;
       item.product = product;
-      dispatch(addToCart(item));
+
+      let items = [...cartItems, item];
+      dispatch(addToCart(cartId, items, token));
+      console.log(items);
     }
   };
 

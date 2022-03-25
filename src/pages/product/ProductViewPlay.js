@@ -8,13 +8,9 @@ import {
   SportsEsports,
 } from "@material-ui/icons";
 import SlotSelector from "../../component/basket/SlotSelector";
-import {
-  addToCart,
-  removeFromCart,
-  UpdateCartItem,
-} from "../../redux/action/cartAction";
+import { removeFromCart, addToCart } from "../../redux/action/cartAction";
 import useStyles from "../../assets/css";
-import { getCurrentDate } from "./Common";
+import { getCurrentDate, updateItemInCart } from "./Common";
 
 const ProductViewPlay = ({
   productName,
@@ -26,6 +22,8 @@ const ProductViewPlay = ({
   const dispatch = useDispatch();
   const classes = useStyles();
   const cartItems = useSelector((state) => state?.cart?.items);
+  const { cartId } = useSelector((state) => state?.cart);
+  const { token } = useSelector((state) => state?.auth?.user);
 
   const findProductInCart = () => {
     for (let i = 0; i < cartItems?.length; i++) {
@@ -43,7 +41,15 @@ const ProductViewPlay = ({
     } else {
       let itemInCart = findProductInCart();
       if (itemInCart.slotsSelected) {
-        dispatch(UpdateCartItem(itemInCart, ["slotsSelected"], [slots]));
+        updateItemInCart(
+          cartId,
+          cartItems,
+          itemInCart,
+          ["slotsSelected", "duration"],
+          [slots, slots.length],
+          dispatch,
+          token
+        );
         return;
       }
       let item = {};
@@ -55,7 +61,9 @@ const ProductViewPlay = ({
       item.play_date = startDate;
       item.product = product;
 
-      dispatch(addToCart(item));
+      let items = [...cartItems, item];
+
+      dispatch(addToCart(cartId, items, token));
     }
   };
 
@@ -63,7 +71,15 @@ const ProductViewPlay = ({
     setPlayer(value);
     let itemInCart = findProductInCart();
     if (itemInCart.player) {
-      dispatch(UpdateCartItem(itemInCart, ["player"], [value]));
+      updateItemInCart(
+        cartId,
+        cartItems,
+        itemInCart,
+        ["player"],
+        [value],
+        dispatch,
+        token
+      );
     }
   };
 
@@ -71,7 +87,15 @@ const ProductViewPlay = ({
     setStartDate(e.target.value);
     let itemInCart = findProductInCart();
     if (itemInCart.play_date) {
-      dispatch(UpdateCartItem(itemInCart, ["play_date"], [e.target.value]));
+      updateItemInCart(
+        cartId,
+        cartItems,
+        itemInCart,
+        ["play_date"],
+        [e.target.value],
+        dispatch,
+        token
+      );
     }
   };
 
