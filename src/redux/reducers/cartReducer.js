@@ -2,7 +2,7 @@ import { cartActionType } from "../constant/cartActionType";
 const initialState = {
   loading: false,
   items: JSON.parse(localStorage.getItem("cart"))?.items || [],
-  cartId: null,
+  cartId: JSON.parse(localStorage.getItem("cart"))?.cartId || null,
 };
 
 // (state, action) --------destructure action------> (state, {type, payload})  -----------
