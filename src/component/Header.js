@@ -28,6 +28,7 @@ import { useHistory } from "react-router-dom";
 import ModeButton from "./Mode";
 import MobileDrawer from "./MobileDrawer";
 import { changeItem } from "./Common";
+import { handleUserLogout } from "../redux/action/authAction";
 
 const useStyle = makeStyles((theme) => ({
   grow: {
@@ -214,7 +215,8 @@ export default function Header(props) {
     !consoles && dispatch(getSubcategories());
     !games && dispatch(getGames());
     !accessories && dispatch(getAccessories());
-    !localStorage.getItem("mode") && localStorage.setItem("mode", props.mode);
+    !localStorage.getItem("mode") &&
+      localStorage.setItem("mode", props.mode ? props.mode : "rent");
   }, []); // eslint-disable-line
 
   const menuCategory2 = () => {
@@ -374,7 +376,7 @@ export default function Header(props) {
           <MenuItem onClick={() => history.push(`/my_account/${user.phone}`)}>
             My account
           </MenuItem>
-          <MenuItem>Log Out</MenuItem>
+          <MenuItem onClick={handleUserLogout}>Log Out</MenuItem>
         </>
       )}
     </Menu>
@@ -398,10 +400,10 @@ export default function Header(props) {
             justifyContent: "space-between",
             alignItems: "center",
           }}
-          aria-label={"show" + cartItems.length + "new items"}
+          aria-label={"show" + cartItems?.length + "new items"}
           color="inherit"
         >
-          <Badge badgeContent={cartItems.length} color="secondary">
+          <Badge badgeContent={cartItems?.length} color="secondary">
             <ShoppingCart />
           </Badge>
           <div style={{ fontSize: 14, fontWeight: 500 }}>Cart</div>
@@ -480,7 +482,7 @@ export default function Header(props) {
                   onClick={toggleDrawer("right", true)}
                   color="inherit"
                 >
-                  <Badge badgeContent={cartItems.length} color="secondary">
+                  <Badge badgeContent={cartItems?.length} color="secondary">
                     <ShoppingBasketOutlined />
                   </Badge>
                 </IconButton>

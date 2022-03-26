@@ -102,7 +102,7 @@ export default function ProductView(props) {
     fetchProductPictures();
     window.scrollTo(0, 0);
     // eslint-disable-next-line
-  }, [productID]);
+  }, [productName]);
 
   useEffect(() => {
     product && setImage(product.picture);

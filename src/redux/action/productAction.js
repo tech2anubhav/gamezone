@@ -5,7 +5,7 @@ import { toast } from "react-toastify";
 export const getProduct = (body) => async (dispatch) => {
   dispatch({ type: productActionType.GET_PRODUCT_REQUEST });
   const response = await postData(`subcategory/getProduct/`, body);
-  if (response.status === 200) {
+  if (response?.status === 200) {
     const data = response?.data;
 
     dispatch({

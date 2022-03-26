@@ -141,6 +141,32 @@ const useStyles = makeStyles((theme) => ({
     justifyContent: "center",
   },
 
+  accountMenu: {
+    display: "flex",
+    justifyContent: "flex-start",
+    alignItems: "center",
+    marginTop: 20,
+    width: "100%",
+  },
+
+  accountMenuHeading: {
+    fontSize: 22,
+    color: "#636e72",
+    fontWeight: 700,
+    letterSpacing: 1,
+    "&:hover": {
+      color: "#457b9d",
+      cursor: "pointer",
+    },
+  },
+
+  accountMenuHeadingActive: {
+    fontSize: 22,
+    color: "#457b9d",
+    fontWeight: 700,
+    letterSpacing: 1,
+  },
+
   textStyles2: {
     color: "#151b39",
     display: "flex",
@@ -428,6 +454,27 @@ const useStyles = makeStyles((theme) => ({
   inputWithError: {
     display: "flex",
     flexDirection: "column",
+  },
+
+  addressCont: {
+    padding: 10,
+    height: 150,
+    border: "1px solid cyan",
+    borderRadius: 5,
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "space-between",
+    alignItems: "flex-start",
+  },
+
+  closeIcon: {
+    border: "outset",
+    background: "#457b9d",
+    color: "#fff",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    cursor: "pointer",
   },
 }));
 

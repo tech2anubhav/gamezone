@@ -1,29 +1,71 @@
 import { toast } from "react-toastify";
 import { postData, postDataAndImage } from "../../config";
 import { authActionType } from "../constant/authActionType";
+import { cartActionType } from "../constant/cartActionType";
 
-export const handleUserSingIn = (data) => async (dispatch) => {
-  dispatch({ type: authActionType.USER_SIGNIN_REQUEST });
-  const response = await postData("userdetail/checkUser", data);
-  console.log(response);
-  if (response?.status === 200) {
-    const data = response.data;
-    dispatch({
-      type: authActionType.USER_SIGNIN_SUCCESS,
-      payload: { data: data.data, token: data.token },
+export const handleUserSingIn =
+  ({ userName, password, cartItems }) =>
+  async (dispatch) => {
+    dispatch({ type: authActionType.USER_SIGNIN_REQUEST });
+    const response = await postData("userdetail/checkUser", {
+      userName,
+      password,
     });
-    toast.success(response.message);
+    console.log("response", response);
+    if (response?.status === 200) {
+      const data = response.data;
+      toast.success(response.message);
+      dispatch({
+        type: authActionType.USER_SIGNIN_SUCCESS,
+        payload: { data: data },
+      });
+      dispatch(getUserCart({ phone: data?.phone, cartItems: cartItems }));
+    } else {
+      const error = response.error;
+      dispatch({ type: authActionType.USER_SIGNIN_FAILED, payload: { error } });
+      toast.error(error);
+    }
+  };
+
+export const handleUserLogout = () => {
+  localStorage.clear();
+  window.location.reload();
+};
+
+export const getUserCart = (body) => async (dispatch) => {
+  dispatch({ type: cartActionType.GET_USER_CART_REQUEST });
+  let response = await postData("userCart/getCart", body);
+  console.log("response----------->", response);
+  if (response?.status === 200) {
+    dispatch({
+      type: cartActionType.GET_USER_CART_SUCCESS,
+      payload: { cart: response.data },
+    });
   } else {
-    console.log(response);
-    const error = response.error;
-    dispatch({ type: authActionType.USER_SIGNIN_FAILED, payload: { error } });
-    toast.error(error);
+    dispatch({
+      type: cartActionType.GET_USER_CART_FAILED,
+      payload: { error: response.error },
+    });
+    toast.error(response.error);
   }
 };
 
-export const fetchAllAddresses = (body) => async (dispatch) => {
+export const getAllAddresses = (body) => async (dispatch) => {
+  dispatch({ type: authActionType.GET_USER_ADDRESS_REQUEST });
   let response = await postData("userAddress/getAll", body);
-  console.log(response);
+
+  if (response?.status === 200) {
+    dispatch({
+      type: authActionType.GET_USER_ADDRESS_SUCCESS,
+      payload: { addresses: response.data },
+    });
+  } else {
+    dispatch({
+      type: authActionType.GET_USER_ADDRESS_FAILED,
+      payload: { error: response.error },
+    });
+    toast.error(response.error);
+  }
 };
 
 export const UpdateUserProfile = (body) => async (dispatch) => {
@@ -41,7 +83,7 @@ export const UpdateUserProfile = (body) => async (dispatch) => {
       type: authActionType.UPDATE_USER_PROFILE_FAILED,
       payload: { error: response.error },
     });
-    toast.success(response.error);
+    toast.error(response.error);
   }
 };
 
@@ -66,8 +108,89 @@ export const UpdateProfileImage =
       });
       toast.success(response.message);
     } else {
-      dispatch({ type: authActionType.UPDATE_USER_IMAGE_FAILED });
+      dispatch({
+        type: authActionType.UPDATE_USER_IMAGE_FAILED,
+        payload: { error: response.error },
+      });
       callback.loading(false);
-      toast.success(response.error);
+      toast.error(response.error);
     }
   };
+
+export const addNewAddress = (body, close) => async (dispatch) => {
+  dispatch({ type: authActionType.ADD_NEW_ADDRESS_REQUEST });
+
+  const response = await postData("userAddress/addAddress", body);
+  if (response?.status === 200) {
+    dispatch({
+      type: authActionType.ADD_NEW_ADDRESS_SUCCESS,
+      payload: { newAddress: response.address },
+    });
+    close();
+    toast.success(response.message);
+  } else {
+    dispatch({
+      type: authActionType.ADD_NEW_ADDRESS_FAILED,
+      payload: { error: response.error },
+    });
+    toast.error(response.error);
+  }
+};
+
+export const updateAddress = (body, close) => async (dispatch) => {
+  dispatch({ type: authActionType.UPDATE_ADDRESS_REQUEST });
+
+  const response = await postData("userAddress/updateAddress", body);
+  if (response?.status === 200) {
+    dispatch({
+      type: authActionType.UPDATE_ADDRESS_SUCCESS,
+      payload: { address: response.address },
+    });
+    close();
+    toast.success(response.message);
+  } else {
+    dispatch({
+      type: authActionType.UPDATE_ADDRESS_FAILED,
+      payload: { error: response.error },
+    });
+    toast.error(response.error);
+  }
+};
+
+export const deleteAddress = (body) => async (dispatch) => {
+  dispatch({ type: authActionType.DELETE_ADDRESS_REQUEST });
+
+  const response = await postData("userAddress/deleteAddress", body);
+  if (response?.status === 200) {
+    dispatch({
+      type: authActionType.DELETE_ADDRESS_SUCCESS,
+      payload: { addressId: response.addressId },
+    });
+    toast.success(response.message);
+  } else {
+    dispatch({
+      type: authActionType.DELETE_ADDRESS_FAILED,
+      payload: { error: response.error },
+    });
+    toast.error(response.error);
+  }
+};
+
+export const makeDefault = (body) => async (dispatch) => {
+  dispatch({ type: authActionType.MAKE_DEFAULT_ADDRESS_REQUEST });
+
+  const response = await postData("userAddress/makeDefault", body);
+  if (response?.status === 200) {
+    dispatch({
+      type: authActionType.MAKE_DEFAULT_ADDRESS_SUCCESS,
+      payload: { addressId: response.addressId },
+    });
+    toast.success(response.message);
+  } else {
+    dispatch({
+      type: authActionType.MAKE_DEFAULT_ADDRESS_FAILED,
+      payload: { error: response.error },
+    });
+    toast.error(response.error);
+  }
+};

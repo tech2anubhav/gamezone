@@ -3,12 +3,13 @@ import Avatar from "@material-ui/core/Avatar";
 import Button from "@material-ui/core/Button";
 import useStyles from "../../assets/css";
 import { useSelector } from "react-redux";
+import Loader from "../Loader";
 
 export default function QtySpinner({ quantity, onChange, product }) {
   const classes = useStyles();
   const [qty, setQty] = useState(quantity);
 
-  const cartItems = useSelector((state) => state?.cart?.items);
+  const { items, loading } = useSelector((state) => state?.cart?.items);
 
   const handleIncrement = () => {
     setQty(qty + 1);
@@ -23,9 +24,11 @@ export default function QtySpinner({ quantity, onChange, product }) {
   useEffect(() => {
     setQty(quantity);
     // eslint-disable-next-line
-  }, [product, cartItems.length]);
+  }, [product, items]);
 
-  return (
+  return loading ? (
+    <Loader />
+  ) : (
     <div>
       {qty === 0 ? (
         <div

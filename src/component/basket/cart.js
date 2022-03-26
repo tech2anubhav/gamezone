@@ -4,15 +4,16 @@ import { serverURL } from "../../config";
 import { Button } from "@material-ui/core";
 import useStyles from "../../assets/css";
 import { ShoppingCartOutlined } from "@material-ui/icons";
-import { removeFromCart } from "../../redux/action/cartAction";
 import { changeItem } from "../Common";
 import { useHistory } from "react-router-dom";
+import { removeItemFromCart } from "../../pages/product/Common";
 
 const Cart = () => {
   const classes = useStyles();
   const dispatch = useDispatch();
   const history = useHistory();
-  const { items } = useSelector((state) => state?.cart);
+  const { items, cartId } = useSelector((state) => state?.cart);
+  const { token } = useSelector((state) => state?.auth?.user);
 
   const totalAmt = () => {
     let amt = 0;
@@ -217,7 +218,15 @@ const Cart = () => {
 
             <Delete
               style={{ fontSize: 20, color: "red", cursor: "pointer" }}
-              onClick={() => dispatch(removeFromCart(item.cart_item_id))}
+              onClick={() =>
+                removeItemFromCart(
+                  items,
+                  cartId,
+                  item.cart_item_id,
+                  token,
+                  dispatch
+                )
+              }
             />
           </div>
         </div>
@@ -252,7 +261,7 @@ const Cart = () => {
           >
             <ShoppingCartOutlined style={{ color: "#457b9d" }} />{" "}
             {items?.length
-              ? items.length + (items.length > 1 ? " items" : " item")
+              ? items?.length + (items?.length > 1 ? " items" : " item")
               : "Cart is empty"}
           </div>
         </div>
@@ -260,7 +269,7 @@ const Cart = () => {
 
       <div style={{ borderTop: "1px solid rgb(96, 163, 188)" }}>
         {listCartItems()}
-        {items.length ? paymentDetails() : null}
+        {items?.length ? paymentDetails() : null}
       </div>
     </div>
   );

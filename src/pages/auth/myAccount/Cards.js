@@ -12,13 +12,13 @@ export default function Card(props) {
       <div
         style={{
           display: "flex",
-          height: 100,
-          width: 300,
+          minHeight: 100,
+          maxwidth: 300,
           border: "1px solid cyan",
           borderRadius: 10,
           cursor: "pointer",
         }}
-        onClick={() => history.push(path)}
+        onClick={() => path.includes("/") && history.push(path)}
       >
         <div
           style={{

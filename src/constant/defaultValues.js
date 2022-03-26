@@ -94,9 +94,17 @@ export const totalSlots = [
   "07PM - 08PM",
 ];
 
+export const addressFields = {
+  addressOne: "",
+  addressTwo: "",
+  state: "",
+  city: "",
+  zipcode: "",
+};
+
 export const accountCards = [
   {
-    heading: "Your Orders",
+    heading: "My Orders",
     description: "Track, return, or buy things again",
     image: "/orders.jpg",
   },
@@ -113,7 +121,7 @@ export const accountCards = [
     image: "/premium.jpg",
   },
   {
-    heading: "Your Addresses",
+    heading: "My Addresses",
     description: "Track, return, or buy things again",
     image:
       "https://images-na.ssl-images-amazon.com/images/G/31/x-locale/cs/ya/images/address-map-pin._CB485934183_.png",

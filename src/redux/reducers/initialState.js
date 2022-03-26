@@ -1,23 +1,12 @@
 const initialState = {
-  token: null,
   user: {
+    addresses: [],
     firstName: "",
     lastName: "",
     email: "",
     phone: "",
     picture: "",
-    default_address: {
-      latitude: 0,
-      longitude: 0,
-      area: "",
-      address: "",
-      city: "",
-      state: "",
-      zipcode: "",
-    },
-    addressStatus: false,
-    device_token: "",
-    device_type: "",
+    token: null,
   },
 
   reload: false,

@@ -36,6 +36,7 @@ import { useSelector } from "react-redux";
 
 function App() {
   const { reload } = useSelector((state) => state?.auth);
+  const { token } = useSelector((state) => state?.auth?.user);
 
   const customerRoute = customerRoutes.map((route, index) => {
     return route.component ? (
@@ -63,7 +64,8 @@ function App() {
         exact={route.exact}
         name={route.name}
         render={(props) =>
-          route.path === "/sign_in" && reload ? (
+          (route.path === "/sign_in" && reload) ||
+          (route.path.includes("account") && !token) ? (
             <Redirect to={"/"} />
           ) : (
             <route.component {...props} title={route.title} />
