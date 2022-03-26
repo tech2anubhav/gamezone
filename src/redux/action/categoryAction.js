@@ -4,16 +4,16 @@ import { toast } from "react-toastify";
 
 export const getCategories = () => async (dispatch) => {
   dispatch({ type: categoryActionType.GET_CATEGORY_REQUEST });
-  const categories = await getData("categories/getAllCategories");
-  const data = categories?.data;
-
-  if (categories.status === 200) {
+  const response = await getData("categories/getAllCategories");
+  const data = response?.data;
+  console.log("error->", response.error);
+  if (response.status === 200) {
     dispatch({
       type: categoryActionType.GET_CATEGORY_SUCCESS,
       payload: { data },
     });
   } else {
-    const error = categories.error;
+    const error = response.error;
     dispatch({
       type: categoryActionType.GET_CATEGORY_FAILED,
       payload: { error },

@@ -7,6 +7,7 @@ import { accountCards } from "../../../constant/defaultValues";
 
 export default function MyAccount(props) {
   const classes = useStyles();
+  const { child } = props;
   const { phone } = props?.match?.params;
   return (
     <div style={{ overflow: "hidden" }}>

@@ -4,26 +4,26 @@ import { authActionType } from "../constant/authActionType";
 
 export const handleUserSingIn = (data) => async (dispatch) => {
   dispatch({ type: authActionType.USER_SIGNIN_REQUEST });
-  const result = await postData("userdetail/checkUser", data);
-
-  if (result.status === 200) {
-    const data = result.data;
+  const response = await postData("userdetail/checkUser", data);
+  console.log(response);
+  if (response?.status === 200) {
+    const data = response.data;
     dispatch({
       type: authActionType.USER_SIGNIN_SUCCESS,
       payload: { data: data.data, token: data.token },
     });
-    toast.success(result.message);
+    toast.success(response.message);
   } else {
-    console.log(result);
-    const error = result.error;
+    console.log(response);
+    const error = response.error;
     dispatch({ type: authActionType.USER_SIGNIN_FAILED, payload: { error } });
     toast.error(error);
   }
 };
 
 export const fetchAllAddresses = (body) => async (dispatch) => {
-  let result = await postData("userAddress/getAll", body);
-  console.log(result);
+  let response = await postData("userAddress/getAll", body);
+  console.log(response);
 };
 
 export const UpdateUserProfile = (body) => async (dispatch) => {
