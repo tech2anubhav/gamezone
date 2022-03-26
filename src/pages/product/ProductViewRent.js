@@ -4,9 +4,14 @@ import { useEffect, useState } from "react";
 import TodayIcon from "@material-ui/icons/Today";
 import useStyles from "../../assets/css";
 import { useDispatch, useSelector } from "react-redux";
-import { removeFromCart, addToCart } from "../../redux/action/cartAction";
 import QtySpinner from "../../component/basket/QtySpinner";
-import { addDays, getCurrentDate, updateItemInCart } from "./Common";
+import {
+  addDays,
+  getCurrentDate,
+  removeItemFromCart,
+  updateItemInCart,
+} from "./Common";
+import { updateInCart } from "../../redux/action/cartAction";
 
 const ProductViewRent = ({
   product,
@@ -110,11 +115,17 @@ const ProductViewRent = ({
   };
 
   const handleQtyChange = (quantity) => {
+    let itemInCart = findProductInCart();
     setRefresh((r) => !r);
     if (quantity === 0) {
-      dispatch(removeFromCart(productName + " - on rent"));
+      removeItemFromCart(
+        cartItems,
+        cartId,
+        itemInCart.cart_item_id,
+        token,
+        dispatch
+      );
     } else {
-      let itemInCart = findProductInCart();
       if (itemInCart) {
         updateItemInCart(
           cartId,
@@ -137,8 +148,7 @@ const ProductViewRent = ({
       item.product = product;
 
       let items = [...cartItems, item];
-      dispatch(addToCart(cartId, items, token));
-      console.log(items);
+      dispatch(updateInCart(cartId, items, token));
     }
   };
 

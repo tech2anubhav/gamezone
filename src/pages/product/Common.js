@@ -1,4 +1,4 @@
-import { addToCart } from "../../redux/action/cartAction";
+import { updateInCart } from "../../redux/action/cartAction";
 
 export function getCurrentDate() {
   let d = new Date();
@@ -47,5 +47,16 @@ export const updateItemInCart = (
     else items[i] = cartItems[i];
   }
 
-  dispatch(addToCart(cartId, items, token));
+  dispatch(updateInCart(cartId, items, token));
+};
+
+export const removeItemFromCart = (
+  cartItems,
+  cartId,
+  cartItemId,
+  token,
+  dispatch
+) => {
+  cartItems = cartItems.filter((item) => item.cart_item_id !== cartItemId);
+  dispatch(updateInCart(cartId, cartItems, token));
 };

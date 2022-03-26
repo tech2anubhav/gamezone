@@ -8,9 +8,9 @@ import {
   SportsEsports,
 } from "@material-ui/icons";
 import SlotSelector from "../../component/basket/SlotSelector";
-import { removeFromCart, addToCart } from "../../redux/action/cartAction";
 import useStyles from "../../assets/css";
-import { getCurrentDate, updateItemInCart } from "./Common";
+import { getCurrentDate, removeItemFromCart, updateItemInCart } from "./Common";
+import { updateInCart } from "../../redux/action/cartAction";
 
 const ProductViewPlay = ({
   productName,
@@ -37,7 +37,13 @@ const ProductViewPlay = ({
   const handleQtyChange = (slots) => {
     setRefresh((r) => !r);
     if (!slots.length) {
-      dispatch(removeFromCart(productName + " - to play"));
+      removeItemFromCart(
+        cartItems,
+        cartId,
+        `${productName} - to play`,
+        token,
+        dispatch
+      );
     } else {
       let itemInCart = findProductInCart();
       if (itemInCart.slotsSelected) {
@@ -63,7 +69,7 @@ const ProductViewPlay = ({
 
       let items = [...cartItems, item];
 
-      dispatch(addToCart(cartId, items, token));
+      dispatch(updateInCart(cartId, items, token));
     }
   };
 

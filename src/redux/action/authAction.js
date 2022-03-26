@@ -11,8 +11,8 @@ export const handleUserSingIn =
       userName,
       password,
     });
-
-    if (response.status === 200) {
+    console.log("response", response);
+    if (response?.status === 200) {
       const data = response.data;
       toast.success(response.message);
       dispatch({
@@ -27,10 +27,16 @@ export const handleUserSingIn =
     }
   };
 
+export const handleUserLogout = () => {
+  localStorage.clear();
+  window.location.reload();
+};
+
 export const getUserCart = (body) => async (dispatch) => {
   dispatch({ type: cartActionType.GET_USER_CART_REQUEST });
   let response = await postData("userCart/getCart", body);
-  if (response.status === 200) {
+  console.log("response----------->", response);
+  if (response?.status === 200) {
     dispatch({
       type: cartActionType.GET_USER_CART_SUCCESS,
       payload: { cart: response.data },
@@ -48,7 +54,7 @@ export const getAllAddresses = (body) => async (dispatch) => {
   dispatch({ type: authActionType.GET_USER_ADDRESS_REQUEST });
   let response = await postData("userAddress/getAll", body);
 
-  if (response.status === 200) {
+  if (response?.status === 200) {
     dispatch({
       type: authActionType.GET_USER_ADDRESS_SUCCESS,
       payload: { addresses: response.data },

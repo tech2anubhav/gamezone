@@ -12,14 +12,7 @@ export const cartReducer = (state = initialState, { type, payload }) => {
       return (state = { ...state, loading: true });
 
     case cartActionType.GET_USER_CART_SUCCESS:
-      let items = payload?.cart?.items
-        ? [...payload.cart.items, ...state.items]
-        : [...state.items];
-      let cartId = payload.cart.cartId;
-      let loading = false;
-      let error = null;
-
-      state = { cartId, items, loading, error };
+      state = { ...payload.cart, loading: false, error: null };
       localStorage.setItem("cart", JSON.stringify(state));
       return (state = {
         ...state,
@@ -34,14 +27,11 @@ export const cartReducer = (state = initialState, { type, payload }) => {
 
     case cartActionType.ADD_TO_CART:
       state = { ...state, items: payload.items };
-
       localStorage.setItem("cart", JSON.stringify(state));
       return state;
 
     case cartActionType.REMOVE_FROM_CART:
-      state.items = state?.items?.filter(
-        (item) => item.cart_item_id !== payload.cart_item_id
-      );
+      state = { ...state, items: payload.items };
       localStorage.setItem("cart", JSON.stringify(state));
       return state;
 

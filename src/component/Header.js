@@ -28,6 +28,7 @@ import { useHistory } from "react-router-dom";
 import ModeButton from "./Mode";
 import MobileDrawer from "./MobileDrawer";
 import { changeItem } from "./Common";
+import { handleUserLogout } from "../redux/action/authAction";
 
 const useStyle = makeStyles((theme) => ({
   grow: {
@@ -375,7 +376,7 @@ export default function Header(props) {
           <MenuItem onClick={() => history.push(`/my_account/${user.phone}`)}>
             My account
           </MenuItem>
-          <MenuItem onClick={() => localStorage.clear()}>Log Out</MenuItem>
+          <MenuItem onClick={handleUserLogout}>Log Out</MenuItem>
         </>
       )}
     </Menu>

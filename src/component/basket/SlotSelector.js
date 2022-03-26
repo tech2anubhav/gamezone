@@ -3,8 +3,8 @@ import Grid from "@material-ui/core/Grid";
 import useStyles from "../../assets/css";
 import Button from "@material-ui/core/Button";
 import { totalSlots } from "../../constant/defaultValues";
-import { removeFromCart } from "../../redux/action/cartAction";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { removeItemFromCart } from "../../pages/product/Common";
 
 export default function SlotSelector(props) {
   const { onChange, product, productName, slots } = props;
@@ -12,6 +12,8 @@ export default function SlotSelector(props) {
   const classes = useStyles();
   const dispatch = useDispatch();
 
+  const { cartId, items } = useSelector((state) => state?.cart);
+  const { token } = useSelector((state) => state?.auth?.user);
   const [selectedSlots, setSelectedSlots] = useState(slots);
 
   useEffect(() => {
@@ -68,7 +70,13 @@ export default function SlotSelector(props) {
             className={classes.addToCart}
             onClick={() => {
               setSelectedSlots([]);
-              dispatch(removeFromCart(productName + " - to play"));
+              removeItemFromCart(
+                items,
+                cartId,
+                `${productName} - to play`,
+                token,
+                dispatch
+              );
             }}
           >
             Clear Selection
