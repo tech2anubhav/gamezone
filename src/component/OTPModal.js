@@ -6,7 +6,7 @@ import VerifiedUserIcon from "@material-ui/icons/VerifiedUser";
 import OtpInput from "react-otp-input";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { generateOtp } from "../redux/action/authAction";
+import { generateOtp, resetOtp } from "../redux/action/authAction";
 
 const style = {
   textAlign: "center",
@@ -26,16 +26,20 @@ export default function OTPModal({ user, action }) {
   const classes = useStyles();
   const dispatch = useDispatch();
   const { otp } = useSelector((state) => state?.auth);
+  const { token } = useSelector((state) => state?.auth?.user);
   const [otpMsg, setOtpMsg] = useState("");
   const [getOtpInput, setOtpInput] = useState("");
   const [otpModal, setOtpModal] = useState(false);
-  //   const dispatch = useDispatch();
 
   const open = () => setOtpModal(true);
-  const close = () => setOtpModal(false);
+  const close = () => {
+    otp && dispatch(resetOtp());
+    setOtpModal(false);
+  };
 
   useEffect(() => {
-    otp && open();
+    if (otp) open();
+    else close();
   }, [otp]);
 
   const handleOtpInput = (otp) => {
@@ -45,7 +49,10 @@ export default function OTPModal({ user, action }) {
 
   const handleSubmit = () => {
     if (otp !== getOtpInput) setOtpMsg("Invalid OTP");
-    else dispatch(action({ ...user, otp_for: "updateProfile" }));
+    else
+      dispatch(
+        action({ ...user, otp_for: token ? "updateProfile" : "registration" })
+      );
   };
 
   const OTP = () => {

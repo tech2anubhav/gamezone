@@ -194,6 +194,13 @@ export const authReducer = (state = initialState, { type, payload }) => {
         error: payload.error,
       });
 
+    case authActionType.RESET_OTP:
+      return (state = {
+        ...state,
+        loading: false,
+        otp: null,
+      });
+
     default:
       return state;
   }

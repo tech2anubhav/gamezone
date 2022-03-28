@@ -35,6 +35,7 @@ const MyProfile = (props) => {
       dispatch(UpdateProfileImage(data));
     }
   };
+
   const view = () => (
     <Grid
       container

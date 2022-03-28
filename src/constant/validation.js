@@ -43,12 +43,12 @@ export const checkCnfPassword = (cnfPassword, match) => {
 
 export const checkFirstName = (firstName) => {
   if (!firstName) return "Please Enter First Name.";
-  else if (firstName.length > 4) return null;
+  else if (firstName.length > 3) return null;
   return "First Name must contain 4 characters";
 };
 
 export const checkLastName = (lastName) => {
   if (!lastName) return "Please Enter Last Name.";
-  else if (lastName.length > 4) return null;
+  else if (lastName.length > 3) return null;
   return "Last Name must contain 4 characters";
 };

@@ -71,7 +71,8 @@ export const getAllAddresses = (body) => async (dispatch) => {
 export const UpdateUserProfile = (body) => async (dispatch) => {
   dispatch({ type: authActionType.UPDATE_USER_PROFILE_REQUEST });
 
-  const response = await postData(`userdetail/updateUserData`, body);
+  const response = await postData(`userVerification/verifyUser`, body);
+  console.log(response);
   if (response?.status === 200) {
     dispatch({
       type: authActionType.UPDATE_USER_PROFILE_SUCCESS,
@@ -79,6 +80,7 @@ export const UpdateUserProfile = (body) => async (dispatch) => {
     });
     toast.success(response.message);
   } else {
+    resetOtp();
     dispatch({
       type: authActionType.UPDATE_USER_PROFILE_FAILED,
       payload: { error: response.error },
@@ -196,7 +198,7 @@ export const makeDefault = (body) => async (dispatch) => {
 };
 
 export const generateOtp = (body) => async (dispatch) => {
-  // dispatch({ type: authActionType.GET_OTP_REQUEST });
+  dispatch({ type: authActionType.GET_OTP_REQUEST });
 
   const response = await postData("userVerification/generateOtp", body);
   console.log("res------------------>", response);
@@ -213,4 +215,8 @@ export const generateOtp = (body) => async (dispatch) => {
     });
     toast.error(response.error);
   }
+};
+
+export const resetOtp = () => async (dispatch) => {
+  dispatch({ type: authActionType.RESET_OTP });
 };
