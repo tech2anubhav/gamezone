@@ -8,13 +8,13 @@ import Grid from "@material-ui/core/Grid";
 import Typography from "@material-ui/core/Typography";
 import { makeStyles } from "@material-ui/core/styles";
 import InputAdornment from "@material-ui/core/InputAdornment";
-import OtpInput from "react-otp-input";
+// import OtpInput from "react-otp-input";
 import Countdown from "react-countdown";
 import VerifiedUserIcon from "@material-ui/icons/VerifiedUser";
-import { postData } from "../FetchNodeServices";
-import swal from "sweetalert";
-import Header from "./Header";
+import { postData } from "../../config/index";
+// import swal from "sweetalert";
 import "./styles.css";
+import Header from "../../component/Header";
 let otpGenerator = require("otp-generator");
 
 const useStyles = makeStyles((theme) => ({
@@ -65,7 +65,7 @@ const useStyles = makeStyles((theme) => ({
   },
 }));
 
-export default function MobileRegistration(props) {
+export default function SignUp(props) {
   const classes = useStyles();
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -81,16 +81,14 @@ export default function MobileRegistration(props) {
   const [mobileMsg, setMobileMsg] = useState("");
   const [otpMsg, setOtpMsg] = useState("");
   let dispatch = useDispatch();
-  const [mobileNumber, setMobileNumber] = useState(
-    props.history.location.state.mobileno
-  );
+  const [mobileNumber, setMobileNumber] = useState("");
   const [otp, setOtp] = useState("");
   const [getOtpInput, setOtpInput] = useState("");
   const [drawer, setDrawer] = useState(false);
 
-  const prePage = props.history.location.state.page;
-  const item = props.history.location.state.product;
-  const listItem = props.history.location.state.listItem;
+  const prePage = "";
+  const item = {};
+  const listItem = [];
 
   const turnRentOn = () => setRent(true);
   const turnPlayOn = () => setRent(false);
@@ -144,11 +142,7 @@ export default function MobileRegistration(props) {
           );
         }
       } else {
-        swal({
-          title: "Registration Fail",
-          icon: "warning",
-          dangerMode: true,
-        });
+        return;
       }
     }
   };
@@ -206,13 +200,13 @@ export default function MobileRegistration(props) {
         }}
       >
         <h4>{`Otp sent on mobile +91${mobileNumber}`}</h4>
-        <OtpInput
+        {/* <OtpInput
           value={getOtpInput}
           onChange={(value) => handleInput("otp", value)}
           inputStyle="inputStyle"
           numInputs={4}
           separator={<span>-</span>}
-        />
+        /> */}
         <div style={{ flexDirection: "column", margin: 5 }}>
           {otp !== getOtpInput ? (
             <div className={classes.textStyles2}>*{otpMsg}</div>

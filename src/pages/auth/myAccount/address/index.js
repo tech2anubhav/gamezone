@@ -22,9 +22,9 @@ const MyAddresses = (props) => {
   const dispatch = useDispatch();
 
   const { user, loading } = useSelector((state) => state?.auth);
-  const { phone } = props?.match?.params;
+  const { size } = props;
+  const path = props?.match?.path;
   const { addresses } = user;
-
   const [address, setAddress] = useState(addressFields);
   const [selected, setSelected] = useState(-1);
   const [addAddress, setAddAddress] = useState(false);
@@ -43,7 +43,7 @@ const MyAddresses = (props) => {
           <Grid
             item
             xs={12}
-            sm={4}
+            sm={size ? size : 4}
             key={index}
             style={{
               opacity: selected === address.addressId && loading && 0.5,
@@ -105,10 +105,10 @@ const MyAddresses = (props) => {
                   ) : address.isDefault ? (
                     <>
                       <CheckCircle style={{ fontSize: 16 }} />
-                      {"  "} Default
+                      {"  "} Delivering here
                     </>
                   ) : (
-                    "Make default"
+                    "Deliver here"
                   )}
                 </Button>
               </div>
@@ -117,10 +117,10 @@ const MyAddresses = (props) => {
         ))
       : null;
 
-  const view = () => (
+  const View = () => (
     <Grid container spacing={3}>
       <FillAddresses />
-      <Grid item xs={12} sm={4}>
+      <Grid item xs={12} sm={size ? size : 4}>
         <div className={classes.addressCont}>
           <Button
             style={{ padding: 10 }}
@@ -138,17 +138,19 @@ const MyAddresses = (props) => {
   );
 
   useEffect(() => {
-    !addresses && dispatch(getAllAddresses({ phone: phone }));
+    !addresses && dispatch(getAllAddresses({ phone: user?.phone }));
   }, []); // eslint-disable-line
 
   return (
     <>
-      {loading && !addresses.length ? (
+      {loading && !addresses ? (
         <div className={classes.productLoader}>
           <Loader height={100} width={20} />
         </div>
+      ) : path ? (
+        <AccountContainer child={View} path={path} />
       ) : (
-        <AccountContainer child={view} path={props.match.path} />
+        <View />
       )}
       <AddEditModal
         address={address}

@@ -8,7 +8,7 @@ import { changeItem } from "../Common";
 import { useHistory } from "react-router-dom";
 import { removeItemFromCart } from "../../pages/product/Common";
 
-const Cart = () => {
+const Cart = (props) => {
   const classes = useStyles();
   const dispatch = useDispatch();
   const history = useHistory();
@@ -48,10 +48,6 @@ const Cart = () => {
         (items[i].player ? items[i].player : items[i].cart_quantity);
     }
     return price;
-  };
-
-  const handleBuy = () => {
-    return 0;
   };
 
   const paymentDetails = () => {
@@ -111,22 +107,6 @@ const Cart = () => {
             </div>
           </div>
         </div>
-
-        <div style={{ margin: 10 }}>
-          <Button
-            variant="contained"
-            onClick={handleBuy}
-            olor="primary"
-            fullWidth
-            style={{
-              background: "#457b9d",
-              color: "#FFF",
-              fontWeight: 600,
-            }}
-          >
-            Proceed
-          </Button>
-        </div>
       </div>
     );
   };
@@ -138,7 +118,11 @@ const Cart = () => {
         item.cart_item_id.indexOf(" - ")
       );
       return (
-        <div key={index} className={classes.cartItems}>
+        <div
+          key={index}
+          className={classes.cartItems}
+          style={{ minHeight: 100 }}
+        >
           <div style={{ display: "flex", width: "100%" }}>
             <div
               style={{
@@ -167,8 +151,10 @@ const Cart = () => {
                   color: "#457b9d",
                 }}
               >
-                {itemName.length > 17
-                  ? itemName.toUpperCase().substring(0, 15) + ".."
+                {props.page
+                  ? itemName
+                  : itemName.length > 15
+                  ? itemName.toUpperCase().substring(0, 13) + ".."
                   : itemName}
               </div>
               <div style={{ fontSize: 13, padding: "0px 2px" }}>
@@ -235,11 +221,12 @@ const Cart = () => {
   };
 
   return (
-    <div>
+    <div style={{ height: "100vh" }}>
       <div
         style={{
           display: "flex",
           minWidth: 300,
+          height: !props.page ? "7%" : "",
         }}
       >
         <div
@@ -254,22 +241,49 @@ const Cart = () => {
             style={{
               fontWeight: 400,
               display: "flex",
+              justifyContent: "space-between",
+              width: "100%",
               alignItems: "center",
               color: "#457b9d",
               margin: 10,
             }}
           >
-            <ShoppingCartOutlined style={{ color: "#457b9d" }} />{" "}
-            {items?.length
-              ? items?.length + (items?.length > 1 ? " items" : " item")
-              : "Cart is empty"}
+            <div
+              style={{
+                display: "flex",
+                alignItems: "flex-end",
+              }}
+            >
+              <ShoppingCartOutlined />{" "}
+              {items?.length ? "My Cart" : "Cart is empty"}
+            </div>
+            <div>
+              {items?.length
+                ? items?.length + (items?.length > 1 ? " items" : " item")
+                : null}
+            </div>
           </div>
         </div>
       </div>
 
-      <div style={{ borderTop: "1px solid rgb(96, 163, 188)" }}>
+      <div className={props.page ? classes.cartPage : classes.cartDrawer}>
         {listCartItems()}
         {items?.length ? paymentDetails() : null}
+      </div>
+      <div style={{ margin: 10 }}>
+        <Button
+          variant="contained"
+          fullWidth
+          style={{
+            background: "#457b9d",
+            color: "#fff",
+            fontWeight: 600,
+            height: !props.page ? "9%" : "",
+          }}
+          onClick={() => history.push("/checkout")}
+        >
+          {props.page ? "Checkout" : "Proceed to checkout"}
+        </Button>
       </div>
     </div>
   );

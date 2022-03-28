@@ -324,8 +324,6 @@ const useStyles = makeStyles((theme) => ({
     "&:hover": {
       color: "#FFF",
       background: "#457b9d",
-      // transform: 'scale(1.25)',
-      // transition: 'all 0.5s ease 0s',
     },
   },
 
@@ -384,6 +382,16 @@ const useStyles = makeStyles((theme) => ({
     marginBottom: 10,
     justifyContent: "center",
     alignItems: "center",
+  },
+
+  cartDrawer: {
+    borderTop: "1px solid rgb(96, 163, 188)",
+    height: "84%",
+    overflowY: "scroll",
+  },
+
+  cartPage: {
+    borderTop: "1px solid rgb(96, 163, 188)",
   },
 
   cartItems: {

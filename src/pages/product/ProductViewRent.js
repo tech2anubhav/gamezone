@@ -1,7 +1,6 @@
 import Grid from "@material-ui/core/Grid";
 import TextField from "@material-ui/core/TextField";
 import { useEffect, useState } from "react";
-import TodayIcon from "@material-ui/icons/Today";
 import useStyles from "../../assets/css";
 import { useDispatch, useSelector } from "react-redux";
 import QtySpinner from "../../component/basket/QtySpinner";
@@ -188,9 +187,6 @@ const ProductViewRent = ({
           width: 400,
         }}
       >
-        <span>
-          <TodayIcon />{" "}
-        </span>
         <span>Select Rent Duration</span>
       </div>
       <Grid container spacing={1}>

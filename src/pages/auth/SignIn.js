@@ -148,7 +148,7 @@ export default function SignIn(props) {
                   }}
                 >
                   <TextField
-                    style={{ width: 280 }}
+                    style={{ width: 280, outline: "#457b9d" }}
                     variant="outlined"
                     margin="normal"
                     required
@@ -161,8 +161,8 @@ export default function SignIn(props) {
                     InputProps={{
                       startAdornment: (
                         <InputAdornment position="start">
-                          {isNaN(parseInt(inputs.userName)) ? (
-                            <Email />
+                          {isNaN(inputs.userName) ? (
+                            <Email style={{ color: "#457b9d" }} />
                           ) : (
                             "+91 |"
                           )}{" "}
@@ -199,6 +199,7 @@ export default function SignIn(props) {
                         <InputAdornment position="start">
                           {" "}
                           <Visibility
+                            style={{ color: "#457b9d" }}
                             onClick={() => setShowPassword(!showPassword)}
                           />{" "}
                         </InputAdornment>

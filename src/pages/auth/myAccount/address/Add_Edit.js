@@ -15,7 +15,7 @@ const style = {
   top: "50%",
   left: "50%",
   transform: "translate(-50%, -50%)",
-  width: 400,
+  width: "80%",
   bgcolor: "background.paper",
   border: "2px solid #457b9d",
   boxShadow: 24,
@@ -34,6 +34,11 @@ export default function AddEditModal(props) {
   const [addressLookup, setAddressLookup] = useState(false);
   const [errors, setErrors] = useState(addressFields);
 
+  const handleReset = () => {
+    setErrors(addressFields);
+    close();
+  };
+
   const handleAddAddress = async () => {
     if (!handleValidations()) {
       let body = {
@@ -43,11 +48,11 @@ export default function AddEditModal(props) {
       };
 
       if (add) {
-        dispatch(addNewAddress(body, close));
+        dispatch(addNewAddress(body, handleReset));
       } else {
         body["addressId"] = address.addressId;
 
-        dispatch(updateAddress(body, close));
+        dispatch(updateAddress(body, handleReset));
       }
     }
   };
@@ -91,8 +96,7 @@ export default function AddEditModal(props) {
 
     if (
       (address.zipcode && address.zipcode.length !== 6) ||
-      isNaN(address.zipcode) ||
-      errors.zipcode
+      isNaN(address.zipcode)
     ) {
       handleErrors({ name: "zipcode", msg: "Invalid zipcode." });
       error++;
@@ -156,7 +160,7 @@ export default function AddEditModal(props) {
   return (
     <Modal
       open={add || edit}
-      onClose={close}
+      onClose={handleReset}
       aria-labelledby="modal-modal-title"
       aria-describedby="modal-modal-description"
     >
@@ -168,12 +172,12 @@ export default function AddEditModal(props) {
             alignItems: "flex-start",
           }}
         >
-          <div onClick={close} className={classes.closeIcon}>
+          <div onClick={handleReset} className={classes.closeIcon}>
             <CloseIcon />
           </div>
         </div>
         <Grid container spacing={2}>
-          <Grid item xs={12}>
+          <Grid item xs={12} sm={12}>
             <h4>
               Hi, {user.firstName} {user.lastName}{" "}
             </h4>
@@ -181,7 +185,7 @@ export default function AddEditModal(props) {
               {add ? "Add" : "Edit"} your address..
             </div>
           </Grid>
-          <Grid item xs={12}>
+          <Grid item xs={12} sm={12}>
             <div className={classes.inputWithError}>
               <TextField
                 value={address.addressOne}
@@ -197,7 +201,7 @@ export default function AddEditModal(props) {
             </div>
           </Grid>
 
-          <Grid item xs={12}>
+          <Grid item xs={12} sm={12}>
             <div className={classes.inputWithError}>
               <TextField
                 value={address.addressTwo}
@@ -213,7 +217,7 @@ export default function AddEditModal(props) {
             </div>
           </Grid>
 
-          <Grid item xs={12}>
+          <Grid item xs={12} sm={12}>
             <div className={classes.inputWithError}>
               <TextField
                 value={address.zipcode}
@@ -229,7 +233,7 @@ export default function AddEditModal(props) {
             </div>
           </Grid>
 
-          <Grid item xs={12}>
+          <Grid item xs={12} sm={12}>
             <div className={classes.inputWithError}>
               <TextField
                 value={addressLookup ? "loading.." : address.state}
@@ -246,7 +250,7 @@ export default function AddEditModal(props) {
             </div>
           </Grid>
 
-          <Grid item xs={12}>
+          <Grid item xs={12} sm={12}>
             <div className={classes.inputWithError}>
               <TextField
                 value={addressLookup ? "loading.." : address.city}
@@ -263,7 +267,7 @@ export default function AddEditModal(props) {
             </div>
           </Grid>
 
-          <Grid item xs={12}>
+          <Grid item xs={12} sm={12}>
             <Button
               fullWidth
               variant="contained"

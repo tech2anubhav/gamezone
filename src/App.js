@@ -46,7 +46,7 @@ function App() {
         exact={route.exact}
         name={route.name}
         render={(props) =>
-          route.path === "/my_account" ? (
+          route.path === "/sign_in" && reload ? (
             <Redirect to={"/"} />
           ) : (
             <route.component {...props} title={route.title} />
@@ -64,8 +64,7 @@ function App() {
         exact={route.exact}
         name={route.name}
         render={(props) =>
-          (route.path === "/sign_in" && reload) ||
-          (route.path.includes("account") && !token) ? (
+          !token ? (
             <Redirect to={"/"} />
           ) : (
             <route.component {...props} title={route.title} />
