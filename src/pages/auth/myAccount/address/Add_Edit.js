@@ -272,7 +272,7 @@ export default function AddEditModal(props) {
               fullWidth
               variant="contained"
               onClick={handleAddAddress}
-              className={classes.addToCart}
+              className={classes.submit}
             >
               {loading ? (
                 <Loader color={"#fff"} />

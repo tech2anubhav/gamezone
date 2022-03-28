@@ -28,12 +28,14 @@ export const authReducer = (state = initialState, { type, payload }) => {
     case authActionType.UPDATE_USER_IMAGE_REQUEST:
       return (state = {
         ...state,
+        loading: true,
       });
 
     case authActionType.UPDATE_USER_IMAGE_SUCCESS:
       state.user.picture = payload.newImage;
       return (state = {
         ...state,
+        loading: false,
       });
 
     case authActionType.UPDATE_USER_PROFILE_REQUEST:
@@ -51,6 +53,7 @@ export const authReducer = (state = initialState, { type, payload }) => {
       return (state = {
         ...state,
         loading: false,
+        otp: null,
         error: null,
       });
 
@@ -165,6 +168,26 @@ export const authReducer = (state = initialState, { type, payload }) => {
       });
 
     case authActionType.MAKE_DEFAULT_ADDRESS_FAILED:
+      return (state = {
+        ...state,
+        loading: false,
+        error: payload.error,
+      });
+
+    case authActionType.GET_OTP_REQUEST:
+      return (state = {
+        ...state,
+        loading: true,
+      });
+
+    case authActionType.GET_OTP_SUCCESS:
+      return (state = {
+        ...state,
+        loading: false,
+        otp: payload.otp,
+      });
+
+    case authActionType.GET_OTP_FAILED:
       return (state = {
         ...state,
         loading: false,

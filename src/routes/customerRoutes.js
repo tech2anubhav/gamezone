@@ -2,7 +2,7 @@ import ProductView from "../pages/product/ProductView";
 import Home from "../pages/index";
 import Consolelist from "../pages/ConsoleList";
 import SignIn from "../pages/auth/SignIn";
-import SignUp from "../pages/auth/SignUpForm";
+import SignUp from "../pages/auth/SignUp";
 
 export const customerRoutes = [
   {

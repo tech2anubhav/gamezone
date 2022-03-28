@@ -22,7 +22,7 @@ export default function AccountContainer(props) {
           alignItems: "center",
         }}
       >
-        <div style={{ width: "70%" }} className={classes.gridContent2}>
+        <div style={{ width: "80%" }} className={classes.gridContent2}>
           <div className={classes.accountMenu}>
             <div
               className={

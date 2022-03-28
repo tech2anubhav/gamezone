@@ -39,7 +39,7 @@ export default function QtySpinner({ quantity, onChange, product }) {
         >
           <Button
             variant="contained"
-            className={classes.addToCart}
+            className={classes.submit}
             onClick={handleIncrement}
           >
             ADD TO CART

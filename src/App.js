@@ -24,7 +24,7 @@ import { Redirect, Route, Switch } from "react-router-dom";
 // import GamesPicture from "./Component/GamesPicture";
 // import ConsolePicture from "./Component/ConsolePicture";
 // import ShowCart from "./Component/ClientView/ShowCart";
-// import SignUpForm from "./Component/ClientView/SignUpForm";
+// import SignUp from "./Component/ClientView/SignUp";
 // import SignIn from "./Component/ClientView/SignIn";
 // import SignInWithOtp from "./Component/ClientView/SignInWithOtp";
 // import MyAccount from "./Component/ClientView/MyAccount";
@@ -305,7 +305,7 @@ export default App;
 <Route
   strict
   exact
-  component={SignUpForm}
+  component={SignUp}
   path="/signupform"
   history={props.history}
 />

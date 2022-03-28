@@ -11,7 +11,8 @@ import { Email, Visibility } from "@material-ui/icons";
 import Button from "@material-ui/core/Button";
 import Header from "../../component/Header";
 import { handleUserSingIn } from "../../redux/action/authAction";
-import { checkMobileNumber, checkPassword } from "../../constant/validation";
+import { checkPassword, checkUserName } from "../../constant/validation";
+import { useHistory } from "react-router-dom";
 
 const useStyles = makeStyles((theme) => ({
   root: {
@@ -61,10 +62,24 @@ const useStyles = makeStyles((theme) => ({
     fontFamily: 'Georgia,Times,"Times New Roman", serif',
     justifyContent: "center",
   },
+
+  registerText: {
+    color: "grey",
+    fontSize: 14,
+  },
+  registerButton: {
+    fontSize: 14,
+    color: "#green",
+    "&:hover": {
+      color: "#457b9d",
+      cursor: "pointer",
+    },
+  },
 }));
 
 export default function SignIn(props) {
   const classes = useStyles();
+  const history = useHistory();
   const [inputs, setInputs] = useState({ userName: "", password: "" });
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState(null);
@@ -92,7 +107,7 @@ export default function SignIn(props) {
 
   const handleValidations = () => {
     let error = {
-      userName: checkMobileNumber(inputs.userName),
+      userName: checkUserName(inputs.userName),
       password: checkPassword(inputs.password),
     };
     if (error.userName || error.password) {
@@ -226,6 +241,15 @@ export default function SignIn(props) {
                 >
                   SIGN-IN
                 </Button>
+                <div className={classes.registerText}>
+                  not registered yet?{" "}
+                  <u
+                    onClick={() => history.push("/sign_up")}
+                    className={classes.registerButton}
+                  >
+                    Register now
+                  </u>
+                </div>
                 <input
                   type={"button"}
                   style={{

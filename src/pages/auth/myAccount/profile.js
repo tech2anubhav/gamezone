@@ -1,61 +1,24 @@
 import { useRef, useState } from "react";
-import { Avatar, Button, Grid, TextField } from "@material-ui/core";
+import { Avatar, Button, Grid } from "@material-ui/core";
 import useStyles from "../../../assets/css";
 import { useDispatch, useSelector } from "react-redux";
-import InputAdornment from "@material-ui/core/InputAdornment";
-import { Visibility } from "@material-ui/icons";
 import { serverURL } from "../../../config";
-import {
-  UpdateProfileImage,
-  UpdateUserProfile,
-} from "../../../redux/action/authAction";
+import { UpdateProfileImage } from "../../../redux/action/authAction";
 import Loader from "../../../component/Loader";
-import {
-  checkEmail,
-  checkMobileNumber,
-  checkName,
-  checkPassword,
-} from "../../../constant/validation";
+
 import AccountContainer from "./Layout";
+import Form from "../../../component/form";
 
 const MyProfile = (props) => {
   const classes = useStyles();
   const dispatch = useDispatch();
-  const { user, loading } = useSelector((state) => state?.auth);
+  const { user } = useSelector((state) => state?.auth);
 
-  const [errors, setErrors] = useState(null);
-  const [formFields, setFormFields] = useState({
-    name: `${user.firstName} ${user.lastName}` || "",
-    email: user.email || "",
-    phone: user.phone || "",
-    password: user.password || "",
-  });
-  const [showPassword, setShowPassword] = useState(false);
   const [image, setImage] = useState(user.picture);
   const [uploading, setUploading] = useState(false);
 
   const inputFile = useRef(null);
   const onButtonClick = () => inputFile.current.click();
-
-  const handleInputChange = (e) => {
-    let key = e.target.name;
-    let value = e.target.value;
-    if (key === "phone") {
-      if (
-        (!isNaN(parseFloat(value)) && isFinite(value) && value.length <= 10) ||
-        !value
-      ) {
-        setFormFields((inputs) => ({
-          ...inputs,
-          [key]: value,
-        }));
-      }
-    } else
-      setFormFields((inputs) => ({
-        ...inputs,
-        [key]: value,
-      }));
-  };
 
   const handleUpdateImage = async (e) => {
     if (e.target.files.length) {
@@ -72,59 +35,11 @@ const MyProfile = (props) => {
       dispatch(UpdateProfileImage(data));
     }
   };
-
-  const activateButton = () => {
-    if (
-      (formFields.name === `${user.firstName} ${user.lastName}` &&
-        formFields.email === user.email &&
-        formFields.phone === user.phone &&
-        formFields.password === user.password) ||
-      loading
-    )
-      return true;
-    return false;
-  };
-
-  const handleValidations = () => {
-    let error = {
-      name: checkName(formFields.name),
-      email: checkEmail(formFields.email),
-      phone: checkMobileNumber(formFields.phone),
-      password: checkPassword(formFields.password),
-    };
-    if (error.name || error.email || error.phone || error.password) {
-      setErrors(error);
-      return false;
-    } else {
-      setErrors(null);
-      return true;
-    }
-  };
-
-  const handleUserUpdate = async () => {
-    const name = formFields.name.split(" ");
-    const lName = name.pop();
-    const fName = formFields.name.substring(
-      0,
-      formFields.name.indexOf(` ${lName}`)
-    );
-    const body = {
-      firstName: fName,
-      lastName: lName,
-      email: formFields.email,
-      phone: formFields.phone,
-      password: formFields.password,
-    };
-
-    if (handleValidations()) dispatch(UpdateUserProfile(body));
-  };
-
   const view = () => (
     <Grid
       container
       spacing={3}
       style={{
-        width: "90%",
         display: "flex",
         justifyContent: "center",
       }}
@@ -153,101 +68,16 @@ const MyProfile = (props) => {
         <Button
           type="button"
           onClick={onButtonClick}
-          className={classes.addToCart}
+          className={classes.submit}
         >
           Upload image
         </Button>
       </Grid>
-      <Grid item xs={12} sm={8} style={{ maxWidth: 600 }}>
+      <Grid item xs={12} sm={8}>
         <form className={classes.userProfileForm}>
-          <div className={classes.inputWithError}>
-            <TextField
-              value={formFields.name}
-              type="text"
-              variant="outlined"
-              margin="normal"
-              fullWidth
-              required
-              id="name"
-              label="Full Name"
-              onChange={handleInputChange}
-              name="name"
-            />
-            {errors?.name ? (
-              <div className={classes.error}>{errors?.name}</div>
-            ) : null}
-          </div>
-          <div className={classes.inputWithError}>
-            <TextField
-              value={formFields.email}
-              type="text"
-              variant="outlined"
-              margin="normal"
-              fullWidth
-              required
-              id="email"
-              label="Email Id"
-              onChange={handleInputChange}
-              name="email"
-            />
-            {errors?.email ? (
-              <div className={classes.error}>{errors?.email}</div>
-            ) : null}
-          </div>
-          <div className={classes.inputWithError}>
-            <TextField
-              value={formFields.phone}
-              type="text"
-              variant="outlined"
-              margin="normal"
-              fullWidth
-              required
-              id="phone"
-              label="Mobile No"
-              onChange={handleInputChange}
-              name="phone"
-            />
-            {errors?.phone ? (
-              <div className={classes.error}>{errors?.phone}</div>
-            ) : null}
-          </div>
-          <div className={classes.inputWithError}>
-            <TextField
-              value={formFields.password}
-              type={showPassword ? "text" : "password"}
-              variant="outlined"
-              margin="normal"
-              fullWidth
-              required
-              id="password"
-              label="Password"
-              onChange={handleInputChange}
-              name="password"
-              InputProps={{
-                endAdornment: (
-                  <InputAdornment position="end">
-                    {" "}
-                    <Visibility
-                      onClick={() => setShowPassword(!showPassword)}
-                    />{" "}
-                  </InputAdornment>
-                ),
-                style: { cursor: "pointer" },
-              }}
-            />
-            {errors?.password ? (
-              <div className={classes.error}>{errors?.password}</div>
-            ) : null}
-          </div>
-          <Button
-            type="button"
-            className={classes.addToCart}
-            onClick={handleUserUpdate}
-            style={{ width: "100%", height: 40, marginTop: 20 }}
-            disabled={activateButton()}
-          >
-            {loading ? <Loader height={15} width={8} color={"#fff"} /> : "Save"}
-          </Button>
+          <Grid container spacing={2}>
+            <Form />
+          </Grid>
         </form>
       </Grid>
     </Grid>

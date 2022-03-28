@@ -9,6 +9,7 @@ const initialState = {
     token: null,
   },
 
+  otp: null,
   reload: false,
   redirect: false,
   authenticating: false,

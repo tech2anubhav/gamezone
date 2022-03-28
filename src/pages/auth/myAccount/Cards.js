@@ -12,7 +12,7 @@ export default function Card(props) {
       <div
         style={{
           display: "flex",
-          minHeight: 100,
+          height: 100,
           maxwidth: 300,
           border: "1px solid cyan",
           borderRadius: 10,

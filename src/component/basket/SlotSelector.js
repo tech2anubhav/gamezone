@@ -67,7 +67,7 @@ export default function SlotSelector(props) {
         {slots?.length ? (
           <Button
             variant="contained"
-            className={classes.addToCart}
+            className={classes.submit}
             onClick={() => {
               setSelectedSlots([]);
               removeItemFromCart(

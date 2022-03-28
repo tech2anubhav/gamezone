@@ -400,7 +400,7 @@ const useStyles = makeStyles((theme) => ({
     borderBottom: "1px solid rgba(0, 0, 0, 0.12)",
   },
 
-  addToCart: {
+  submit: {
     background: "#457b9d !important",
     color: "#fff !important",
     fontSize: 12,
