@@ -20,6 +20,7 @@ const Form = () => {
   const dispatch = useDispatch();
   const [errors, setErrors] = useState(null);
   const { user, loading } = useSelector((state) => state?.auth);
+  const { token = null } = user;
   const [formFields, setFormFields] = useState({
     firstName: `${user.firstName}` || "",
     lastName: `${user.lastName}` || "",
@@ -79,7 +80,13 @@ const Form = () => {
   };
 
   const handleProfileUpdate = async () => {
-    if (handleValidations()) dispatch(generateOtp({ phone: formFields.phone }));
+    if (handleValidations())
+      dispatch(
+        generateOtp({
+          phone: formFields.phone,
+          otpFor: token ? "updateProfile" : "registration",
+        })
+      );
   };
 
   const activateButton = () => {

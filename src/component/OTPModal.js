@@ -51,7 +51,7 @@ export default function OTPModal({ user, action }) {
     if (otp !== getOtpInput) setOtpMsg("Invalid OTP");
     else
       dispatch(
-        action({ ...user, otp_for: token ? "updateProfile" : "registration" })
+        action({ ...user, otpFor: token ? "updateProfile" : "registration" })
       );
   };
 

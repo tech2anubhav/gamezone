@@ -3,6 +3,7 @@ const initialState = {
   loading: false,
   items: JSON.parse(localStorage.getItem("cart"))?.items || [],
   cartId: JSON.parse(localStorage.getItem("cart"))?.cartId || null,
+  totalAmount: JSON.parse(localStorage.getItem("cart"))?.totalAmount || 0,
 };
 
 // (state, action) --------destructure action------> (state, {type, payload})  -----------

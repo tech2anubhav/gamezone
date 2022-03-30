@@ -201,7 +201,6 @@ export const generateOtp = (body) => async (dispatch) => {
   dispatch({ type: authActionType.GET_OTP_REQUEST });
 
   const response = await postData("userVerification/generateOtp", body);
-  console.log("res------------------>", response);
   if (response?.status === 200) {
     dispatch({
       type: authActionType.GET_OTP_SUCCESS,
