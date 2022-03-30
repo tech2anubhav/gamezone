@@ -13,6 +13,8 @@ import Header from "../../component/Header";
 import { handleUserSingIn } from "../../redux/action/authAction";
 import { checkPassword, checkUserName } from "../../constant/validation";
 import { useHistory } from "react-router-dom";
+import Loader from "../../component/Loader";
+import LoginForgotModal from "../../component/LoginForgotModal";
 
 const useStyles = makeStyles((theme) => ({
   root: {
@@ -75,17 +77,28 @@ const useStyles = makeStyles((theme) => ({
       cursor: "pointer",
     },
   },
+  forgotPasswordButton: {
+    fontSize: 12,
+    color: "gray",
+    textTransform: "none",
+    "&:hover": {
+      color: "#457b9d",
+    },
+  },
 }));
 
-export default function SignIn(props) {
+export default function SignIn() {
   const classes = useStyles();
   const history = useHistory();
   const [inputs, setInputs] = useState({ userName: "", password: "" });
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState(null);
+  const [forgotPassword, setForgotPassword] = useState(false);
+  const [login, setLogin] = useState(false);
+
   let dispatch = useDispatch();
 
-  const { reload } = useSelector((state) => state?.auth);
+  const { reload, loading } = useSelector((state) => state?.auth);
   const cartItems = useSelector((state) => state?.cart?.items);
 
   useEffect(() => {
@@ -93,6 +106,11 @@ export default function SignIn(props) {
       window.location.reload();
     }
   }, [reload]);
+
+  const closeModal = () => {
+    setForgotPassword(false);
+    setLogin(false);
+  };
 
   const handleSignIn = () => {
     if (handleValidations())
@@ -226,21 +244,39 @@ export default function SignIn(props) {
                       {errors?.password}
                     </div>
                   ) : null}
+                  <div
+                    style={{
+                      width: "100%",
+                      display: "flex",
+                      justifyContent: "flex-end",
+                    }}
+                  >
+                    <Button
+                      className={classes.forgotPasswordButton}
+                      onClick={() => setForgotPassword(true)}
+                    >
+                      Forgotten password ?
+                    </Button>
+                  </div>
                 </div>
-                <Button
-                  style={{
-                    background: "#457b9d",
-                    color: "#FFF",
-                    borderRadius: 5,
-                    margin: 10,
-                    width: 270,
-                    height: 30,
-                    cursor: "pointer",
-                  }}
-                  onClick={handleSignIn}
-                >
-                  SIGN-IN
-                </Button>
+                {loading ? (
+                  <Loader height={15} width={8} color={"#fff"} />
+                ) : (
+                  <Button
+                    style={{
+                      background: "#457b9d",
+                      color: "#FFF",
+                      borderRadius: 5,
+                      margin: 10,
+                      width: 270,
+                      height: 30,
+                      cursor: "pointer",
+                    }}
+                    onClick={handleSignIn}
+                  >
+                    SIGN-IN
+                  </Button>
+                )}
                 <div className={classes.registerText}>
                   not registered yet?{" "}
                   <u
@@ -250,20 +286,28 @@ export default function SignIn(props) {
                     Register now
                   </u>
                 </div>
-                <input
-                  type={"button"}
+                <button
                   style={{
                     margin: 50,
                     width: 270,
                     height: 30,
                     cursor: "pointer",
                   }}
-                  value={"Get an OTP on your phone"}
-                />
+                  onClick={() => setLogin(true)}
+                >
+                  {forgotPassword
+                    ? "Get an OTP on your phone"
+                    : "Login with OTP"}
+                </button>
               </form>
             </div>
           </Grid>
         </Grid>
+        <LoginForgotModal
+          forgotPassword={forgotPassword}
+          login={login}
+          close={closeModal}
+        />
       </div>
     </>
   );

@@ -4,8 +4,23 @@ import initialState from "./initialState";
 // (state, action) --------destructure action------> (state, {type, payload})  -----------
 export const authReducer = (state = initialState, { type, payload }) => {
   switch (type) {
+    case authActionType.TURN_OFF_RELOAD:
+      return (state = {
+        ...state,
+        reload: false,
+      });
+
+    case authActionType.USER_REGISTRATION_SUCCESS:
+      return (state = {
+        ...state,
+        loading: false,
+        error: null,
+        reload: true,
+        otp: null,
+      });
+
     case authActionType.USER_SIGNIN_REQUEST:
-      return (state = { ...state, loading: true, authenticating: true });
+      return (state = { ...state, loading: true });
 
     case authActionType.USER_SIGNIN_SUCCESS:
       return (state = {
@@ -15,6 +30,7 @@ export const authReducer = (state = initialState, { type, payload }) => {
         user: payload.data,
         error: null,
         reload: true,
+        otp: null,
       });
 
     case authActionType.USER_SIGNIN_FAILED:

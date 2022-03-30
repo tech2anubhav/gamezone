@@ -4,7 +4,7 @@ import useStyles from "../assets/css";
 import { useDispatch, useSelector } from "react-redux";
 import { Visibility } from "@material-ui/icons";
 import Loader from "./Loader";
-import { generateOtp, UpdateUserProfile } from "../redux/action/authAction";
+import { generateOtp } from "../redux/action/authAction";
 import {
   checkCnfPassword,
   checkEmail,
@@ -20,6 +20,7 @@ const Form = () => {
   const dispatch = useDispatch();
   const [errors, setErrors] = useState(null);
   const { user, loading } = useSelector((state) => state?.auth);
+  const { token } = user;
   const [formFields, setFormFields] = useState({
     firstName: `${user.firstName}` || "",
     lastName: `${user.lastName}` || "",
@@ -79,7 +80,13 @@ const Form = () => {
   };
 
   const handleProfileUpdate = async () => {
-    if (handleValidations()) dispatch(generateOtp({ phone: formFields.phone }));
+    if (handleValidations())
+      dispatch(
+        generateOtp({
+          ...formFields,
+          otpFor: token ? "updateProfile" : "register",
+        })
+      );
   };
 
   const activateButton = () => {
@@ -169,7 +176,7 @@ const Form = () => {
         <Grid item xs={12} sm={6} className={classes.inputWithError}>
           <TextField
             value={formFields.password}
-            type={showPassword ? "text" : "password"}
+            type="password"
             variant="outlined"
             margin="normal"
             fullWidth
@@ -178,17 +185,6 @@ const Form = () => {
             label="Password"
             onChange={handleInputChange}
             name="password"
-            InputProps={{
-              endAdornment: (
-                <InputAdornment position="end">
-                  {" "}
-                  <Visibility
-                    onClick={() => setShowPassword(!showPassword)}
-                  />{" "}
-                </InputAdornment>
-              ),
-              style: { cursor: "pointer" },
-            }}
           />
           {errors?.password ? (
             <div className={classes.error}>{errors?.password}</div>
@@ -236,7 +232,7 @@ const Form = () => {
           )}
         </Button>
       </Grid>
-      <OTPModal user={formFields} action={UpdateUserProfile} />
+      <OTPModal user={formFields} />
     </form>
   );
 };

@@ -1,12 +1,10 @@
-import { Box, Button, Modal } from "@material-ui/core";
+import { Box, Modal } from "@material-ui/core";
 import CloseIcon from "@material-ui/icons/Close";
 import useStyles from "../assets/css";
-import Countdown from "react-countdown";
-import VerifiedUserIcon from "@material-ui/icons/VerifiedUser";
-import OtpInput from "react-otp-input";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { generateOtp, resetOtp } from "../redux/action/authAction";
+import { resetOtp } from "../redux/action/authAction";
+import OTPInput from "./OTPInput";
 
 const style = {
   textAlign: "center",
@@ -22,13 +20,12 @@ const style = {
   outline: "none",
 };
 
-export default function OTPModal({ user, action }) {
+export default function OTPModal({ user }) {
   const classes = useStyles();
   const dispatch = useDispatch();
+
   const { otp } = useSelector((state) => state?.auth);
   const { token } = useSelector((state) => state?.auth?.user);
-  const [otpMsg, setOtpMsg] = useState("");
-  const [getOtpInput, setOtpInput] = useState("");
   const [otpModal, setOtpModal] = useState(false);
 
   const open = () => setOtpModal(true);
@@ -40,86 +37,7 @@ export default function OTPModal({ user, action }) {
   useEffect(() => {
     if (otp) open();
     else close();
-  }, [otp]);
-
-  const handleOtpInput = (otp) => {
-    setOtpInput(otp);
-    if (otp.length === 4) setOtpMsg("");
-  };
-
-  const handleSubmit = () => {
-    if (otp !== getOtpInput) setOtpMsg("Invalid OTP");
-    else
-      dispatch(
-        action({ ...user, otp_for: token ? "updateProfile" : "registration" })
-      );
-  };
-
-  const OTP = () => {
-    const ResendButton = () => (
-      <Button
-        style={{ color: "red" }}
-        onClick={() => dispatch(generateOtp({ phone: user.phone }))}
-      >
-        Resend OTP
-      </Button>
-    );
-
-    return (
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          flexDirection: "column",
-        }}
-      >
-        <span style={{ marginBottom: 20 }}>
-          OTP sent on mobile +91{"mobileNumber"}
-        </span>
-        <OtpInput
-          value={getOtpInput}
-          onChange={handleOtpInput}
-          inputStyle="inputStyle"
-          numInputs={4}
-          separator={<span>-</span>}
-        />
-        <div>
-          {otp !== getOtpInput ? (
-            <div className={classes.textStyles2}>{otpMsg}</div>
-          ) : (
-            ""
-          )}
-          <div style={{ marginTop: 10 }}>waiting for otp</div>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <Countdown date={Date.now() + 20000}>
-              <ResendButton />
-            </Countdown>
-          </div>
-        </div>
-        <Button
-          variant="contained"
-          style={{
-            background: "#457b9d",
-            color: "#fff",
-            width: "80%",
-            margin: 10,
-          }}
-          disabled={getOtpInput.length !== 4}
-          onClick={handleSubmit}
-          startIcon={<VerifiedUserIcon />}
-        >
-          Verify
-        </Button>
-      </div>
-    );
-  };
+  }, [otp]); // eslint-disable-line
 
   return !otpModal ? null : (
     <Modal
@@ -140,8 +58,9 @@ export default function OTPModal({ user, action }) {
             <CloseIcon />
           </div>
         </div>
-        <h2>Enter Verification Code</h2>
-        <OTP />
+        <OTPInput
+          body={{ ...user, otpFor: token ? "updateProfile" : "register" }}
+        />
       </Box>
     </Modal>
   );
