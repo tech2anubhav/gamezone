@@ -32,11 +32,20 @@ import { ToastContainer } from "react-toastify";
 import Footer from "./component/Footer";
 import { customerRoutes } from "./routes/customerRoutes";
 import { authRoutes } from "./routes/authRoutes";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { authActionType } from "./redux/constant/authActionType";
 
 function App() {
+  const dispatch = useDispatch();
   const { reload } = useSelector((state) => state?.auth);
-  const { token } = useSelector((state) => state?.auth?.user);
+  const { token } = useSelector((state) =>
+    state?.auth?.user ? state.auth.user : ""
+  );
+
+  const handleReload = (path) => {
+    dispatch({ type: authActionType.TURN_OFF_RELOAD });
+    return path;
+  };
 
   const customerRoute = customerRoutes.map((route, index) => {
     return route.component ? (
@@ -47,7 +56,9 @@ function App() {
         name={route.name}
         render={(props) =>
           route.path === "/sign_in" && reload ? (
-            <Redirect to={"/"} />
+            <Redirect to={handleReload("/")} />
+          ) : route.path === "/sign_up" && reload ? (
+            <Redirect to={handleReload("/sign_in")} />
           ) : (
             <route.component {...props} title={route.title} />
           )
@@ -65,7 +76,7 @@ function App() {
         name={route.name}
         render={(props) =>
           !token ? (
-            <Redirect to={"/"} />
+            <Redirect to={"/sign_in"} />
           ) : (
             <route.component {...props} title={route.title} />
           )

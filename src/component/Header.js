@@ -369,11 +369,11 @@ export default function Header(props) {
       open={isMenuOpen}
       onClose={handleMenuClose}
     >
-      {!user.phone ? (
+      {!user?.phone ? (
         <MenuItem onClick={() => history.push("/sign_in")}>Sign In</MenuItem>
       ) : (
         <>
-          <MenuItem onClick={() => history.push(`/my_account/${user.phone}`)}>
+          <MenuItem onClick={() => history.push(`/my_account/${user?.phone}`)}>
             My account
           </MenuItem>
           <MenuItem onClick={handleUserLogout}>Log Out</MenuItem>
@@ -416,15 +416,16 @@ export default function Header(props) {
             justifyContent: "space-between",
             alignItems: "center",
           }}
+          onClick={handleProfileMenuOpen}
           color="inherit"
         >
           <Avatar
             style={{ background: "#000", width: 30, height: 30 }}
-            src={user.picture ? `${serverURL}/images/${user.picture}` : ""}
+            src={user?.picture ? `${serverURL}/images/${user?.picture}` : ""}
           />
           <span style={{ fontSize: 14, fontWeight: 500 }}>
             {" "}
-            {user.firstname ? user.firstname : "Login"}{" "}
+            {user?.firstName ? user?.firstName : "Login"}{" "}
           </span>
         </div>
       </MenuItem>
@@ -507,12 +508,12 @@ export default function Header(props) {
                     height: 30,
                   }}
                   src={
-                    user.picture ? `${serverURL}/images/${user.picture}` : ""
+                    user?.picture ? `${serverURL}/images/${user?.picture}` : ""
                   }
                 />
                 <span style={{ fontSize: 14, fontWeight: "bold" }}>
                   {" "}
-                  {user.firstName}{" "}
+                  {user?.firstName}{" "}
                 </span>
               </div>
             </div>
