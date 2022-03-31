@@ -1,8 +1,8 @@
--- MySQL dump 10.13  Distrib 8.0.25, for Linux (x86_64)
+-- MySQL dump 10.13  Distrib 8.0.27, for Win64 (x86_64)
 --
 -- Host: localhost    Database: gamezone
 -- ------------------------------------------------------
--- Server version	8.0.26-0ubuntu0.20.04.2
+-- Server version	8.0.27
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -323,13 +323,13 @@ INSERT INTO `terms` VALUES (1,'<h4>Gaming Consoles Terms</h4><ul><li>Refundable 
 UNLOCK TABLES;
 
 --
--- Table structure for table `userAddresses`
+-- Table structure for table `useraddresses`
 --
 
-DROP TABLE IF EXISTS `userAddresses`;
+DROP TABLE IF EXISTS `useraddresses`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `userAddresses` (
+CREATE TABLE `useraddresses` (
   `addressId` int NOT NULL AUTO_INCREMENT,
   `phone` varchar(10) DEFAULT NULL,
   `addressOne` text,
@@ -343,62 +343,41 @@ CREATE TABLE `userAddresses` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Dumping data for table `userAddresses`
+-- Dumping data for table `useraddresses`
 --
 
-LOCK TABLES `userAddresses` WRITE;
-/*!40000 ALTER TABLE `userAddresses` DISABLE KEYS */;
-INSERT INTO `userAddresses` VALUES (4,'7803916400','Bhind','Bhind','Madhya Pradesh','Gwalior',474001,0),(7,'7803916400','EL-113','DD Nagar','Madhya Pradesh','Gwalior',474001,1),(24,'8085322009','EL-113','DD Nagar','Madhya Pradesh','Gwalior',474001,0);
-/*!40000 ALTER TABLE `userAddresses` ENABLE KEYS */;
+LOCK TABLES `useraddresses` WRITE;
+/*!40000 ALTER TABLE `useraddresses` DISABLE KEYS */;
+INSERT INTO `useraddresses` VALUES (4,'7803916400','Bhind','Bhind','Madhya Pradesh','Gwalior',474001,1),(7,'7803916400','EL-113','DD Nagar','Madhya Pradesh','Gwalior',474001,0),(24,'8085322009','EL-113','DD Nagar','Madhya Pradesh','Gwalior',474001,0);
+/*!40000 ALTER TABLE `useraddresses` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
--- Table structure for table `userCart`
+-- Table structure for table `usercart`
 --
 
-DROP TABLE IF EXISTS `userCart`;
+DROP TABLE IF EXISTS `usercart`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `userCart` (
+CREATE TABLE `usercart` (
   `cartId` varchar(10) NOT NULL,
   `phone` varchar(10) DEFAULT NULL,
   `items` text,
+  `price` double DEFAULT '0',
+  `discount` double DEFAULT '0',
+  `totalAmount` double DEFAULT '0',
   PRIMARY KEY (`cartId`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Dumping data for table `userCart`
+-- Dumping data for table `usercart`
 --
 
-LOCK TABLES `userCart` WRITE;
-/*!40000 ALTER TABLE `userCart` DISABLE KEYS */;
-INSERT INTO `userCart` VALUES ('7803916400','7803916400','[{\"cart_item_id\":\"XBox 360  with Kinect - on rent\",\"cart_quantity\":1,\"duration\":1,\"time\":\"day\",\"start_date\":\"2022-03-27\",\"end_date\":\"2022-03-28\",\"product\":{\"categoryid\":5,\"subcategoryid\":8,\"subcategoryname\":\"XBox 360  with Kinect\",\"description\":\"XBox 360  with Kinect\",\"price\":20000,\"picture\":\"Xbox360k.jpg\",\"ad\":\"xboxad.jpg\",\"adstatus\":\"Activate\",\"stock\":10,\"rented\":0,\"rentamt\":300,\"offer\":250}},{\"cart_item_id\":\"PS4 With Spiderman Bundle - on rent\",\"cart_quantity\":1,\"duration\":1,\"time\":\"day\",\"start_date\":\"2022-03-27\",\"end_date\":\"2022-03-28\",\"product\":{\"categoryid\":4,\"subcategoryid\":9,\"subcategoryname\":\"PS4 With Spiderman Bundle\",\"description\":\"PS4 With Spiderman Bundle\",\"price\":24000,\"picture\":\"Ps4withspider.jpg\",\"ad\":\"ps4ad.jpg\",\"adstatus\":\"Activate\",\"stock\":10,\"rented\":0,\"rentamt\":400,\"offer\":300}}]');
-/*!40000 ALTER TABLE `userCart` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
--- Table structure for table `userVerification`
---
-
-DROP TABLE IF EXISTS `userVerification`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `userVerification` (
-  `phone` varchar(10) NOT NULL,
-  `otp` varchar(4) DEFAULT NULL,
-  PRIMARY KEY (`phone`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `userVerification`
---
-
-LOCK TABLES `userVerification` WRITE;
-/*!40000 ALTER TABLE `userVerification` DISABLE KEYS */;
-INSERT INTO `userVerification` VALUES ('7803916400','2829'),('8720055987','3476');
-/*!40000 ALTER TABLE `userVerification` ENABLE KEYS */;
+LOCK TABLES `usercart` WRITE;
+/*!40000 ALTER TABLE `usercart` DISABLE KEYS */;
+INSERT INTO `usercart` VALUES ('7803916400','7803916400',NULL,3080,480,2600);
+/*!40000 ALTER TABLE `usercart` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -427,8 +406,32 @@ CREATE TABLE `userdetails` (
 
 LOCK TABLES `userdetails` WRITE;
 /*!40000 ALTER TABLE `userdetails` DISABLE KEYS */;
-INSERT INTO `userdetails` VALUES ('gargkhushboo3093@gmail.com','8720055987','Khushboo','Garg','active','12345678',NULL,NULL),('tech2anubhav@gmail.com','7803916400','Anubhav','Rajawat','active','12345678','profile.jpg','isValid'),('tech2anubhav@yahoo.in','8085322009','Anubhav','Singh Rajawat','active','1234',NULL,'isValid');
+INSERT INTO `userdetails` VALUES ('tech2anubhav@gmail.com','7803916400','Anubhav','Rajawat','active','12345678','Shri-Ram.jpg','isValid');
 /*!40000 ALTER TABLE `userdetails` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `userverification`
+--
+
+DROP TABLE IF EXISTS `userverification`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `userverification` (
+  `phone` varchar(10) NOT NULL,
+  `otp` varchar(4) DEFAULT NULL,
+  PRIMARY KEY (`phone`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `userverification`
+--
+
+LOCK TABLES `userverification` WRITE;
+/*!40000 ALTER TABLE `userverification` DISABLE KEYS */;
+INSERT INTO `userverification` VALUES ('','8720'),('7803916400','6192'),('7803916404','3429'),('7803916405','5232'),('7803916407','5730'),('7803916408','3708'),('7845974825','9357'),('8234567890','3914'),('8720055987','3476'),('tech2anub','1113');
+/*!40000 ALTER TABLE `userverification` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
@@ -440,4 +443,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2022-03-30  9:23:07
+-- Dump completed on 2022-03-31 19:36:44
