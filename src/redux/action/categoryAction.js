@@ -6,7 +6,6 @@ export const getCategories = () => async (dispatch) => {
   dispatch({ type: categoryActionType.GET_CATEGORY_REQUEST });
   const response = await getData("categories/getAllCategories");
   const data = response?.data;
-  console.log("error->", response.error);
   if (response.status === 200) {
     dispatch({
       type: categoryActionType.GET_CATEGORY_SUCCESS,

@@ -63,7 +63,6 @@ export default function ConsolePicture(props) {
 
   const handleSave = async (files) => {
     setDataSource(files);
-    console.log(files);
   };
 
   /////////////////////////////////////////////////////////

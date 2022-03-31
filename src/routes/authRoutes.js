@@ -2,6 +2,7 @@ import Checkout from "../pages/auth/checkout";
 import MyAddresses from "../pages/auth/myAccount/address";
 import MyAccount from "../pages/auth/myAccount/index";
 import MyProfile from "../pages/auth/myAccount/profile";
+import PaymentGateway from "../pages/auth/PaymentGateway";
 
 export const authRoutes = [
   {
@@ -35,5 +36,13 @@ export const authRoutes = [
     path: "/checkout",
     title: "Checkout",
     name: "checkout",
+  },
+  {
+    strict: true,
+    exact: true,
+    component: PaymentGateway,
+    path: "/payment/:firstName/:lastName/:amount/:phone/:email",
+    title: "Payment",
+    name: "payment",
   },
 ];

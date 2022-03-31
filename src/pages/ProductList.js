@@ -7,7 +7,7 @@ import { useSelector } from "react-redux";
 import Header from "../component/Header";
 import { ProductSlider } from "../component/ProductSlider";
 
-export default function Consolelist(props) {
+export default function ProductList(props) {
   const { categoryName, categoryID } = props?.match?.params;
   const categories = useSelector((state) => state?.categories?.data);
 
@@ -37,10 +37,13 @@ export default function Consolelist(props) {
     });
   };
 
-  useEffect(function () {
-    window.scrollTo(0, 0);
-    // eslint-disable-next-line
-  }, []);
+  useEffect(
+    function () {
+      window.scrollTo(0, 0);
+      // eslint-disable-next-line
+    },
+    [categoryID]
+  );
 
   return (
     <div style={{ overflow: "hidden" }}>

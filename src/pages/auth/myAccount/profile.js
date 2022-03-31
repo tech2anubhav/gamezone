@@ -7,7 +7,7 @@ import { UpdateProfileImage } from "../../../redux/action/authAction";
 import Loader from "../../../component/Loader";
 
 import AccountContainer from "./Layout";
-import Form from "../../../component/form";
+import Form from "../../../component/Form";
 
 const MyProfile = (props) => {
   const classes = useStyles();

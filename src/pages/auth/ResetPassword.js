@@ -4,13 +4,9 @@ import useStyles from "../../assets/css";
 import { Visibility } from "@material-ui/icons";
 import { checkCnfPassword, checkPassword } from "../../constant/validation";
 
-const ResetPassword = ({ verify }) => {
+const ResetPassword = ({ verify, formFields, setFormFields }) => {
   const classes = useStyles();
-  const [errors, setErrors] = useState(null);
-  const [formFields, setFormFields] = useState({
-    password: "",
-    cnfPassword: "",
-  });
+  const [errors, setErrors] = useState(formFields);
   const [showPassword, setShowPassword] = useState(false);
 
   const handleInputChange = (e) => {
@@ -26,29 +22,28 @@ const ResetPassword = ({ verify }) => {
   };
 
   const handleValidations = (key, value) => {
-    let error = {
-      password: checkPassword(key),
-      cnfPassword: checkCnfPassword(
+    let errors = {};
+    if (key === "password") {
+      errors["password"] = checkPassword(value);
+      errors["cnfPassword"] = checkCnfPassword(
+        formFields.cnfPassword,
+        value === formFields.cnfPassword
+      );
+    } else {
+      errors["password"] = checkPassword(formFields.password);
+      errors["cnfPassword"] = checkCnfPassword(
         value,
-        key === "password"
-          ? value === formFields.cnfPassword
-          : key === "cnfPassword"
-          ? value === formFields.password
-          : ""
-      ),
-    };
-    if (error.password || error.cnfPassword) {
-      setErrors(error);
-      verify(false);
-      return;
+        value === formFields.password
+      );
     }
-    verify(true);
+    setErrors(errors);
+    verify(errors.password || errors.cnfPassword);
   };
 
   return (
-    <form className={classes.userProfileForm}>
+    <form className={classes.userProfileForm} style={{ marginBottom: 20 }}>
       <Grid container spacing={1}>
-        <Grid item xs={12} sm={6} className={classes.inputWithError}>
+        <Grid item xs={12} sm={12} className={classes.inputWithError}>
           <TextField
             value={formFields.password}
             type="password"
@@ -56,6 +51,7 @@ const ResetPassword = ({ verify }) => {
             margin="normal"
             fullWidth
             required
+            autoComplete="password"
             id="password"
             label="Password"
             onChange={handleInputChange}
@@ -65,7 +61,7 @@ const ResetPassword = ({ verify }) => {
             <div className={classes.error}>{errors?.password}</div>
           ) : null}
         </Grid>
-        <Grid item xs={12} sm={6} className={classes.inputWithError}>
+        <Grid item xs={12} sm={12} className={classes.inputWithError}>
           <TextField
             value={formFields.cnfPassword}
             type={showPassword ? "text" : "password"}
@@ -73,6 +69,7 @@ const ResetPassword = ({ verify }) => {
             margin="normal"
             fullWidth
             required
+            autoComplete="cnfPassword"
             id="cnfPassword"
             label="Confirm Password"
             onChange={handleInputChange}

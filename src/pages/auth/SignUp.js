@@ -6,7 +6,7 @@ import Typography from "@material-ui/core/Typography";
 import { makeStyles } from "@material-ui/core/styles";
 import "./styles.css";
 import Header from "../../component/Header";
-import Form from "../../component/form";
+import Form from "../../component/Form";
 
 const useStyles = makeStyles((theme) => ({
   root: {

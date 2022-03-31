@@ -4,7 +4,7 @@ import { authActionType } from "../constant/authActionType";
 import { cartActionType } from "../constant/cartActionType";
 
 export const handleUserSingIn =
-  ({ userName, password, cartItems }) =>
+  ({ userName, password, cartItems, price, discount, totalAmount }) =>
   async (dispatch) => {
     dispatch({ type: authActionType.USER_SIGNIN_REQUEST });
     const response = await postData("userdetail/checkUser", {
@@ -18,7 +18,15 @@ export const handleUserSingIn =
         type: authActionType.USER_SIGNIN_SUCCESS,
         payload: { data: data },
       });
-      dispatch(getUserCart({ phone: data?.phone, cartItems: cartItems }));
+      dispatch(
+        getUserCart({
+          cartId: data?.phone,
+          cartItems,
+          price,
+          discount,
+          totalAmount,
+        })
+      );
     } else {
       const error = response?.error;
       dispatch({ type: authActionType.USER_SIGNIN_FAILED, payload: { error } });
@@ -33,7 +41,7 @@ export const handleUserLogout = () => {
 
 export const getUserCart = (body) => async (dispatch) => {
   dispatch({ type: cartActionType.GET_USER_CART_REQUEST });
-  let response = await postData("userCart/getCart", body);
+  const response = await postData("userCart/getCart", body);
   if (response?.status === 200) {
     dispatch({
       type: cartActionType.GET_USER_CART_SUCCESS,
@@ -50,7 +58,7 @@ export const getUserCart = (body) => async (dispatch) => {
 
 export const getAllAddresses = (body) => async (dispatch) => {
   dispatch({ type: authActionType.GET_USER_ADDRESS_REQUEST });
-  let response = await postData("userAddress/getAll", body);
+  const response = await postData("userAddress/getAll", body);
 
   if (response?.status === 200) {
     dispatch({
@@ -70,7 +78,6 @@ export const verifyAndUpdate = (body) => async (dispatch) => {
   dispatch({ type: authActionType.UPDATE_USER_PROFILE_REQUEST });
 
   const response = await postData(`userVerification/verifyUser`, body);
-  console.log(response);
   if (response?.status === 200) {
     if (body.otpFor === "updateProfile")
       dispatch({
@@ -82,12 +89,22 @@ export const verifyAndUpdate = (body) => async (dispatch) => {
         type: authActionType.USER_SIGNIN_SUCCESS,
         payload: { data: response?.data },
       });
+      dispatch(
+        getUserCart({
+          cartId: response?.data?.phone,
+          cartItems: body.cartItems,
+          price: body.price,
+          discount: body.discount,
+          totalAmount: body.totalAmount,
+        })
+      );
     } else if (body.otpFor === "register") {
       handleUserRegistration(dispatch);
+    } else {
+      dispatch(resetOtp());
     }
     toast.success(response?.message);
   } else {
-    resetOtp();
     dispatch({
       type: authActionType.UPDATE_USER_PROFILE_FAILED,
       payload: { error: response?.error },
@@ -212,10 +229,11 @@ export const generateOtp = (body) => async (dispatch) => {
   dispatch({ type: authActionType.GET_OTP_REQUEST });
 
   const response = await postData("userVerification/generateOtp", body);
+
   if (response?.status === 200) {
     dispatch({
       type: authActionType.GET_OTP_SUCCESS,
-      payload: { otp: response?.data.otp },
+      payload: { otp: response?.message },
     });
     toast.success(response?.message);
   } else {

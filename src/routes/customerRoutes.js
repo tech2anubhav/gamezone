@@ -1,6 +1,6 @@
 import ProductView from "../pages/product/ProductView";
 import Home from "../pages/index";
-import Consolelist from "../pages/ConsoleList";
+import ProductList from "../pages/ProductList";
 import SignIn from "../pages/auth/SignIn";
 import SignUp from "../pages/auth/SignUp";
 
@@ -24,7 +24,7 @@ export const customerRoutes = [
   {
     strict: true,
     exact: true,
-    component: Consolelist,
+    component: ProductList,
     path: "/product_list/:categoryName/:categoryID",
     title: "Console List",
     name: "console_list",
