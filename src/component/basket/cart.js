@@ -12,54 +12,12 @@ const Cart = (props) => {
   const classes = useStyles();
   const dispatch = useDispatch();
   const history = useHistory();
-<<<<<<< HEAD
-  const { items, cartId, totalAmount, actualAmount, discount } = useSelector(
-    (state) => state?.cart
-  );
-  const { token } = useSelector((state) => state?.auth?.user);
-
-  const totalAmt = () => {
-    let amt = 0;
-    for (let i = 0; i < items?.length; i++) {
-      amt +=
-        (items[i].product.offer > 0
-          ? items[i].product.offer
-          : items[i].product.rentamt) *
-        items[i].duration *
-        (items[i].player ? items[i].player : items[i].cart_quantity);
-    }
-    return amt;
-  };
-
-  const totalSaving = () => {
-    let saving = 0;
-    for (let i = 0; i < items?.length; i++) {
-      saving +=
-        (items[i].product.rentamt - items[i].product.offer) *
-        items[i].duration *
-        (items[i].player ? items[i].player : items[i].cart_quantity);
-    }
-    return saving;
-  };
-
-  const actualAmt = () => {
-    let price = 0;
-    for (let i = 0; i < items?.length; i++) {
-      price +=
-        items[i].product.rentamt *
-        items[i].duration *
-        (items[i].player ? items[i].player : items[i].cart_quantity);
-    }
-    return price;
-  };
-=======
   const { items, cartId, price, discount, totalAmount } = useSelector(
     (state) => state?.cart
   );
   const { token, firstName, lastName, phone, email } = useSelector(
     (state) => state?.auth?.user
   );
->>>>>>> 9b27b913ea3f5bca25a52ae719f8027fd1495754
 
   const paymentDetails = () => {
     return (

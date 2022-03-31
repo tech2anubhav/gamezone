@@ -19,7 +19,7 @@ export default function OTPInput({ body }) {
   const [otpMsg, setOtpMsg] = useState("");
   const [getOtpInput, setOtpInput] = useState("");
   const [formFields, setFormFields] = useState({
-    password: "",
+    password: body?.password || "",
     cnfPassword: "",
   });
   const [button, disableSubmit] = useState(true);

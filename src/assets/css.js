@@ -412,6 +412,7 @@ const useStyles = makeStyles((theme) => ({
     color: "#fff !important",
     fontSize: 12,
     fontWeight: "bold !important",
+    width: "100% !important",
   },
 
   countBtn: {
