@@ -387,11 +387,18 @@ const useStyles = makeStyles((theme) => ({
   cartDrawer: {
     borderTop: "1px solid rgb(96, 163, 188)",
     height: "84%",
-    overflowY: "scroll",
+    display: "flex !important",
+    flexDirection: "column",
+    justifyContent: "space-between",
+    overflow: "hidden scroll",
   },
 
   cartPage: {
     borderTop: "1px solid rgb(96, 163, 188)",
+    height: "84%",
+    display: "flex !important",
+    flexDirection: "column",
+    justifyContent: "space-between",
   },
 
   cartItems: {

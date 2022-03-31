@@ -14,6 +14,7 @@ import {
   checkPassword,
 } from "../constant/validation";
 import OTPModal from "./OTPModal";
+import { toast } from "react-toastify";
 
 const Form = () => {
   const classes = useStyles();
@@ -81,25 +82,21 @@ const Form = () => {
 
   const handleProfileUpdate = async () => {
     if (handleValidations())
-      dispatch(
-        generateOtp({
-          ...formFields,
-          otpFor: token ? "updateProfile" : "register",
-        })
-      );
-  };
-
-  const activateButton = () => {
-    if (
-      (formFields.firstName === `${user.firstName}` &&
+      if (
+        formFields.firstName === `${user.firstName}` &&
         formFields.lastName === `${user.lastName}` &&
         formFields.email === user.email &&
         formFields.phone === user.phone &&
-        formFields.password === user.password) ||
-      loading
-    )
-      return true;
-    return false;
+        formFields.password === user.password
+      )
+        toast.warn("No changes to be saved.");
+      else
+        dispatch(
+          generateOtp({
+            ...formFields,
+            otpFor: token ? "updateProfile" : "register",
+          })
+        );
   };
 
   return (
@@ -218,19 +215,20 @@ const Form = () => {
             <div className={classes.error}>{errors?.cnfPassword}</div>
           ) : null}
         </Grid>
-        <Button
-          type="button"
-          className={classes.submit}
-          onClick={handleProfileUpdate}
-          style={{ width: "100%", height: 40, marginTop: 20 }}
-          disabled={activateButton()}
-        >
-          {loading ? (
-            <Loader height={15} width={8} color={"#fff"} />
-          ) : (
-            "Verify with OTP"
-          )}
-        </Button>
+        <Grid item xs={12} sm={12}>
+          <Button
+            type="button"
+            className={classes.submit}
+            onClick={handleProfileUpdate}
+            disabled={loading}
+          >
+            {loading ? (
+              <Loader height={15} width={8} color={"#fff"} />
+            ) : (
+              "Verify with OTP"
+            )}
+          </Button>
+        </Grid>
       </Grid>
       <OTPModal user={formFields} />
     </form>

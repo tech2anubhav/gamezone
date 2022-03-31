@@ -6,7 +6,6 @@ const Loader = ({ height, width, color }) => {
   //--loader css--
   const override = css`
     display: flex !important;
-    justify-content: center;
     align-items: center;
     margin: 0 auto;
     border-color: red;

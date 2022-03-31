@@ -12,6 +12,7 @@ const Cart = (props) => {
   const classes = useStyles();
   const dispatch = useDispatch();
   const history = useHistory();
+<<<<<<< HEAD
   const { items, cartId, totalAmount, actualAmount, discount } = useSelector(
     (state) => state?.cart
   );
@@ -51,6 +52,14 @@ const Cart = (props) => {
     }
     return price;
   };
+=======
+  const { items, cartId, price, discount, totalAmount } = useSelector(
+    (state) => state?.cart
+  );
+  const { token, firstName, lastName, phone, email } = useSelector(
+    (state) => state?.auth?.user
+  );
+>>>>>>> 9b27b913ea3f5bca25a52ae719f8027fd1495754
 
   const paymentDetails = () => {
     return (
@@ -65,7 +74,7 @@ const Cart = (props) => {
           <div className={classes.payment_det_heading}>M.R.P</div>
           <div className={classes.cartAmount}>
             <div style={{ width: 15 }}>&#8377;</div>{" "}
-            <div style={{ width: 40, textAlign: "right" }}>{actualAmt()}</div>
+            <div style={{ width: 40, textAlign: "right" }}>{price}</div>
           </div>
         </div>
 
@@ -79,7 +88,7 @@ const Cart = (props) => {
               className={classes.payment_det_disc_heading}
               style={{ width: 40, textAlign: "right" }}
             >
-              {totalSaving()}
+              {discount}
             </div>
           </div>
         </div>
@@ -105,7 +114,7 @@ const Cart = (props) => {
               className={classes.payment_det_total_heading}
               style={{ width: 40, textAlign: "right" }}
             >
-              {totalAmt()}
+              {totalAmount}
             </div>
           </div>
         </div>
@@ -223,7 +232,7 @@ const Cart = (props) => {
   };
 
   return (
-    <div style={{ height: "100vh" }}>
+    <div style={{ height: !props.page ? "100vh" : "" }}>
       <div
         style={{
           display: "flex",
@@ -269,24 +278,32 @@ const Cart = (props) => {
       </div>
 
       <div className={props.page ? classes.cartPage : classes.cartDrawer}>
-        {listCartItems()}
-        {items?.length ? paymentDetails() : null}
+        <div>{listCartItems()}</div>
+        <div>{items?.length ? paymentDetails() : null}</div>
       </div>
-      <div style={{ margin: 10 }}>
-        <Button
-          variant="contained"
-          fullWidth
-          style={{
-            background: "#457b9d",
-            color: "#fff",
-            fontWeight: 600,
-            height: !props.page ? "9%" : "",
-          }}
-          onClick={() => history.push("/checkout")}
-        >
-          {props.page ? "Checkout" : "Proceed to checkout"}
-        </Button>
-      </div>
+      {items.length ? (
+        <div style={{ margin: 10 }}>
+          <Button
+            variant="contained"
+            fullWidth
+            style={{
+              background: "#457b9d",
+              color: "#fff",
+              fontWeight: 600,
+              height: !props.page ? "9%" : "",
+            }}
+            onClick={() =>
+              props.page
+                ? history.push(
+                    `/payment/${firstName}/${lastName}/${totalAmount}/${phone}/${email}`
+                  )
+                : history.push("/checkout")
+            }
+          >
+            {props.page ? "Proceed to Pay" : "Proceed to checkout"}
+          </Button>
+        </div>
+      ) : null}
     </div>
   );
 };

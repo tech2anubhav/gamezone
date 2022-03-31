@@ -15,15 +15,25 @@ import YouTubeIcon from "@material-ui/icons/YouTube";
 import InstagramIcon from "@material-ui/icons/Instagram";
 import TwitterIcons from "@material-ui/icons/Twitter";
 import { useSelector } from "react-redux";
+import { useHistory } from "react-router-dom";
 
 export default function Footer(props) {
   const classes = useStyles();
+  const history = useHistory();
   const categories = useSelector((state) => state?.categories?.data);
 
   const showCategory = () => {
     return categories?.map((item, index) => {
       return (
-        <div key={index} className={classes.contentLink}>
+        <div
+          key={index}
+          className={classes.contentLink}
+          onClick={() =>
+            history?.push(
+              `/product_list/${item.categoryname}/${item.categoryid}`
+            )
+          }
+        >
           <ArrowForwardIosIcon style={{ fontSize: 12 }} />
           {item.categoryname}
         </div>

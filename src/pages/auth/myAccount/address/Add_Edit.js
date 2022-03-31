@@ -29,7 +29,6 @@ export default function AddEditModal(props) {
   const dispatch = useDispatch();
   const { address, setAddress, add, edit, close } = props;
 
-  const currAddress = address;
   const { user, loading } = useSelector((state) => state?.auth);
   const [addressLookup, setAddressLookup] = useState(false);
   const [errors, setErrors] = useState(addressFields);
@@ -123,9 +122,6 @@ export default function AddEditModal(props) {
       [e.target.name]: e.target.value,
     }));
     setErrors((errors) => ({ ...errors, [e.target.name]: "" }));
-
-    console.log(address);
-    console.log(currAddress);
   };
 
   const lookupAddress = async (zipcode) => {
@@ -136,7 +132,6 @@ export default function AddEditModal(props) {
       );
       const result = await response.json();
       setAddressLookup(false);
-      console.log(result);
       if (result[0].Status === "Success") {
         handleAddressChange({
           target: { name: "state", value: result[0].PostOffice[0].State },

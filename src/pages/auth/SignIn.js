@@ -99,7 +99,9 @@ export default function SignIn() {
   let dispatch = useDispatch();
 
   const { reload, loading } = useSelector((state) => state?.auth);
-  const cartItems = useSelector((state) => state?.cart?.items);
+  const { items, price, discount, totalAmount } = useSelector(
+    (state) => state?.cart
+  );
 
   useEffect(() => {
     if (reload) {
@@ -118,7 +120,10 @@ export default function SignIn() {
         handleUserSingIn({
           userName: inputs.userName,
           password: inputs.password,
-          cartItems: JSON.stringify(cartItems),
+          cartItems: JSON.stringify(items),
+          price: price,
+          discount: discount,
+          totalAmount: totalAmount,
         })
       );
   };

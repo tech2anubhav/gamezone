@@ -9,7 +9,7 @@ export default function QtySpinner({ quantity, onChange, product }) {
   const classes = useStyles();
   const [qty, setQty] = useState(quantity);
 
-  const { items, loading } = useSelector((state) => state?.cart?.items);
+  const { items, loading } = useSelector((state) => state?.cart);
 
   const handleIncrement = () => {
     setQty(qty + 1);
@@ -27,7 +27,7 @@ export default function QtySpinner({ quantity, onChange, product }) {
   }, [product, items]);
 
   return loading ? (
-    <Loader />
+    <Loader height={25} width={7} />
   ) : (
     <div>
       {qty === 0 ? (

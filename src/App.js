@@ -1,4 +1,3 @@
-import React, { Suspense } from "react";
 // import CategoryInterface from "./Component/CategoryInterface";
 // import DisplayAllCategory from "./Component/DisplayAllCategories";
 // import AdminLogin from "./Component/AdminLogin";
@@ -9,13 +8,6 @@ import React, { Suspense } from "react";
 // import DisplayGames from "./Component/DisplayGames";
 // import AccessoriesInterface from "./Component/AccessoriesInterface";
 // import DisplayAccessories from "./Component/DisplayAccessories";
-// import { BrowserRouter as Router, Route } from "react-router-dom";
-import "react-toastify/dist/ReactToastify.css";
-import { Redirect, Route, Switch } from "react-router-dom";
-// import ConsoleList from "./Component/ClientView/ConsoleList";
-// import QtySpinner from "./Component/ClientView/QtySpinner";
-// import Home from "../src/Component/ClientView/Home";
-// import ProductView from "./Component/ClientView/ProductView";
 // import Termsandcondition from "./Component/Termsandcondition";
 // import Displayterms from "./Component/Displayterms";
 // import Document from "./Component/Documents";
@@ -23,17 +15,16 @@ import { Redirect, Route, Switch } from "react-router-dom";
 // import PaymentGateWay from "./Component/ClientView/PaymentGateWay";
 // import GamesPicture from "./Component/GamesPicture";
 // import ConsolePicture from "./Component/ConsolePicture";
-// import ShowCart from "./Component/ClientView/ShowCart";
-// import SignUp from "./Component/ClientView/SignUp";
-// import SignIn from "./Component/ClientView/SignIn";
-// import SignInWithOtp from "./Component/ClientView/SignInWithOtp";
-// import MyAccount from "./Component/ClientView/MyAccount";
+import "react-toastify/dist/ReactToastify.css";
+import React, { Suspense } from "react";
+import { Redirect, Route, Switch } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import Footer from "./component/Footer";
 import { customerRoutes } from "./routes/customerRoutes";
 import { authRoutes } from "./routes/authRoutes";
 import { useDispatch, useSelector } from "react-redux";
 import { authActionType } from "./redux/constant/authActionType";
+import Home from "./pages";
 
 function App() {
   const dispatch = useDispatch();
@@ -102,6 +93,7 @@ function App() {
         <Switch>
           {authRoute}
           {customerRoute}
+          <Route component={Home} path="*" />
         </Switch>
         <Footer />
       </Suspense>
