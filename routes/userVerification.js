@@ -23,7 +23,10 @@ router.post("/generateOtp", function (req, res, next) {
       if (error) res.status(500).json({ error: error.sqlMessage, status: 500 });
       else if (result.length && otpFor === "register")
         res.status(409).json({ error: "Email and phone already registered." });
-      else if (!result.length && otpFor === "forgotPassword")
+      else if (
+        !result.length &&
+        (otpFor === "forgotPassword" || otpFor === "login")
+      )
         res.status(409).json({
           error:
             "No account associated with this " + (email ? "email." : "Phone."),

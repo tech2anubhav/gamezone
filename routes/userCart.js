@@ -46,7 +46,7 @@ router.post("/getCart", function (req, res, next) {
             ...newCartItems,
           ];
           pool.query(
-            "update usercart set items=?, price=?, discount=?, totalAmount=? where cartId=?",
+            "update userCart set items=?, price=?, discount=?, totalAmount=? where cartId=?",
             [
               JSON.stringify(newCartItems),
               req.body.price,
@@ -73,7 +73,7 @@ router.post("/getCart", function (req, res, next) {
 
 router.post("/updateCart", function (req, res, next) {
   pool.query(
-    "update usercart set items=?, price=?, discount=?, totalAmount=? where cartId=?",
+    "update userCart set items=?, price=?, discount=?, totalAmount=? where cartId=?",
     [
       req.body.cartItems,
       req.body.price,
