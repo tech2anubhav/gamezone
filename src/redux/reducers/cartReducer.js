@@ -4,6 +4,8 @@ const initialState = {
   items: JSON.parse(localStorage.getItem("cart"))?.items || [],
   cartId: JSON.parse(localStorage.getItem("cart"))?.cartId || null,
   totalAmount: JSON.parse(localStorage.getItem("cart"))?.totalAmount || 0,
+  price: JSON.parse(localStorage.getItem("cart"))?.price || 0,
+  discount: JSON.parse(localStorage.getItem("cart"))?.discount || 0,
 };
 
 // (state, action) --------destructure action------> (state, {type, payload})  -----------
@@ -27,7 +29,14 @@ export const cartReducer = (state = initialState, { type, payload }) => {
       };
 
     case cartActionType.ADD_TO_CART:
-      state = { ...state, items: payload.items };
+      state = {
+        ...state,
+        items: payload.items,
+        totalAmount: payload.totalAmount,
+        price: payload.totalAmount,
+        discount: payload.discount,
+      };
+      alert(payload.totalAmount);
       localStorage.setItem("cart", JSON.stringify(state));
       return state;
 

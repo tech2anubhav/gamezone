@@ -12,7 +12,9 @@ const Cart = (props) => {
   const classes = useStyles();
   const dispatch = useDispatch();
   const history = useHistory();
-  const { items, cartId } = useSelector((state) => state?.cart);
+  const { items, cartId, totalAmount, actualAmount, discount } = useSelector(
+    (state) => state?.cart
+  );
   const { token } = useSelector((state) => state?.auth?.user);
 
   const totalAmt = () => {

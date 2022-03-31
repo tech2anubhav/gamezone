@@ -55,7 +55,7 @@ export default function OTPInput({ body }) {
           flexDirection: "column",
         }}
       >
-        <span style={{ marginBottom: 20 }}>
+        <span style={{ margin: 20 }}>
           OTP sent to{" "}
           {body.email ? `email ${body.email}` : `mobile +91${body.phone}`}
         </span>

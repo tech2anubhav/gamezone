@@ -46,7 +46,7 @@ const ResetPassword = ({ verify }) => {
   };
 
   return (
-    <form className={classes.userProfileForm}>
+    <form className={classes.userProfileForm} style={{marginBottom: 20}}>
       <Grid container spacing={1}>
         <Grid item xs={12} sm={6} className={classes.inputWithError}>
           <TextField
