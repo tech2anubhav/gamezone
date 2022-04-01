@@ -1,4 +1,4 @@
-import { Box, Modal } from "@material-ui/core";
+import { Box, Modal } from "../assets/elements";
 import { CloseIcon } from "../assets/icons";
 import useStyles from "../assets/css";
 import { useEffect, useState } from "react";

@@ -1,9 +1,9 @@
-import { Box, Button, Modal } from "@material-ui/core";
+import { Box, Button, Modal } from "../assets/elements";
 import { Email, CloseIcon } from "../assets/icons";
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { generateOtp, resetOtp } from "../redux/action/authAction";
-import { InputAdornment, TextField } from "@mui/material";
+import { InputAdornment, TextField } from "../assets/elements";
 import { checkUserName } from "../constant/validation";
 import Loader from "../component/Loader";
 import OTPInput from "./OTPInput";

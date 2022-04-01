@@ -1,6 +1,4 @@
 import { useState } from "react";
-import Grid from "@material-ui/core/Grid";
-import TextField from "@material-ui/core/TextField";
 import { useDispatch, useSelector } from "react-redux";
 import {
   PeopleOutline,
@@ -11,6 +9,7 @@ import SlotSelector from "../../component/basket/SlotSelector";
 import useStyles from "../../assets/css";
 import { getCurrentDate, removeItemFromCart, updateItemInCart } from "./Common";
 import { updateInCart } from "../../redux/action/cartAction";
+import { Grid, TextField } from "../../assets/elements";
 
 const ProductViewPlay = ({
   productName,

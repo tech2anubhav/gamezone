@@ -1,6 +1,6 @@
 import { useDispatch, useSelector } from "react-redux";
 import { serverURL } from "../../config";
-import { Button } from "@material-ui/core";
+import { Button } from "../../assets/elements";
 import useStyles from "../../assets/css";
 import { Delete, ShoppingBasketOutlined } from "../../assets/icons";
 import { changeItem } from "../Common";

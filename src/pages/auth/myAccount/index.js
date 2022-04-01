@@ -1,5 +1,5 @@
 import React from "react";
-import Grid from "@material-ui/core/Grid";
+import { Grid } from "../../../assets/elements";
 import Card from "./Cards";
 import { accountCards } from "../../../constant/defaultValues";
 import AccountContainer from "./Layout";

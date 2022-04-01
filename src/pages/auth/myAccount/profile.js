@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Avatar, Button, Grid } from "@material-ui/core";
+import { Avatar, Button, Grid } from "../../../assets/elements";
 import useStyles from "../../../assets/css";
 import { useDispatch, useSelector } from "react-redux";
 import { serverURL } from "../../../config";

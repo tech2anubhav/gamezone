@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Grid, InputAdornment, TextField } from "@material-ui/core";
+import { Grid, InputAdornment, TextField } from "../../assets/elements";
 import useStyles from "../../assets/css";
 import { Visibility } from "../../assets/icons";
 import { checkCnfPassword, checkPassword } from "../../constant/validation";

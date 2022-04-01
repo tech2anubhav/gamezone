@@ -1,4 +1,4 @@
-import { Divider, Paper } from "@material-ui/core";
+import { Divider, Paper } from "../assets/elements";
 import React from "react";
 import { useSelector } from "react-redux";
 import { useHistory } from "react-router";

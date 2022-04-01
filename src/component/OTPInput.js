@@ -1,4 +1,4 @@
-import { Button } from "@material-ui/core";
+import { Button } from "../assets/elements";
 import useStyles from "../assets/css";
 import Countdown from "react-countdown";
 import { VerifiedUserIcon } from "../assets/icons";

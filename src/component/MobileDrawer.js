@@ -3,7 +3,7 @@ import useStyles from "../assets/css";
 import { CloseIcon, NavigateNext } from "../assets/icons";
 import { useState } from "react";
 import { serverURL } from "../config";
-import { Button } from "@material-ui/core";
+import { Button } from "../assets/elements";
 import ModeButton from "./Mode";
 import { changeItem } from "./Common";
 import { useHistory } from "react-router";

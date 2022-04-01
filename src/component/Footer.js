@@ -2,8 +2,7 @@ import React from "react";
 import { useSelector } from "react-redux";
 import { useHistory } from "react-router-dom";
 import useStyles from "../assets/css";
-import Grid from "@material-ui/core/Grid";
-import Divider from "@material-ui/core/Divider";
+import { Divider, Grid } from "../assets/elements";
 import {
   ArrowForwardIosIcon,
   EmailIcon,
@@ -16,6 +15,7 @@ import {
   InstagramIcon,
   TwitterIcons,
 } from "../assets/icons";
+import { iosStore, playStore } from "../assets/images";
 
 export default function Footer() {
   const classes = useStyles();
@@ -111,12 +111,20 @@ export default function Footer() {
           <div className={classes.heading}>CONTACT US</div>
           <div className={classes.footerContact}>
             <div className={classes.footerContactIconText}>
-              <Smartphone style={{ fontSize: 14, marginRight: 2 }} />
-              Phone : +91-XXXXXXXXXX
+              <div style={{ width: 17 }}>
+                <Smartphone style={{ fontSize: 14, marginRight: 2 }} />
+              </div>
+              <strong style={{ width: 45 }}>Phone</strong> :{" "}
+              <strong style={{ marginLeft: 5 }}>+91-XXXXXXXXXX</strong>
             </div>
             <div className={classes.footerContactIconText}>
-              <EmailIcon style={{ fontSize: 14, marginRight: 2 }} />
-              Email : gamez@numericinfosystem.in
+              <div style={{ width: 17 }}>
+                <EmailIcon style={{ fontSize: 14, marginRight: 2 }} />
+              </div>
+              <strong style={{ width: 45 }}>Email</strong> :{" "}
+              <strong style={{ marginLeft: 5 }}>
+                gamez@numericinfosystem.in
+              </strong>
             </div>
           </div>
 
@@ -164,15 +172,15 @@ export default function Footer() {
             >
               <img
                 className={classes.contentLink}
-                src={`/play_store.png`}
-                alt={""}
+                src={playStore}
+                alt={"playStore"}
                 style={{ marginRight: 20 }}
               />
 
               <img
-                src={`/ios_store.png`}
+                src={iosStore}
                 className={classes.contentLink}
-                alt={""}
+                alt={"iosStore"}
               />
             </Grid>
           </div>

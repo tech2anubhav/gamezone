@@ -12,8 +12,7 @@ import {
   getAllAddresses,
   makeDefault,
 } from "../../../../redux/action/authAction";
-import { Grid } from "@material-ui/core";
-import { Button } from "@mui/material";
+import { Button, Grid } from "../../../../assets/elements";
 import AccountContainer from "../Layout";
 import AddEditModal from "./Add_Edit";
 import { addressFields } from "../../../../constant/defaultValues";
@@ -97,11 +96,7 @@ const MyAddresses = (props) => {
                     dispatch(makeDefault({ addressId: address.addressId }));
                   }}
                   disabled={address?.isDefault === 1}
-                  className={
-                    address?.isDefault
-                      ? classes.defaultAddress
-                      : classes.address
-                  }
+                  className={classes.address}
                 >
                   {loading && address.addressId === selected ? (
                     <Loader />

@@ -1,10 +1,9 @@
 import React, { useState, useEffect } from "react";
-import Grid from "@material-ui/core/Grid";
-import useStyles from "../../assets/css";
-import Button from "@material-ui/core/Button";
+import { Button, Grid } from "../../assets/elements";
 import { totalSlots } from "../../constant/defaultValues";
 import { useDispatch, useSelector } from "react-redux";
 import { removeItemFromCart } from "../../pages/product/Common";
+import useStyles from "../../assets/css";
 
 export default function SlotSelector(props) {
   const { onChange, product, productName, slots } = props;

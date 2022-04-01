@@ -1,17 +1,22 @@
 import MaterialTable from "material-table";
 import React, { useState, useEffect } from "react";
-import { makeStyles } from "@material-ui/core/styles";
-import Button from "@material-ui/core/Button";
-import Dialog from "@material-ui/core/Dialog";
-import AppBar from "@material-ui/core/AppBar";
-import Toolbar from "@material-ui/core/Toolbar";
-import Typography from "@material-ui/core/Typography";
+import {
+  AppBar,
+  Avatar,
+  Button,
+  Dialog,
+  FormControl,
+  IconButton,
+  InputLabel,
+  makeStyles,
+  MenuItem,
+  Select,
+  Slide,
+  TextField,
+  Toolbar,
+  Typography,
+} from "../../assets/elements";
 import { CloseIcon, PhotoCamera } from "../../assets/icons";
-import Slide from "@material-ui/core/Slide";
-import Grid from "@material-ui/core/Grid";
-import TextField from "@material-ui/core/TextField";
-import IconButton from "@material-ui/core/IconButton";
-import Avatar from "@material-ui/core/Avatar";
 import swal from "sweetalert";
 import { isBlank } from "./Checks";
 import swalhtml from "@sweetalert/with-react";
@@ -22,10 +27,6 @@ import {
   postDataAndImage,
   getData,
 } from "./FetchNodeServices";
-import InputLabel from "@material-ui/core/InputLabel";
-import MenuItem from "@material-ui/core/MenuItem";
-import FormControl from "@material-ui/core/FormControl";
-import Select from "@material-ui/core/Select";
 
 const useStyles = makeStyles((theme) => ({
   appBar: {

@@ -1,6 +1,6 @@
 import ProductView from "../pages/product/ProductView";
 import Home from "../pages/index";
-import ProductList from "../pages/ProductList";
+import ProductList from "../pages/product/ProductList";
 import SignIn from "../pages/auth/SignIn";
 import SignUp from "../pages/auth/SignUp";
 

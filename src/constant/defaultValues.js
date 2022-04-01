@@ -1,4 +1,5 @@
-import IconButton from "@material-ui/core/IconButton";
+import { IconButton } from "../assets/elements";
+import { gPoint, orders, premium } from "../assets/images";
 
 const SamplePrevArrow = (props) => {
   const { className, style, onClick } = props;
@@ -106,7 +107,7 @@ export const accountCards = [
   {
     heading: "My Orders",
     description: "Track, return, or buy things again",
-    image: "/orders.jpg",
+    image: orders,
   },
   {
     heading: "Login & Security",
@@ -118,7 +119,7 @@ export const accountCards = [
   {
     heading: "Premium",
     description: "View benefits and payment settings",
-    image: "/premium.jpg",
+    image: premium,
   },
   {
     heading: "My Addresses",
@@ -136,6 +137,6 @@ export const accountCards = [
   {
     heading: "G - points",
     description: "Earn & use gaming points for new purchases",
-    image: "/gamingpoint.jpg",
+    image: gPoint,
   },
 ];

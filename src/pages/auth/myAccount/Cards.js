@@ -1,4 +1,4 @@
-import { Grid } from "@material-ui/core";
+import { Grid } from "../../../assets/elements";
 import { useHistory } from "react-router-dom";
 import useStyles from "../../../assets/css";
 

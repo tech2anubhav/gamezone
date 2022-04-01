@@ -1,15 +1,12 @@
 import React, { useState } from "react";
-import Grid from "@material-ui/core/Grid";
-import Button from "@material-ui/core/Button";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 import swalhtml from "@sweetalert/with-react";
 import swal from "sweetalert";
-
-import { makeStyles } from "@material-ui/core/styles";
 import { postDataAndImage } from "./FetchNodeServices";
 import { isBlank } from "./Checks";
 import renderHTML from "react-render-html";
+import { Button, Grid, makeStyles } from "../../assets/elements";
 
 const useStyles = makeStyles((theme) => ({
   root: {

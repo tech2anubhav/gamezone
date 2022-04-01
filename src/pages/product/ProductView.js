@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from "react";
-import Grid from "@material-ui/core/Grid";
 import { getData, postData, serverURL } from "../../config/index";
 import renderHTML from "react-render-html";
 import { Tab, TabList, TabPanel, Tabs } from "react-tabs";
@@ -18,6 +17,7 @@ import { useHistory } from "react-router-dom";
 import Loader from "../../component/Loader";
 import useStyles from "../../assets/css";
 import { getCurrentDate } from "./Common";
+import { Grid } from "../../assets/elements";
 
 export default function ProductView(props) {
   const history = useHistory();

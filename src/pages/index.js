@@ -1,11 +1,10 @@
 import React, { useEffect } from "react";
 import { useSelector } from "react-redux";
-import Divider from "@material-ui/core/Divider";
+import { Divider, Grid } from "../assets/elements";
 import { serverURL } from "../config/index";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Slider from "react-slick";
-import { Grid } from "@material-ui/core";
 import useStyles from "../assets/css";
 import Loader from "../component/Loader";
 import { ProductSlider } from "../component/ProductSlider";

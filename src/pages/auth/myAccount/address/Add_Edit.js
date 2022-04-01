@@ -1,4 +1,10 @@
-import { Box, Button, Grid, Modal, TextField } from "@material-ui/core";
+import {
+  Box,
+  Button,
+  Grid,
+  Modal,
+  TextField,
+} from "../../../../assets/elements";
 import { CloseIcon } from "../../../../assets/icons";
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";

@@ -1,11 +1,11 @@
 import React, { useEffect } from "react";
-import { serverURL } from "../config/index";
+import { serverURL } from "../../config/index";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Slider from "react-slick";
 import { useSelector } from "react-redux";
-import Header from "../component/Header";
-import { ProductSlider } from "../component/ProductSlider";
+import Header from "../../component/Header";
+import { ProductSlider } from "../../component/ProductSlider";
 
 export default function ProductList(props) {
   const { categoryName, categoryID } = props?.match?.params;

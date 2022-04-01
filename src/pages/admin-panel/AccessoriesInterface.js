@@ -1,20 +1,22 @@
 import React, { useState, useEffect } from "react";
-import Grid from "@material-ui/core/Grid";
-import TextField from "@material-ui/core/TextField";
-import Button from "@material-ui/core/Button";
-import IconButton from "@material-ui/core/IconButton";
-import { PhotoCamera } from "../../assets/icons";
-import Avatar from "@material-ui/core/Avatar";
+import {
+  Avatar,
+  Button,
+  IconButton,
+  InputLabel,
+  FormControl,
+  makeStyles,
+  MenuItem,
+  Select,
+  TextField,
+  Grid,
+} from "../../assets/elements";
 import swal from "sweetalert";
+import { PhotoCamera } from "../../assets/icons";
 import { isBlank } from "./Checks";
 import swalhtml from "@sweetalert/with-react";
 import renderHTML from "react-render-html";
-import { makeStyles } from "@material-ui/core/styles";
 import { getData, postDataAndImage, postData } from "./FetchNodeServices";
-import InputLabel from "@material-ui/core/InputLabel";
-import MenuItem from "@material-ui/core/MenuItem";
-import FormControl from "@material-ui/core/FormControl";
-import Select from "@material-ui/core/Select";
 
 const useStyles = makeStyles((theme) => ({
   root: {

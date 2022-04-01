@@ -1,4 +1,4 @@
-import { Grid } from "@material-ui/core";
+import { Grid } from "../../assets/elements";
 import { HomeOutlined } from "../../assets/icons";
 import Cart from "../../component/basket/cart";
 import Header from "../../component/Header";

@@ -1,18 +1,20 @@
 import React, { useEffect, useState, Fragment } from "react";
-import { makeStyles } from "@material-ui/core/styles";
-import AppBar from "@material-ui/core/AppBar";
-import Toolbar from "@material-ui/core/Toolbar";
-import Button from "@material-ui/core/Button";
-import IconButton from "@material-ui/core/IconButton";
-import Badge from "@material-ui/core/Badge";
-import MenuItem from "@material-ui/core/MenuItem";
-import Menu from "@material-ui/core/Menu";
+import {
+  Avatar,
+  AppBar,
+  Badge,
+  Button,
+  Drawer,
+  IconButton,
+  makeStyles,
+  Menu,
+  MenuItem,
+  Toolbar,
+} from "../assets/elements";
 import { MenuIcon, MoreIcon, ShoppingBasketOutlined } from "../assets/icons";
 import { serverURL } from "../config/index";
 import { useDispatch, useSelector } from "react-redux";
 import clsx from "clsx";
-import Drawer from "@material-ui/core/Drawer";
-import Avatar from "@material-ui/core/Avatar";
 import { getCategories } from "../redux/action/categoryAction";
 import { getSubcategories } from "../redux/action/subcategoryAction";
 import { getGames } from "../redux/action/gameAction";

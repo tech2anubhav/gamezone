@@ -1,14 +1,17 @@
 import React, { useEffect, useState } from "react";
-import TextField from "@material-ui/core/TextField";
 import { useDispatch, useSelector } from "react-redux";
-import Paper from "@material-ui/core/Paper";
-import Grid from "@material-ui/core/Grid";
-import Typography from "@material-ui/core/Typography";
-import { makeStyles } from "@material-ui/core/styles";
-import InputAdornment from "@material-ui/core/InputAdornment";
+import {
+  Button,
+  Grid,
+  InputAdornment,
+  makeStyles,
+  Paper,
+  TextField,
+  Typography,
+} from "../../assets/elements";
 import "../../assets/css";
 import { Email, Visibility } from "../../assets/icons";
-import Button from "@material-ui/core/Button";
+import { registrationLogo } from "../../assets/images/index";
 import Header from "../../component/Header";
 import { handleUserSingIn } from "../../redux/action/authAction";
 import { checkPassword, checkUserName } from "../../constant/validation";
@@ -167,7 +170,7 @@ export default function SignIn() {
             <div className={classes.paper}>
               <img
                 alt={""}
-                src={"/registrationlogo.png"}
+                src={registrationLogo}
                 style={{ width: 60, margin: 25 }}
               />
 

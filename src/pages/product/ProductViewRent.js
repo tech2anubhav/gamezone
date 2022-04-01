@@ -1,5 +1,3 @@
-import Grid from "@material-ui/core/Grid";
-import TextField from "@material-ui/core/TextField";
 import { useEffect, useState } from "react";
 import useStyles from "../../assets/css";
 import { useDispatch, useSelector } from "react-redux";
@@ -11,6 +9,7 @@ import {
   updateItemInCart,
 } from "./Common";
 import { updateInCart } from "../../redux/action/cartAction";
+import { Grid, TextField } from "../../assets/elements";
 
 const ProductViewRent = ({
   product,

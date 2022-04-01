@@ -250,7 +250,6 @@ const useStyles = makeStyles((theme) => ({
 
   footerContactIconText: {
     display: "flex",
-    alignItems: "center",
     marginTop: 2,
     color: "#fff",
   },
@@ -353,10 +352,8 @@ const useStyles = makeStyles((theme) => ({
     width: 110,
   },
 
-  defaultAddress: {},
   address: {
-    color: "#FFF",
-    background: "#457b9d",
+    color: "#457b9d",
   },
 
   editBtnHover: {
