@@ -6,7 +6,7 @@ import {
   PeopleOutline,
   PersonOutline,
   SportsEsports,
-} from "@material-ui/icons";
+} from "../../assets/icons";
 import SlotSelector from "../../component/basket/SlotSelector";
 import useStyles from "../../assets/css";
 import { getCurrentDate, removeItemFromCart, updateItemInCart } from "./Common";

@@ -3,7 +3,7 @@ import Grid from "@material-ui/core/Grid";
 import TextField from "@material-ui/core/TextField";
 import Button from "@material-ui/core/Button";
 import IconButton from "@material-ui/core/IconButton";
-import PhotoCamera from "@material-ui/icons/PhotoCamera";
+import { PhotoCamera } from "../../assets/icons";
 import Avatar from "@material-ui/core/Avatar";
 import swal from "sweetalert";
 import { isBlank } from "./Checks";

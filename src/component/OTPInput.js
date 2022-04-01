@@ -1,7 +1,7 @@
 import { Button } from "@material-ui/core";
 import useStyles from "../assets/css";
 import Countdown from "react-countdown";
-import VerifiedUserIcon from "@material-ui/icons/VerifiedUser";
+import { VerifiedUserIcon } from "../assets/icons";
 import OtpInput from "react-otp-input";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";

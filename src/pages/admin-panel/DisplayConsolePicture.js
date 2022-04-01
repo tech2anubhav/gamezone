@@ -7,10 +7,15 @@ import AppBar from "@material-ui/core/AppBar";
 import Toolbar from "@material-ui/core/Toolbar";
 import IconButton from "@material-ui/core/IconButton";
 import Typography from "@material-ui/core/Typography";
-import CloseIcon from "@material-ui/icons/Close";
+import {
+  AddBoxIcon,
+  CloseIcon,
+  CloudDownloadIcon,
+  PhotoCamera,
+  RefreshOutlinedIcon,
+} from "../../assets/icons";
 import Slide from "@material-ui/core/Slide";
 import Grid from "@material-ui/core/Grid";
-import PhotoCamera from "@material-ui/icons/PhotoCamera";
 import Avatar from "@material-ui/core/Avatar";
 import InputLabel from "@material-ui/core/InputLabel";
 import MenuItem from "@material-ui/core/MenuItem";
@@ -26,10 +31,6 @@ import {
 } from "./FetchNodeServices";
 import { isBlank } from "./Checks";
 import renderHTML from "react-render-html";
-
-import CloudDownloadIcon from "@material-ui/icons/CloudDownload";
-import RefreshOutlinedIcon from "@material-ui/icons/RefreshOutlined";
-import AddBoxIcon from "@material-ui/icons/AddBox";
 
 const useStyles = makeStyles((theme) => ({
   appBar: {

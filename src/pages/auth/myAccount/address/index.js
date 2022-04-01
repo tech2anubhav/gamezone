@@ -1,9 +1,12 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import useStyles from "../../../../assets/css";
-import { CheckCircle, Delete } from "@material-ui/icons";
-import EditOutlinedIcon from "@material-ui/icons/EditOutlined";
-import AddBoxIcon from "@material-ui/icons/AddBox";
+import {
+  AddBoxIcon,
+  CheckCircle,
+  Delete,
+  EditOutlinedIcon,
+} from "../../../../assets/icons";
 import {
   deleteAddress,
   getAllAddresses,

@@ -49,7 +49,7 @@ const ModeButton = (props) => {
       }
       style={{
         marginLeft: 30,
-        background: "aliceblue",
+        background: "#fff",
         borderRadius: 20,
         border: "2px solid #fff",
       }}

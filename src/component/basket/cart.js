@@ -1,9 +1,8 @@
 import { useDispatch, useSelector } from "react-redux";
-import Delete from "@material-ui/icons/Delete";
 import { serverURL } from "../../config";
 import { Button } from "@material-ui/core";
 import useStyles from "../../assets/css";
-import { ShoppingCartOutlined } from "@material-ui/icons";
+import { Delete, ShoppingBasketOutlined } from "../../assets/icons";
 import { changeItem } from "../Common";
 import { useHistory } from "react-router-dom";
 import { removeItemFromCart } from "../../pages/product/Common";
@@ -223,7 +222,7 @@ const Cart = (props) => {
                 alignItems: "flex-end",
               }}
             >
-              <ShoppingCartOutlined />{" "}
+              <ShoppingBasketOutlined />{" "}
               {items?.length ? "My Cart" : "Cart is empty"}
             </div>
             <div>

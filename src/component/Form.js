@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button, Grid, InputAdornment, TextField } from "@material-ui/core";
 import useStyles from "../assets/css";
 import { useDispatch, useSelector } from "react-redux";
-import { Visibility } from "@material-ui/icons";
+import { Visibility } from "../assets/icons";
 import Loader from "./Loader";
 import { generateOtp } from "../redux/action/authAction";
 import {
@@ -218,7 +218,7 @@ const Form = () => {
         <Grid item xs={12} sm={12}>
           <Button
             type="button"
-            className={classes.submit}
+            className={classes.submitFull}
             onClick={handleProfileUpdate}
             disabled={loading}
           >

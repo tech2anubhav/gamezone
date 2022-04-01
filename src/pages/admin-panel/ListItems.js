@@ -3,12 +3,13 @@ import ListItem from "@material-ui/core/ListItem";
 import ListItemIcon from "@material-ui/core/ListItemIcon";
 import ListItemText from "@material-ui/core/ListItemText";
 import ListSubheader from "@material-ui/core/ListSubheader";
-import DashboardIcon from "@material-ui/icons/Dashboard";
-import ShoppingCartIcon from "@material-ui/icons/ShoppingCart";
-import PeopleIcon from "@material-ui/icons/People";
-import BarChartIcon from "@material-ui/icons/BarChart";
-import LayersIcon from "@material-ui/icons/Layers";
-import AssignmentIcon from "@material-ui/icons/Assignment";
+import {
+  AssignmentIcon,
+  DashboardIcon,
+  ShoppingBasketOutlined,
+  PeopleIcon,
+  LayersIcon,
+} from "../../assets/icons";
 import CategoryInterface from "./CategoryInterface";
 import DisplayAllCategories from "./DisplayAllCategories";
 import SubCategoryInterface from "./SubCategoryInterface";
@@ -16,14 +17,12 @@ import DisplayAllSubCategory from "./DisplayAllSubCategories";
 import AccessoriesInterface from "./AccessoriesInterface";
 import DisplayAccessories from "./DisplayAccessories";
 import GameInterface from "./GameInterface";
-import DisplayGames from "./DisplayGames"
-import Documents from "./Documents"
-import Termsandcondition from "./Termsandcondition"
+import DisplayGames from "./DisplayGames";
+import Documents from "./Documents";
+import Termsandcondition from "./Termsandcondition";
 import GamesPicture from "./GamesPicture";
 import AccessoriesPicture from "./AccessoriesPicture";
 import ConsolePicture from "./ConsolePicture";
-
-
 
 export default function ListItems(props) {
   const handleClick = (v) => {
@@ -44,7 +43,7 @@ export default function ListItems(props) {
         </ListItem>
         <ListItem button>
           <ListItemIcon>
-            <ShoppingCartIcon />
+            <ShoppingBasketOutlined />
           </ListItemIcon>
           <ListItemText
             primary="List Categories"
@@ -137,8 +136,6 @@ export default function ListItems(props) {
             onClick={() => handleClick(<ConsolePicture />)}
           />
         </ListItem>
-
-
       </div>
 
       <div>
@@ -147,13 +144,19 @@ export default function ListItems(props) {
           <ListItemIcon>
             <AssignmentIcon />
           </ListItemIcon>
-          <ListItemText primary="Documents" onClick={() => handleClick(<Documents />)} />
+          <ListItemText
+            primary="Documents"
+            onClick={() => handleClick(<Documents />)}
+          />
         </ListItem>
         <ListItem button>
           <ListItemIcon>
             <AssignmentIcon />
           </ListItemIcon>
-          <ListItemText primary="Terms & Condition" onClick={() => handleClick(<Termsandcondition />)} />
+          <ListItemText
+            primary="Terms & Condition"
+            onClick={() => handleClick(<Termsandcondition />)}
+          />
         </ListItem>
         <ListItem button>
           <ListItemIcon>
@@ -161,9 +164,6 @@ export default function ListItems(props) {
           </ListItemIcon>
           <ListItemText primary="Year-end sale" />
         </ListItem>
-
-
-
       </div>
     </div>
   );

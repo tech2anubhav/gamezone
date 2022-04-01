@@ -7,15 +7,9 @@ import IconButton from "@material-ui/core/IconButton";
 import Badge from "@material-ui/core/Badge";
 import MenuItem from "@material-ui/core/MenuItem";
 import Menu from "@material-ui/core/Menu";
-import MenuIcon from "@material-ui/icons/Menu";
-import SearchIcon from "@material-ui/icons/Search";
-import MoreIcon from "@material-ui/icons/MoreVert";
+import { MenuIcon, MoreIcon, ShoppingBasketOutlined } from "../assets/icons";
 import { serverURL } from "../config/index";
-import { ShoppingCart } from "@material-ui/icons";
 import { useDispatch, useSelector } from "react-redux";
-import TextField from "@material-ui/core/TextField";
-import Autocomplete from "@material-ui/lab/Autocomplete";
-import ShoppingBasketOutlined from "@material-ui/icons/ShoppingCart";
 import clsx from "clsx";
 import Drawer from "@material-ui/core/Drawer";
 import Avatar from "@material-ui/core/Avatar";
@@ -29,6 +23,7 @@ import ModeButton from "./Mode";
 import MobileDrawer from "./MobileDrawer";
 import { changeItem } from "./Common";
 import { handleUserLogout } from "../redux/action/authAction";
+import SearchBar from "./Search";
 
 const useStyle = makeStyles((theme) => ({
   grow: {
@@ -164,7 +159,6 @@ export default function Header(props) {
   const isMenuOpen = Boolean(anchorEl);
   const isMobileMenuOpen = Boolean(mobileMoreAnchorEl);
   const [drawer, setDrawer] = useState(false);
-  const [myOptions, setMyOptions] = useState([]);
 
   const [state, setState] = useState({
     left: false,
@@ -267,74 +261,6 @@ export default function Header(props) {
     });
   };
 
-  const showSearchBar = () => {
-    return (
-      <Autocomplete
-        style={{
-          width: "100%",
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-        }}
-        freeSolo
-        autoComplete
-        autoHighlight
-        options={myOptions}
-        // id="myInput"
-        renderInput={(params) => (
-          <>
-            <TextField
-              {...params}
-              onChange={searchBar}
-              // onKeyPress={openProductPage}
-              variant="filled"
-              label="Search..."
-              size="small"
-            />
-            <TextField
-              style={{ width: 60, cursor: "pointer" }}
-              // onClick={openProductPage}
-              variant="filled"
-              label={<SearchIcon style={{ fontSize: "x-large" }} />}
-              size="small"
-            />
-          </>
-        )}
-      />
-    );
-  };
-
-  const searchBar = () => {
-    let input = document.getElementById("myInput").value.toUpperCase();
-    let match = [];
-
-    if (input.length === 0) {
-      setMyOptions([]);
-      return;
-    }
-
-    const largest = Math.max(consoles.length, accessories.length, games.length);
-
-    for (let i = 0, j = 0; i < largest; i++) {
-      if (
-        i < consoles.length &&
-        consoles[i].subcategoryname.toUpperCase().includes(input)
-      )
-        match[j++] = consoles[i].subcategoryname;
-      else if (
-        i < accessories.length &&
-        accessories[i].accessoryname.toUpperCase().includes(input)
-      )
-        match[j++] = accessories[i].accessoryname;
-      else if (
-        i < games.length &&
-        games[i].gamename.toUpperCase().includes(input)
-      )
-        match[j++] = games[i].gamename;
-    }
-    setMyOptions(match);
-  };
-
   const openDrawer = () => {
     setDrawer(!drawer);
   };
@@ -404,7 +330,7 @@ export default function Header(props) {
           color="inherit"
         >
           <Badge badgeContent={cartItems?.length} color="secondary">
-            <ShoppingCart />
+            <ShoppingBasketOutlined />
           </Badge>
           <div style={{ fontSize: 14, fontWeight: 500 }}>Cart</div>
         </div>
@@ -462,11 +388,26 @@ export default function Header(props) {
             product={props.product}
           />
           <div
-            style={{ width: "100%", justifyContent: "center" }}
+            style={{
+              width: "100%",
+              justifyContent: "center",
+              alignItems: "center",
+            }}
             className={classes.sectionDesktop}
           >
-            <div className={classes.search} style={{ width: "80%" }}>
-              {showSearchBar()}
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                width: "80%",
+                borderRadius: 20,
+                background: "#fff",
+              }}
+            >
+              <div style={{ width: "90%" }}>
+                <SearchBar />
+              </div>
             </div>
           </div>
           <div className={classes.grow} />
@@ -559,7 +500,7 @@ export default function Header(props) {
       {renderMenu}
 
       <div className={classes.sectionMobile} style={{ width: "100%" }}>
-        {showSearchBar()}
+        <SearchBar />
       </div>
 
       <MobileDrawer

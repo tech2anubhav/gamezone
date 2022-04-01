@@ -1,7 +1,6 @@
 import { useSelector } from "react-redux";
 import useStyles from "../assets/css";
-import CloseIcon from "@material-ui/icons/Close";
-import { NavigateNext } from "@material-ui/icons";
+import { CloseIcon, NavigateNext } from "../assets/icons";
 import { useState } from "react";
 import { serverURL } from "../config";
 import { Button } from "@material-ui/core";

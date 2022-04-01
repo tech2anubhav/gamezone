@@ -1,5 +1,5 @@
 import { Grid } from "@material-ui/core";
-import { HomeOutlined } from "@material-ui/icons";
+import { HomeOutlined } from "../../assets/icons";
 import Cart from "../../component/basket/cart";
 import Header from "../../component/Header";
 import MyAddresses from "./myAccount/address";

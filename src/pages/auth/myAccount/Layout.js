@@ -1,7 +1,7 @@
 import useStyles from "../../../assets/css";
 import Header from "../../../component/Header";
 import { accountCards } from "../../../constant/defaultValues";
-import { NavigateNext } from "@material-ui/icons";
+import { NavigateNext } from "../../../assets/icons";
 import { useHistory } from "react-router-dom";
 import { useSelector } from "react-redux";
 

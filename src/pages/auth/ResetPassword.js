@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Grid, InputAdornment, TextField } from "@material-ui/core";
 import useStyles from "../../assets/css";
-import { Visibility } from "@material-ui/icons";
+import { Visibility } from "../../assets/icons";
 import { checkCnfPassword, checkPassword } from "../../constant/validation";
 
 const ResetPassword = ({ verify, formFields, setFormFields }) => {

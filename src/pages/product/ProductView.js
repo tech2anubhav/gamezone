@@ -3,8 +3,7 @@ import Grid from "@material-ui/core/Grid";
 import { getData, postData, serverURL } from "../../config/index";
 import renderHTML from "react-render-html";
 import { Tab, TabList, TabPanel, Tabs } from "react-tabs";
-import ArrowBackIosIcon from "@material-ui/icons/ArrowBackIos";
-import ArrowForwardIosIcon from "@material-ui/icons/ArrowForwardIos";
+import { ArrowBackIosIcon, ArrowForwardIosIcon } from "../../assets/icons";
 import { useDispatch, useSelector } from "react-redux";
 import "react-tabs/style/react-tabs.css";
 import "slick-carousel/slick/slick.css";
@@ -18,6 +17,7 @@ import Header from "../../component/Header";
 import { useHistory } from "react-router-dom";
 import Loader from "../../component/Loader";
 import useStyles from "../../assets/css";
+import { getCurrentDate } from "./Common";
 
 export default function ProductView(props) {
   const history = useHistory();
@@ -50,23 +50,6 @@ export default function ProductView(props) {
   const [getImage, setImage] = useState("");
 
   let dispatch = useDispatch();
-
-  function getCurrentDate() {
-    let d = new Date();
-    let dd = d.getDate();
-    if (dd <= 9) {
-      dd = "0" + dd;
-    }
-
-    let mm = d.getMonth() + 1;
-    if (mm <= 9) {
-      mm = "0" + mm;
-    }
-
-    let cd = d.getFullYear() + "-" + mm + "-" + dd;
-
-    return cd;
-  }
 
   const fetchDocuments = async () => {
     let result = await postData("document/displayall");
@@ -269,7 +252,13 @@ export default function ProductView(props) {
                     alignProducts: "center",
                   }}
                 >
-                  <div style={{ marginLeft: 10, fontSize: "small" }}>
+                  <div
+                    style={{
+                      marginLeft: 10,
+                      fontSize: "small",
+                      cursor: "pointer",
+                    }}
+                  >
                     <ArrowBackIosIcon onClick={() => handleBack()} />
                   </div>
                   <div
@@ -286,7 +275,13 @@ export default function ProductView(props) {
                       </Slider>
                     </div>
                   </div>
-                  <div style={{ marginRight: 10, fontSize: "small" }}>
+                  <div
+                    style={{
+                      marginRight: 10,
+                      fontSize: "small",
+                      cursor: "pointer",
+                    }}
+                  >
                     <ArrowForwardIosIcon onClick={() => handleNext()} />
                   </div>
                 </div>

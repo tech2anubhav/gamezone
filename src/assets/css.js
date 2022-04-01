@@ -201,29 +201,70 @@ const useStyles = makeStyles((theme) => ({
     justifyContent: "center",
     flexDirection: "column",
   },
+
+  footerContact: {
+    display: "flex",
+    justifyContent: "center",
+    flexDirection: "column",
+    fontSize: 14,
+    color: "white",
+    marginTop: 10,
+  },
+
+  footerCredits: {
+    padding: "5px",
+    fontSize: 13,
+    background: "#1e6b7b",
+    color: "#FFF",
+    border: "5px solid #1e6b7b",
+    textAlign: "center",
+  },
+
   rootFooter: {
     flexGrow: 1,
   },
+
   gridContentFooter: {
     display: "flex",
-    background: "#457b9d",
+    flexDirection: "column",
+    margin: "20px !important",
+    justifyContent: "space-between",
   },
+
+  footerIconText: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "left",
+    textAlign: "left",
+    color: "#FFF",
+  },
+
   heading: {
     color: "ivory",
     fontWeight: "bold",
   },
+
   divider: {
     background: "#fff",
   },
+
+  footerContactIconText: {
+    display: "flex",
+    alignItems: "center",
+    marginTop: 2,
+    color: "#fff",
+  },
+
   contentLink: {
     color: "#FFF",
     marginTop: 10,
     "&:hover": {
       cursor: "pointer",
-      transform: "scale(1.25)",
-      transition: "all 0.5s ease 0s",
+      transform: "scale(1.05)",
+      transition: "all 0.2s ease 0s",
     },
   },
+
   activityHeading: {
     color: "#32aeb1",
     display: "flex",
@@ -231,11 +272,13 @@ const useStyles = makeStyles((theme) => ({
     fontFamily: 'Georgia,Times,"Times New Roman", serif',
     justifyContent: "left",
   },
+
   textField: {
     marginLeft: theme.spacing(1),
     marginRight: theme.spacing(1),
     maxWidth: 250,
   },
+
   paperstyle: {
     justifyContent: "flex-start",
     display: "flex",
@@ -282,6 +325,7 @@ const useStyles = makeStyles((theme) => ({
       fontWeight: 500,
     },
   },
+
   tsBtnActive: {
     background: "#457b9d",
     color: "#FFF",
@@ -297,6 +341,7 @@ const useStyles = makeStyles((theme) => ({
     width: 110,
     cursor: "pointer",
   },
+
   tsBtnDisabled: {
     margin: 5,
     display: "flex",
@@ -307,6 +352,7 @@ const useStyles = makeStyles((theme) => ({
     height: 30,
     width: 110,
   },
+
   defaultAddress: {},
   address: {
     color: "#FFF",
@@ -333,11 +379,12 @@ const useStyles = makeStyles((theme) => ({
     flexDirection: "column",
     justifyContent: "center",
     alignItems: "center",
-    width: 100,
+    width: "150px !important",
     height: 30,
     padding: 10,
     color: "#FFF",
     margin: 10,
+    fontSize: 14,
     borderRadius: 12,
   },
 
@@ -412,7 +459,17 @@ const useStyles = makeStyles((theme) => ({
     color: "#fff !important",
     fontSize: 12,
     fontWeight: "bold !important",
+  },
+
+  submitFull: {
+    display: "flex !important",
+    alignItems: "center",
+    background: "#457b9d !important",
+    color: "#fff !important",
+    fontSize: 12,
+    fontWeight: "bold !important",
     width: "100% !important",
+    height: 40,
   },
 
   countBtn: {
@@ -458,7 +515,7 @@ const useStyles = makeStyles((theme) => ({
     alignItems: "center !important",
     justifyContent: "center !important",
     borderRadius: "20px !important",
-    background: "aliceblue !important",
+    background: "#fff !important",
     width: "50% !important",
     color: "cyan !important",
   },
