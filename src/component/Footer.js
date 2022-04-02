@@ -22,28 +22,81 @@ export default function Footer() {
   const history = useHistory();
   const categories = useSelector((state) => state?.categories?.data);
 
-  const showCategory = () => {
-    return categories?.map((item, index) => {
-      return (
-        <div
-          key={index}
-          className={classes.contentLink}
-          onClick={() =>
-            history?.push(
-              `/product_list/${item.categoryname}/${item.categoryid}`
-            )
-          }
-        >
-          <ArrowForwardIosIcon style={{ fontSize: 12 }} />
-          {item.categoryname}
+  const showCategory = () =>
+    categories?.map((item, index) => (
+      <div
+        key={index}
+        className={classes.contentLink}
+        onClick={() =>
+          history?.push(`/product_list/${item.categoryname}/${item.categoryid}`)
+        }
+      >
+        <ArrowForwardIosIcon style={{ fontSize: 12 }} />
+        {item.categoryname}
+      </div>
+    ));
+
+  const footerBlocks = [
+    {
+      heading: "Most Popular Categories",
+      link: categories?.map((item) => ({
+        text: item.categoryname,
+        path: `/product_list/${item.categoryname}/${item.categoryid})`,
+      })),
+
+      static: {
+        icon: <VideogameAsset />,
+        text: "2500+ GAMES",
+      },
+    },
+    {
+      heading: "Customer Services",
+      links: categories?.map((item) => ({
+        text: item.categoryname,
+        path: `/product_list/${item.categoryname}/${item.categoryid})`,
+      })),
+      static: {
+        icon: <LocalShipping />,
+        text: "FREE SHIPPING",
+      },
+    },
+    {
+      heading: "Visit",
+      links: categories?.map((item) => ({
+        text: item.categoryname,
+        path: `/product_list/${item.categoryname}/${item.categoryid})`,
+      })),
+      static: {
+        icon: <SportsEsports />,
+        text: "GENUINE PRODUCTS",
+      },
+    },
+  ];
+
+  const footerBlock = () =>
+    footerBlocks.map((item) => (
+      <Grid item xs className={classes.gridContentFooter}>
+        <div>
+          <div className={classes.heading}>{heading.toUpperCase}</div>
+
+          <div>
+            <div className={classes.contentLink}>
+              <ArrowForwardIosIcon style={{ fontSize: 12 }} />
+              Terms & Condition
+            </div>
+          </div>
         </div>
-      );
-    });
-  };
+
+        <div className={classes.footerIconText}>
+          <LocalShipping fontSize={"large"} style={{ marginRight: 8 }} />
+          FREE SHIPPING
+        </div>
+      </Grid>
+    ));
 
   return (
     <div style={{ overflow: "hidden", marginTop: 20 }}>
-      <Grid container style={{ background: "#457b9d" }}>
+      <Grid container style={{ background: "#457b9d", color: "#fff" }}>
         <Grid item xs className={classes.gridContentFooter}>
           <div>
             <div className={classes.heading}>MOST POPULAR CATEGORIES</div>
@@ -81,14 +134,15 @@ export default function Footer() {
         <Grid item xs className={classes.gridContentFooter}>
           <div>
             <div className={classes.heading}>VISIT</div>
-
             <div>
               <div
                 onClick={() => history.push("/")}
                 className={classes.contentLink}
               >
-                <ArrowForwardIosIcon style={{ fontSize: 12 }} />
-                Home
+                <span>
+                  <ArrowForwardIosIcon style={{ fontSize: 12 }} />
+                  Home
+                </span>
               </div>
               <div className={classes.contentLink}>
                 <ArrowForwardIosIcon style={{ fontSize: 12 }} />
@@ -106,32 +160,27 @@ export default function Footer() {
             GENUINE PRODUCTS
           </div>
         </Grid>
-        <Divider className={classes.divider} />
+        <Divider className={classes.divider} orientation="vertical" />
         <Grid item xs className={classes.gridContentFooter}>
           <div className={classes.heading}>CONTACT US</div>
           <div className={classes.footerContact}>
             <div className={classes.footerContactIconText}>
-              <div style={{ width: 17 }}>
-                <Smartphone style={{ fontSize: 14, marginRight: 2 }} />
+              <div style={{ width: 25 }}>
+                <Smartphone style={{ fontSize: "large" }} />
               </div>
-              <strong style={{ width: 45 }}>Phone</strong> :{" "}
-              <strong style={{ marginLeft: 5 }}>+91-XXXXXXXXXX</strong>
+              +91-XXXXXXXXXX
             </div>
             <div className={classes.footerContactIconText}>
-              <div style={{ width: 17 }}>
-                <EmailIcon style={{ fontSize: 14, marginRight: 2 }} />
+              <div style={{ width: 25 }}>
+                <EmailIcon style={{ fontSize: "large" }} />
               </div>
-              <strong style={{ width: 45 }}>Email</strong> :{" "}
-              <strong style={{ marginLeft: 5 }}>
-                gamez@numericinfosystem.in
-              </strong>
+              gamez@numericinfosystem.in
             </div>
           </div>
 
           <div
             style={{
               display: "flex",
-              color: "#FFF",
               justifyContent: "space-between",
               marginTop: 5,
             }}
@@ -155,7 +204,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <p style={{ color: "#FFF", fontSize: 14, letterSpacing: 0.3 }}>
+            <p style={{ fontSize: 14, letterSpacing: 0.3 }}>
               GameZone is your destination for new and used video games. Rent
               video games online for your favorite systems including PS4, Xbox
               One, Switch, PS3, Xbox 360, Wii U, 3DS, and more.

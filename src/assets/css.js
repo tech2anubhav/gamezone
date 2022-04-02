@@ -229,6 +229,7 @@ const useStyles = makeStyles((theme) => ({
     flexDirection: "column",
     margin: "20px !important",
     justifyContent: "space-between",
+    background: "orange",
   },
 
   footerIconText: {
@@ -254,9 +255,11 @@ const useStyles = makeStyles((theme) => ({
     color: "#fff",
   },
 
-  contentLink: {
-    color: "#FFF",
+  footerBlock: {
     marginTop: 10,
+  },
+
+  contentLink: {
     "&:hover": {
       cursor: "pointer",
       transform: "scale(1.05)",
