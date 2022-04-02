@@ -99,7 +99,7 @@ export default function Home(props) {
             TOP CATEGORIES
           </div>
           <Grid item xs={12}>
-            <Divider style={{ marginTop: 5, marginBottom: 5 }} />
+            <Divider style={{ margin: "5px 0 5px 0" }} />
 
             <div
               style={{

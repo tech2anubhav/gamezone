@@ -111,7 +111,7 @@ export const ProductSlider = ({ type, categoryName, categoryID }) => {
           `TOP ${type} OFFERS`
         )}
       </div>
-      <Divider style={{ marginTop: 5, marginBottom: 5 }} />
+      <Divider style={{ margin: "5px 0 5px 0" }} />
       <div
         style={{
           width: "100%",

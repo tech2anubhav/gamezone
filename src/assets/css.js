@@ -229,24 +229,22 @@ const useStyles = makeStyles((theme) => ({
     flexDirection: "column",
     margin: "20px !important",
     justifyContent: "space-between",
-    background: "orange",
   },
 
   footerIconText: {
     display: "flex",
     alignItems: "center",
-    justifyContent: "left",
-    textAlign: "left",
-    color: "#FFF",
   },
 
   heading: {
-    color: "ivory",
     fontWeight: "bold",
+    textTransform: "uppercase",
   },
 
   divider: {
     background: "#fff",
+    height: 300,
+    margin: "20px 0 20px 0 !important",
   },
 
   footerContactIconText: {
@@ -255,14 +253,16 @@ const useStyles = makeStyles((theme) => ({
     color: "#fff",
   },
 
-  footerBlock: {
+  footerBlockContent: {
     marginTop: 10,
   },
 
   contentLink: {
+    marginTop: 10,
+    width: "max-content",
     "&:hover": {
       cursor: "pointer",
-      transform: "scale(1.05)",
+      transform: "scale(1.1)",
       transition: "all 0.2s ease 0s",
     },
   },

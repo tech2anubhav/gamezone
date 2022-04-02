@@ -19,7 +19,7 @@ import "react-toastify/dist/ReactToastify.css";
 import React, { Suspense } from "react";
 import { Redirect, Route, Switch } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
-import Footer from "./component/Footer";
+import Footer from "./component/footer/index";
 import { customerRoutes } from "./routes/customerRoutes";
 import { authRoutes } from "./routes/authRoutes";
 import { useDispatch, useSelector } from "react-redux";
