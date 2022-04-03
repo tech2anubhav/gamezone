@@ -1,12 +1,17 @@
-import { Box, Button, Modal } from "../assets/elements";
-import { Email, CloseIcon } from "../assets/icons";
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { generateOtp, resetOtp } from "../redux/action/authAction";
-import { InputAdornment, TextField } from "../assets/elements";
 import { checkUserName } from "../constant/validation";
 import Loader from "../component/Loader";
 import OTPInput from "./OTPInput";
+import {
+  Box,
+  Button,
+  Modal,
+  InputAdornment,
+  TextField,
+} from "../assets/elements";
+import { Email, CloseIcon } from "../assets/icons";
 import useStyles from "../assets/css";
 
 const style = {
@@ -73,7 +78,7 @@ export default function LoginForgotModal({ forgotPassword, login, close }) {
           }}
         >
           <TextField
-            style={{ width: 280, outline: "#457b9d" }}
+            style={{ width: 280, outline: "#1289A7" }}
             variant="outlined"
             id="mobileNumber"
             label="Email/Mobile"
@@ -85,7 +90,7 @@ export default function LoginForgotModal({ forgotPassword, login, close }) {
               startAdornment: (
                 <InputAdornment position="start">
                   {isNaN(userName) ? (
-                    <Email style={{ color: "#457b9d" }} />
+                    <Email style={{ color: "#1289A7" }} />
                   ) : (
                     "+91 |"
                   )}{" "}

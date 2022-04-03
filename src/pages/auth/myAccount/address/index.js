@@ -121,7 +121,7 @@ const MyAddresses = (props) => {
       <Grid item xs={12} sm={size ? size : 4}>
         <div className={classes.addressCont}>
           <Button
-            style={{ padding: 10 }}
+            style={{ padding: 10, color: "#1289A7" }}
             onClick={() => {
               setAddAddress(true);
               setAddress(addressFields);

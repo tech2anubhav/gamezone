@@ -18,6 +18,7 @@ import Loader from "../../component/Loader";
 import useStyles from "../../assets/css";
 import { getCurrentDate } from "./Common";
 import { Grid } from "../../assets/elements";
+import { outOfStock } from "../../assets/images";
 
 export default function ProductView(props) {
   const history = useHistory();
@@ -335,7 +336,7 @@ export default function ProductView(props) {
               ) : (
                 <img
                   alt="out of stock"
-                  src="/out-of-stock.jpg"
+                  src={outOfStock}
                   width={300}
                   height={300}
                 />

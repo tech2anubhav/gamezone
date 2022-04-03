@@ -116,7 +116,7 @@ const Cart = (props) => {
               <div
                 style={{
                   fontWeight: 500,
-                  color: "#457b9d",
+                  color: "#1289A7",
                 }}
               >
                 {props.page
@@ -189,7 +189,7 @@ const Cart = (props) => {
   };
 
   return (
-    <div style={{ height: !props.page ? "100vh" : "" }}>
+    <div style={{ height: !props.page ? "100vh" : "fill-availble" }}>
       <div
         style={{
           display: "flex",
@@ -212,7 +212,7 @@ const Cart = (props) => {
               justifyContent: "space-between",
               width: "100%",
               alignItems: "center",
-              color: "#457b9d",
+              color: "#1289A7",
               margin: 10,
             }}
           >
@@ -243,12 +243,7 @@ const Cart = (props) => {
           <Button
             variant="contained"
             fullWidth
-            style={{
-              background: "#457b9d",
-              color: "#fff",
-              fontWeight: 600,
-              height: !props.page ? "9%" : "",
-            }}
+            className={classes.submitFull}
             onClick={() =>
               props.page
                 ? history.push(

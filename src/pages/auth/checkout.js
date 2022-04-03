@@ -1,5 +1,6 @@
 import { Grid } from "../../assets/elements";
 import { HomeOutlined } from "../../assets/icons";
+import { registrationLogo } from "../../assets/images";
 import Cart from "../../component/basket/cart";
 import Header from "../../component/Header";
 import MyAddresses from "./myAccount/address";
@@ -29,8 +30,8 @@ export default function Checkout() {
         >
           <img
             alt={""}
-            src="/registrationlogo.png"
-            width="40"
+            src={registrationLogo}
+            width={60}
             style={{ padding: 5 }}
           />
           <span style={{ fontWeight: "bold", fontSize: 20 }}>
@@ -59,7 +60,7 @@ export default function Checkout() {
                     fontWeight: 400,
                     display: "flex",
                     alignItems: "center",
-                    color: "#457b9d",
+                    color: "#1289A7",
                     margin: 7,
                   }}
                 >

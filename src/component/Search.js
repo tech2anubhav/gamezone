@@ -25,10 +25,18 @@ export default function SearchBar() {
     }),
     option: (defaultStyles, { isFocused, isSelected }) => ({
       ...defaultStyles,
-      background: isFocused ? "#457b9d" : "#fff",
-      color: isFocused ? "#fff" : "#457b9d",
+      color: isFocused ? "#fff" : "#1289A7",
       cursor: isFocused ? "pointer" : "",
       fontWeight: isFocused ? 700 : 400,
+      backgroundImage: isFocused
+        ? "linear-gradient(to left, #1289A7  50%, #60a3bc 50%)"
+        : "",
+      backgroundPosition: "0%",
+      backgroundSize: "200%",
+      transition: "0.6s !important",
+      "&:hover": {
+        backgroundPosition: "100%",
+      },
     }),
 
     menuList: (defaultStyles) => ({
@@ -37,7 +45,7 @@ export default function SearchBar() {
     }),
     placeholder: (defaultStyles) => ({
       ...defaultStyles,
-      color: "#457b9d",
+      color: "#1289A7",
     }),
   };
 

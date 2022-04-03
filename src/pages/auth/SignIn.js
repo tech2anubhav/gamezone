@@ -76,7 +76,7 @@ const useStyles = makeStyles((theme) => ({
     fontSize: 14,
     color: "#green",
     "&:hover": {
-      color: "#457b9d",
+      color: "#1289A7",
       cursor: "pointer",
     },
   },
@@ -85,7 +85,7 @@ const useStyles = makeStyles((theme) => ({
     color: "gray",
     textTransform: "none",
     "&:hover": {
-      color: "#457b9d",
+      color: "#1289A7",
     },
   },
 }));
@@ -189,7 +189,7 @@ export default function SignIn() {
                   }}
                 >
                   <TextField
-                    style={{ width: 280, outline: "#457b9d" }}
+                    style={{ width: 280, outline: "#1289A7" }}
                     variant="outlined"
                     margin="normal"
                     required
@@ -203,7 +203,7 @@ export default function SignIn() {
                       startAdornment: (
                         <InputAdornment position="start">
                           {isNaN(inputs.userName) ? (
-                            <Email style={{ color: "#457b9d" }} />
+                            <Email style={{ color: "#1289A7" }} />
                           ) : (
                             "+91 |"
                           )}{" "}
@@ -240,7 +240,7 @@ export default function SignIn() {
                         <InputAdornment position="start">
                           {" "}
                           <Visibility
-                            style={{ color: "#457b9d" }}
+                            style={{ color: "#1289A7" }}
                             onClick={() => setShowPassword(!showPassword)}
                           />{" "}
                         </InputAdornment>
@@ -272,7 +272,7 @@ export default function SignIn() {
                 ) : (
                   <Button
                     style={{
-                      background: "#457b9d",
+                      background: "#1289A7",
                       color: "#FFF",
                       borderRadius: 5,
                       margin: 10,

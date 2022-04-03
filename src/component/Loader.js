@@ -13,7 +13,7 @@ const Loader = ({ height, width, color }) => {
   return (
     <>
       <ScaleLoader
-        color={color ? color : "#457b9d"}
+        color={color ? color : "#1289A7"}
         loading={true}
         css={override}
         height={height ? height : 10}

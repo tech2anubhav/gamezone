@@ -41,7 +41,7 @@ export default function AccountContainer(props) {
                   style={{ display: "flex", alignItems: "flex-end" }}
                   key={index}
                 >
-                  <NavigateNext style={{ color: "#457b9d" }} />
+                  <NavigateNext style={{ color: "#1289A7" }} />
                   <div
                     key={index}
                     className={classes.accountMenuHeadingActive}

@@ -87,7 +87,7 @@ const useStyle = makeStyles((theme) => ({
     },
   },
   secAppbarDesktop: {
-    background: "#457b9d",
+    background: "#1289A7",
     overflow: "hidden",
     display: "none",
     [theme.breakpoints.up("md")]: {
@@ -128,6 +128,16 @@ const useStyle = makeStyles((theme) => ({
     fontSize: 15,
     fontFamily: 'Georgia,Times,"Times New Roman", serif',
     justifyContent: "center",
+  },
+
+  menuDropdown: {
+    "&:hover": {
+      backgroundImage: "linear-gradient(to left, #1289A7  50%, #60a3bc 50%)",
+      backgroundPosition: "0%",
+      backgroundSize: "200%",
+      transition: "0.4s !important",
+      backgroundPosition: "100%",
+    },
   },
 }));
 
@@ -175,9 +185,11 @@ export default function Header(props) {
 
   const fetchAllItemsInCategory = async (cid) => {
     let allItems = [];
-    allItems.push(...consoles.filter((item) => item.categoryid === cid));
-    allItems.push(...games.filter((item) => item.categoryid === cid));
-    allItems.push(...accessories.filter((item) => item.categoryid === cid));
+    allItems = [
+      ...consoles.filter((item) => item.categoryid === cid),
+      ...games.filter((item) => item.categoryid === cid),
+      ...accessories.filter((item) => item.categoryid === cid),
+    ];
     setAllItemsInCategory(allItems);
   };
 
@@ -231,7 +243,7 @@ export default function Header(props) {
               color: "#FFF",
               display: "flex",
               justifyContent: "space-between",
-              alignItems: "flex-end",
+              alignItems: "center",
               cursor: "pointer",
               fontWeight: 600,
               width: 210,
@@ -251,7 +263,11 @@ export default function Header(props) {
             style={{ marginTop: 52 }}
           >
             {allItemsInCategory?.map((item, index) => (
-              <MenuItem key={index} onClick={() => changeItem(item, history)}>
+              <MenuItem
+                className={classes.menuDropdown}
+                key={index}
+                onClick={() => changeItem(item, history)}
+              >
                 {item.subcategoryname}
                 {item.gamename}
                 {item.accessoryname}
@@ -297,7 +313,7 @@ export default function Header(props) {
       open={isMenuOpen}
       onClose={handleMenuClose}
     >
-      {!user?.phone ? (
+      {!user?.token ? (
         <MenuItem onClick={() => history.push("/sign_in")}>Sign In</MenuItem>
       ) : (
         <>
@@ -334,7 +350,6 @@ export default function Header(props) {
           <Badge badgeContent={cartItems?.length} color="secondary">
             <ShoppingBasketOutlined />
           </Badge>
-          <div style={{ fontSize: 14, fontWeight: 500 }}>Cart</div>
         </div>
       </MenuItem>
       <MenuItem>
@@ -353,7 +368,7 @@ export default function Header(props) {
           />
           <span style={{ fontSize: 14, fontWeight: 500 }}>
             {" "}
-            {user?.firstName ? user?.firstName : "Login"}{" "}
+            {user?.firstName ? user?.firstName : null}{" "}
           </span>
         </div>
       </MenuItem>
@@ -367,7 +382,7 @@ export default function Header(props) {
     >
       <AppBar
         position="fixed"
-        style={{ background: "#457b9d", boxShadow: "inherit" }}
+        style={{ background: "#1289A7", boxShadow: "inherit" }}
       >
         <Toolbar>
           <div className={classes.sectionMobile}>
@@ -444,7 +459,7 @@ export default function Header(props) {
               >
                 <Avatar
                   style={{
-                    color: "#457b9d",
+                    color: "#1289A7",
                     background: "#FFF",
                     cursor: "pointer",
                     width: 30,
@@ -480,7 +495,7 @@ export default function Header(props) {
           alignItems: "center",
           marginTop: 64,
           minHeight: 50,
-          background: "#457b9d",
+          background: "#1289A7",
         }}
         className={classes.sectionDesktop}
       >

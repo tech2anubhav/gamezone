@@ -18,7 +18,7 @@ export default function Footer() {
     <div style={{ overflow: "hidden", marginTop: 20 }}>
       <Grid
         container
-        style={{ display: "flex", background: "#457b9d", color: "#fff" }}
+        style={{ display: "flex", background: "#1289A7", color: "#fff" }}
       >
         <FooterBlocks />
         <Divider className={classes.divider} orientation="vertical" />

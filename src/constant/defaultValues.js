@@ -16,7 +16,7 @@ const SamplePrevArrow = (props) => {
         width: 30,
         height: 30,
         marginLeft: 15,
-        background: "#457b9d",
+        background: "#1289A7",
       }}
       onClick={onClick}
     />
@@ -38,7 +38,7 @@ const SampleNextArrow = (props) => {
         width: 30,
         height: 30,
         marginRight: 15,
-        background: "#457b9d",
+        background: "#1289A7",
       }}
       onClick={onClick}
     />

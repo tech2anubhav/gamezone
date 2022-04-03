@@ -1,4 +1,5 @@
 import { alpha, makeStyles } from "@material-ui/core/styles";
+import { Gradient } from "@material-ui/icons";
 
 const useStyles = makeStyles((theme) => ({
   grow: {
@@ -73,7 +74,7 @@ const useStyles = makeStyles((theme) => ({
     },
   },
   secAppbarDesktop: {
-    background: "#457b9d",
+    background: "#1289A7",
     overflow: "hidden",
     display: "none",
     [theme.breakpoints.up("md")]: {
@@ -155,14 +156,14 @@ const useStyles = makeStyles((theme) => ({
     fontWeight: 700,
     letterSpacing: 1,
     "&:hover": {
-      color: "#457b9d",
+      color: "#1289A7",
       cursor: "pointer",
     },
   },
 
   accountMenuHeadingActive: {
     fontSize: 22,
-    color: "#457b9d",
+    color: "#1289A7",
     fontWeight: 700,
     letterSpacing: 1,
   },
@@ -315,7 +316,7 @@ const useStyles = makeStyles((theme) => ({
     justifyContent: "center",
     alignItems: "center",
     border: "2px solid rgb(96, 163, 188)",
-    color: "#457b9d",
+    color: "#1289A7",
     borderRadius: 5,
     height: 30,
     width: 110,
@@ -329,7 +330,7 @@ const useStyles = makeStyles((theme) => ({
   },
 
   tsBtnActive: {
-    background: "#457b9d",
+    background: "#1289A7",
     color: "#FFF",
     fontSize: 14,
     fontWeight: 500,
@@ -337,7 +338,7 @@ const useStyles = makeStyles((theme) => ({
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
-    border: "2px solid #457b9d",
+    border: "2px solid #1289A7",
     borderRadius: 5,
     height: 30,
     width: 110,
@@ -356,20 +357,21 @@ const useStyles = makeStyles((theme) => ({
   },
 
   address: {
-    color: "#457b9d",
+    color: "#1289A7 !important",
+    fontWeight: 500,
   },
 
   editBtnHover: {
-    border: "2px solid #457b9d",
+    border: "2px solid #1289A7",
     background: "#FFF",
-    color: "#457b9d",
+    color: "#1289A7",
     fontWeight: "bold",
     borderRadius: 15,
     width: 80,
     height: 30,
     "&:hover": {
       color: "#FFF",
-      background: "#457b9d",
+      background: "#1289A7",
     },
   },
 
@@ -455,26 +457,38 @@ const useStyles = makeStyles((theme) => ({
   },
 
   submit: {
-    background: "#457b9d !important",
     color: "#fff !important",
     fontSize: 12,
     fontWeight: "bold !important",
+    backgroundImage: "linear-gradient(to left, #1289A7  50%, #60a3bc 50%)",
+    backgroundPosition: "0%",
+    backgroundSize: "200%",
+    transition: "0.4s !important",
+    "&:hover": {
+      backgroundPosition: "100%",
+    },
   },
 
   submitFull: {
     display: "flex !important",
     alignItems: "center",
-    background: "#457b9d !important",
     color: "#fff !important",
     fontSize: 12,
     fontWeight: "bold !important",
     width: "100% !important",
     height: 40,
+    backgroundImage: "linear-gradient(to left, #1289A7  50%, #60a3bc 50%)",
+    backgroundPosition: "0%",
+    backgroundSize: "200%",
+    transition: "0.4s !important",
+    "&:hover": {
+      backgroundPosition: "100%",
+    },
   },
 
   countBtn: {
     color: "#FFF !important",
-    background: "#457b9d !important",
+    background: "#1289A7 !important",
     fontWeight: "bold !important",
     width: "30px !important",
     height: "30px !important",
@@ -503,7 +517,7 @@ const useStyles = makeStyles((theme) => ({
     alignItems: "center !important",
     justifyContent: "center !important",
     borderRadius: "20px !important",
-    background: "#457b9d !important",
+    background: "#1289A7 !important",
     minWidth: "50%",
     color: "#fff !important",
   },
@@ -542,7 +556,7 @@ const useStyles = makeStyles((theme) => ({
 
   closeIcon: {
     border: "outset",
-    background: "#457b9d",
+    background: "#1289A7",
     color: "#fff",
     display: "flex",
     justifyContent: "center",

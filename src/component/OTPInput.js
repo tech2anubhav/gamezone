@@ -162,7 +162,7 @@ export default function OTPInput({ body }) {
         <Button
           variant="contained"
           style={{
-            background: "#457b9d",
+            background: "#1289A7",
             color: "#fff",
             width: "80%",
             margin: 10,

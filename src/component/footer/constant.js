@@ -14,13 +14,13 @@ export default function FooterBlocks() {
   const history = useHistory();
   const categories = useSelector((state) => state?.categories?.data);
   const serviceLinks = [
-    { text: "Terms & Conditions", path: "*" },
-    { text: "FAQ", path: "*" },
+    { text: "Terms & Conditions", path: "/terms_&_conditions" },
+    { text: "FAQ", path: "/faq" },
   ];
   const visitLinks = [
     { text: "Home", path: "/" },
-    { text: "Blog", path: "*" },
-    { text: "Offers", path: "*" },
+    { text: "Blog", path: "/blog" },
+    { text: "Offers", path: "/offers" },
   ];
 
   const footerBlocksFixer = [
@@ -28,7 +28,7 @@ export default function FooterBlocks() {
       heading: "Most Popular Categories",
       links: categories?.map((item) => ({
         text: item.categoryname,
-        path: `/product_list/${item.categoryname}/${item.categoryid})`,
+        path: `/product_list/${item.categoryname}/${item.categoryid}`,
       })),
 
       static: {
