@@ -69,8 +69,8 @@ export default function UserLogin(props) {
   const [msg, setMsg] = useState("");
 
   const handleClick = async () => {
-    var body = { emailid: emailAddress, password: password };
-    var result = await postData("admin/chklogin", body);
+    let body = { emailid: emailAddress, password: password };
+    let result = await postData("admin/chklogin", body);
     if (result.result) {
       props.history.push({ pathname: "/userdashboard" });
     } else {

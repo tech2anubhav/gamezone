@@ -69,8 +69,8 @@ export default function AdminLogin(props) {
   const [msg, setMsg] = useState("");
 
   const handleClick = async () => {
-    var body = { emailid: emailAddress, password: password };
-    var result = await postData("admin/chkadminlogin", body);
+    let body = { emailid: emailAddress, password: password };
+    let result = await postData("admin/chkadminlogin", body);
     if (result.result) {
       props.history.push({ pathname: "/admindashboard" });
     } else {

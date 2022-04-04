@@ -12,7 +12,6 @@
 // import Displayterms from "./Component/Displayterms";
 // import Document from "./Component/Documents";
 // import Displaydocuments from "./Component/Displaydocuments";
-// import PaymentGateWay from "./Component/ClientView/PaymentGateWay";
 // import GamesPicture from "./Component/GamesPicture";
 // import ConsolePicture from "./Component/ConsolePicture";
 import "react-toastify/dist/ReactToastify.css";

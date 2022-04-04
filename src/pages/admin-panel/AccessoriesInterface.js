@@ -54,8 +54,8 @@ export default function AccessoriesInterface(props) {
 
   const handleCategoryChange = async (event) => {
     setCategoryId(event.target.value);
-    var body = { categoryid: event.target.value };
-    var result = await postData(
+    let body = { categoryid: event.target.value };
+    let result = await postData(
       "subcategory/displaysubcategorybycategoryid",
       body
     );
@@ -63,7 +63,7 @@ export default function AccessoriesInterface(props) {
   };
 
   const fetchAllCategory = async () => {
-    var result = await getData("categories/getAll");
+    let result = await getData("categories/getAll");
     setListCategory(result);
   };
   useEffect(function () {
@@ -98,8 +98,8 @@ export default function AccessoriesInterface(props) {
   };
 
   const handleClick = async () => {
-    var error = false;
-    var msg = "<div>";
+    let error = false;
+    let msg = "<div>";
     if (isBlank(categoryId)) {
       error = true;
       msg +=
@@ -149,7 +149,7 @@ export default function AccessoriesInterface(props) {
     if (error) {
       swalhtml(renderHTML(msg));
     } else {
-      var formData = new FormData();
+      let formData = new FormData();
       formData.append("categoryid", categoryId);
       formData.append("subcategoryid", SubCategoryId);
       formData.append("accessoryname", AccessoryName);
@@ -161,8 +161,8 @@ export default function AccessoriesInterface(props) {
       formData.append("rentamt", Rentamt);
       formData.append("offer", offer);
 
-      var config = { headers: { "content-type": "multipart/form-data" } };
-      var result = await postDataAndImage(
+      let config = { headers: { "content-type": "multipart/form-data" } };
+      let result = await postDataAndImage(
         "accessories/addnewaccessories",
         formData,
         config

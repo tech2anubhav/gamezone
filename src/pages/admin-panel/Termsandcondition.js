@@ -69,8 +69,8 @@ export default function Termsandcondition(Props) {
   ];
 
   const handleClick = async () => {
-    var error = false;
-    var msg = "<div>";
+    let error = false;
+    let msg = "<div>";
 
     if (isBlank(conditioned)) {
       error = true;
@@ -82,12 +82,12 @@ export default function Termsandcondition(Props) {
     if (error) {
       swalhtml(renderHTML(msg));
     } else {
-      var formData = new FormData();
+      let formData = new FormData();
 
       formData.append("conditioned", conditioned);
 
-      var config = { headers: { "content-type": "multipart/form-data" } };
-      var result = await postDataAndImage(
+      let config = { headers: { "content-type": "multipart/form-data" } };
+      let result = await postDataAndImage(
         "terms/addconditioned",
         formData,
         config

@@ -39,7 +39,7 @@ export default function ConsolePicture(props) {
   const [listSubCategory, setListSubCategory] = useState([]);
   ///////////////////////multiple file uploader///////////
   const handleClick = async () => {
-    var formData = new FormData();
+    let formData = new FormData();
     formData.append("categoryid", categoryId);
     formData.append("subcategoryid", subcategoryId);
     // eslint-disable-next-line
@@ -47,8 +47,8 @@ export default function ConsolePicture(props) {
       formData.append("pictures" + index, item);
     });
 
-    var config = { headers: { "content-type": "multipart/form-data" } };
-    var result = await postDataAndImage(
+    let config = { headers: { "content-type": "multipart/form-data" } };
+    let result = await postDataAndImage(
       "subcategorypicture/addconsolepic",
       formData,
       config
@@ -70,8 +70,8 @@ export default function ConsolePicture(props) {
 
   const handleCategoryChange = async (event) => {
     setCategoryId(event.target.value);
-    var body = { categoryid: event.target.value };
-    var result = await postData(
+    let body = { categoryid: event.target.value };
+    let result = await postData(
       "subcategory/displaysubcategorybycategoryid",
       body
     );
@@ -79,7 +79,7 @@ export default function ConsolePicture(props) {
   };
 
   const fetchAllCategory = async () => {
-    var result = await getData("categories/getAll");
+    let result = await getData("categories/getAll");
     setListCategory(result);
   };
   useEffect(function () {

@@ -51,7 +51,7 @@ const ModeButton = (props) => {
         marginLeft: 30,
         background: "#fff",
         borderRadius: 20,
-        border: "2px solid #fff",
+        border: `2px solid ${view === "desktop" ? "#fff" : "cyan"}`,
       }}
     >
       {mode === "rent" ? (

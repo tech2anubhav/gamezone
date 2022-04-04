@@ -90,8 +90,8 @@ export default function DisplayAccessories(props) {
   };
 
   const fillSubCategoryByCategoryId = async (cid) => {
-    var body = { categoryid: cid };
-    var result = await postData(
+    let body = { categoryid: cid };
+    let result = await postData(
       "subcategory/displaysubcategorybycategoryid",
       body
     );
@@ -99,7 +99,7 @@ export default function DisplayAccessories(props) {
   };
 
   const fetchAllCategory = async () => {
-    var result = await getData("categories/getAll");
+    let result = await getData("categories/getAll");
     setListCategory(result);
   };
 
@@ -132,8 +132,8 @@ export default function DisplayAccessories(props) {
   };
 
   const handleDelete = async () => {
-    var body = { accessoryid: AccessoryId };
-    var result = await postData("accessories/deleteaccessories", body);
+    let body = { accessoryid: AccessoryId };
+    let result = await postData("accessories/deleteaccessories", body);
     if (result) {
       swal({
         title: "Accessory Deleted Successfully ",
@@ -150,8 +150,8 @@ export default function DisplayAccessories(props) {
   };
 
   const handleClick = async () => {
-    var error = false;
-    var msg = "<div>";
+    let error = false;
+    let msg = "<div>";
     if (isBlank(categoryId)) {
       error = true;
       msg +=
@@ -196,7 +196,7 @@ export default function DisplayAccessories(props) {
     if (error) {
       swalhtml(renderHTML(msg));
     } else {
-      var body = {
+      let body = {
         categoryid: categoryId,
         subcategoryid: subCategoryId,
         accessoryname: AccessoryName,
@@ -209,7 +209,7 @@ export default function DisplayAccessories(props) {
         accessoryid: getRowData.accessoryid,
       };
       alert(JSON.stringify(body));
-      var result = await postData("accessories/editaccessories", body);
+      let result = await postData("accessories/editaccessories", body);
 
       if (result.result) {
         alert(result.result);
@@ -231,12 +231,12 @@ export default function DisplayAccessories(props) {
   };
 
   const handleClickSavePicture = async () => {
-    var formData = new FormData();
+    let formData = new FormData();
     formData.append("accessoryid", AccessoryId);
     formData.append("picture", Picture.bytes);
 
-    var config = { headers: { "content-type": "multipart/form-data" } };
-    var result = await postDataAndImage(
+    let config = { headers: { "content-type": "multipart/form-data" } };
+    let result = await postDataAndImage(
       "accessories/editpicture",
       formData,
       config
@@ -510,7 +510,7 @@ export default function DisplayAccessories(props) {
   //////////////////////////////////////////////////////////////////////////////////
 
   const fetchAllAccessories = async () => {
-    var result = await getData("accessories/displayall");
+    let result = await getData("accessories/displayall");
     setList(result);
   };
 

@@ -61,8 +61,8 @@ export default function Displayterms(props) {
   const [condition, setconditioned] = useState("");
 
   const handleDelete = async () => {
-    var body = { termsid: termsid };
-    var result = await postData("terms/deleteconditioned", body);
+    let body = { termsid: termsid };
+    let result = await postData("terms/deleteconditioned", body);
     if (result) {
       swal({
         title: "Data Deleted Successfully",
@@ -78,8 +78,8 @@ export default function Displayterms(props) {
     }
   };
   const handleClick = async () => {
-    var error = false;
-    var msg = "<div>";
+    let error = false;
+    let msg = "<div>";
     if (isBlank(termsid)) {
       error = true;
       msg +=
@@ -95,9 +95,9 @@ export default function Displayterms(props) {
     if (error) {
       swalhtml(renderHTML(msg));
     } else {
-      var body = { termsid: termsid, conditioned: condition };
+      let body = { termsid: termsid, conditioned: condition };
 
-      var result = await postData("terms/editconditioned", body);
+      let result = await postData("terms/editconditioned", body);
 
       if (result) {
         swal({
@@ -212,7 +212,7 @@ export default function Displayterms(props) {
   };
   ///////////////////////////////////////////////////////////////////
   const fetchAllGame = async () => {
-    var result = await getData("terms/displayall");
+    let result = await getData("terms/displayall");
     setList(result);
   };
   useEffect(function () {

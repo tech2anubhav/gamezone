@@ -1,5 +1,4 @@
 import { alpha, makeStyles } from "@material-ui/core/styles";
-import { Gradient } from "@material-ui/icons";
 
 const useStyles = makeStyles((theme) => ({
   grow: {
@@ -86,6 +85,7 @@ const useStyles = makeStyles((theme) => ({
   secAppbarMobile: {
     background: "#151b39",
     position: "absolute",
+    width: "100%",
     zIndex: 1,
     display: "flex",
     [theme.breakpoints.up("md")]: {
@@ -562,6 +562,30 @@ const useStyles = makeStyles((theme) => ({
     justifyContent: "center",
     alignItems: "center",
     cursor: "pointer",
+  },
+
+  mobileDrawer: {
+    display: "flex !important",
+    flexDirection: "column",
+    width: "calc(100% - 20px)",
+    height: "100vh",
+    position: "fixed !important",
+    zIndex: 10,
+    background: "#fff",
+    top: 60,
+    padding: 10,
+    overflow: "hidden",
+  },
+
+  drawerOption: {
+    color: "#636e72",
+    "&:hover": {
+      color: "#1289A7",
+    },
+  },
+
+  drawerOptionActive: {
+    color: "#1289A7",
   },
 }));
 

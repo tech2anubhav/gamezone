@@ -70,18 +70,6 @@ export default function AddEditModal(props) {
       }));
   };
 
-  // const activateButton = () => {
-  //   if (
-  //     (formFields.name === `${user.firstName} ${user.lastName}` &&
-  //       formFields.email === user.email &&
-  //       formFields.phone === user.phone &&
-  //       formFields.password === user.password) ||
-  //     loading
-  //   )
-  //     return true;
-  //   return false;
-  // };
-
   const handleValidations = () => {
     let error = 0;
     if (!address.addressOne) {

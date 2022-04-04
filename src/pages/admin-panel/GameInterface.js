@@ -78,8 +78,8 @@ export default function GameInterface(props) {
 
   const handleCategoryChange = async (event) => {
     setCategoryId(event.target.value);
-    var body = { categoryid: event.target.value };
-    var result = await postData(
+    let body = { categoryid: event.target.value };
+    let result = await postData(
       "subcategory/displaysubcategorybycategoryid",
       body
     );
@@ -100,7 +100,7 @@ export default function GameInterface(props) {
   };
 
   const fetchAllCategory = async () => {
-    var result = await getData("categories/getAll");
+    let result = await getData("categories/getAll");
     setListCategory(result);
   };
   useEffect(function () {
@@ -135,8 +135,8 @@ export default function GameInterface(props) {
   };
 
   const handleClick = async () => {
-    var error = false;
-    var msg = "<div>";
+    let error = false;
+    let msg = "<div>";
     if (isBlank(categoryId)) {
       error = true;
       msg +=
@@ -186,7 +186,7 @@ export default function GameInterface(props) {
     if (error) {
       swalhtml(renderHTML(msg));
     } else {
-      var formData = new FormData();
+      let formData = new FormData();
       formData.append("categoryid", categoryId);
       formData.append("subcategoryid", SubCategoryId);
       formData.append("gamename", GameName);
@@ -199,8 +199,8 @@ export default function GameInterface(props) {
       formData.append("offer", offer);
       formData.append("slotsavailable", JSON.stringify(slotsAvailable));
 
-      var config = { headers: { "content-type": "multipart/form-data" } };
-      var result = await postDataAndImage("game/addnewgame", formData, config);
+      let config = { headers: { "content-type": "multipart/form-data" } };
+      let result = await postDataAndImage("game/addnewgame", formData, config);
       if (result) {
         swal({
           title: "Game Submitted Successfully",

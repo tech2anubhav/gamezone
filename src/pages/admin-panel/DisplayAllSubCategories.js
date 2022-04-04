@@ -107,8 +107,8 @@ export default function DisplayAllSubCategory(props) {
   };
 
   const handleDelete = async () => {
-    var body = { subcategoryid: subCategoryId };
-    var result = await postData("subcategory/deletesubcategory", body);
+    let body = { subcategoryid: subCategoryId };
+    let result = await postData("subcategory/deletesubcategory", body);
     if (result) {
       swal({
         title: "Sub-Category Deleted Successfully ",
@@ -125,8 +125,8 @@ export default function DisplayAllSubCategory(props) {
   };
 
   const handleClick = async () => {
-    var error = false;
-    var msg = "<div>";
+    let error = false;
+    let msg = "<div>";
     if (isBlank(categoryId)) {
       error = true;
       msg +=
@@ -172,7 +172,7 @@ export default function DisplayAllSubCategory(props) {
     if (error) {
       swalhtml(renderHTML(msg));
     } else {
-      var body = {
+      let body = {
         subcategoryid: subCategoryId,
         categoryid: categoryId,
         subcategoryname: subCategoryName,
@@ -184,7 +184,7 @@ export default function DisplayAllSubCategory(props) {
         rentamt: rentamt,
         offer: offer,
       };
-      var result = await postData("subcategory/editsubcategorydata", body);
+      let result = await postData("subcategory/editsubcategorydata", body);
 
       if (result) {
         swal({
@@ -206,12 +206,12 @@ export default function DisplayAllSubCategory(props) {
   };
 
   const handleClickSaveIcon = async () => {
-    var formData = new FormData();
+    let formData = new FormData();
     formData.append("subcategoryid", subCategoryId);
     formData.append("picture", icon.bytes);
 
-    var config = { headers: { "content-type": "multipart/form-data" } };
-    var result = await postDataAndImage(
+    let config = { headers: { "content-type": "multipart/form-data" } };
+    let result = await postDataAndImage(
       "subcategory/editicon",
       formData,
       config
@@ -227,12 +227,12 @@ export default function DisplayAllSubCategory(props) {
   };
 
   const handleClickSaveAd = async () => {
-    var formData = new FormData();
+    let formData = new FormData();
     formData.append("subcategoryid", subCategoryId);
     formData.append("ad", ad.bytes);
 
-    var config = { headers: { "content-type": "multipart/form-data" } };
-    var result = await postDataAndImage("subcategory/editad", formData, config);
+    let config = { headers: { "content-type": "multipart/form-data" } };
+    let result = await postDataAndImage("subcategory/editad", formData, config);
     if (result) {
       swal({
         title: "Ad Updated Successfully",
@@ -565,11 +565,11 @@ export default function DisplayAllSubCategory(props) {
   //////////////////////////////////////////////////////////////////////////////////
 
   const fetchAllSubCategory = async () => {
-    var result = await getData("subcategory/displayall");
+    let result = await getData("subcategory/displayall");
     setList(result);
   };
   const fetchAllCategory = async () => {
-    var result = await getData("categories/getAll");
+    let result = await getData("categories/getAll");
     setListCategory(result);
   };
 

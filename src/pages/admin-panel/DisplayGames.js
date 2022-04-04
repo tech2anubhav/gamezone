@@ -110,8 +110,8 @@ export default function DisplayGames(props) {
     fillSubCategoryByCategoryId(event.target.value);
   };
   const fillSubCategoryByCategoryId = async (cid) => {
-    var body = { categoryid: cid };
-    var result = await postData(
+    let body = { categoryid: cid };
+    let result = await postData(
       "subcategory/displaysubcategorybycategoryid",
       body
     );
@@ -119,7 +119,7 @@ export default function DisplayGames(props) {
   };
 
   const fetchAllCategory = async () => {
-    var result = await getData("categories/getAll");
+    let result = await getData("categories/getAll");
     setListCategory(result);
   };
 
@@ -152,8 +152,8 @@ export default function DisplayGames(props) {
   };
 
   const handleDelete = async () => {
-    var body = { gameid: GameId };
-    var result = await postData("game/deletegame", body);
+    let body = { gameid: GameId };
+    let result = await postData("game/deletegame", body);
     if (result) {
       swal({
         title: "Game Deleted Successfully ",
@@ -170,8 +170,8 @@ export default function DisplayGames(props) {
   };
 
   const handleClick = async () => {
-    var error = false;
-    var msg = "<div>";
+    let error = false;
+    let msg = "<div>";
     if (isBlank(categoryId)) {
       error = true;
       msg +=
@@ -216,7 +216,7 @@ export default function DisplayGames(props) {
     if (error) {
       swalhtml(renderHTML(msg));
     } else {
-      var body = {
+      let body = {
         categoryid: categoryId,
         subcategoryid: subCategoryId,
         gamename: GameName,
@@ -228,7 +228,7 @@ export default function DisplayGames(props) {
         offer: offer,
         gameid: getRowData.gameid,
       };
-      var result = await postData("game/editgame", body);
+      let result = await postData("game/editgame", body);
 
       if (result) {
         swal({
@@ -249,12 +249,12 @@ export default function DisplayGames(props) {
   };
 
   const handleClickSavePicture = async () => {
-    var formData = new FormData();
+    let formData = new FormData();
     formData.append("gameid", GameId);
     formData.append("picture", Picture.bytes);
 
-    var config = { headers: { "content-type": "multipart/form-data" } };
-    var result = await postDataAndImage("game/editpicture", formData, config);
+    let config = { headers: { "content-type": "multipart/form-data" } };
+    let result = await postDataAndImage("game/editpicture", formData, config);
     if (result) {
       swal({
         title: "Picture Updated Successfully",
@@ -528,7 +528,7 @@ export default function DisplayGames(props) {
   //////////////////////////////////////////////////////////////////////////////////
 
   const fetchAllGame = async () => {
-    var result = await getData("game/displayall");
+    let result = await getData("game/displayall");
     setList(result);
   };
 

@@ -60,8 +60,8 @@ export default function CategoryInterface(props) {
   };
 
   const handleClick = async () => {
-    var error = false;
-    var msg = "<div>";
+    let error = false;
+    let msg = "<div>";
     if (isBlank(categoryName)) {
       error = true;
       msg +=
@@ -92,15 +92,15 @@ export default function CategoryInterface(props) {
     if (error) {
       swalhtml(renderHTML(msg));
     } else {
-      var formData = new FormData();
+      let formData = new FormData();
       formData.append("categoryname", categoryName);
       formData.append("description", categoryDescription);
       formData.append("icon", icon.bytes);
       formData.append("ad", ad.bytes);
 
       formData.append("adstatus", adStatus);
-      var config = { headers: { "content-type": "multipart/form-data" } };
-      var result = await postDataAndImage(
+      let config = { headers: { "content-type": "multipart/form-data" } };
+      let result = await postDataAndImage(
         "categories/addnewcategory",
         formData,
         config

@@ -88,8 +88,8 @@ export default function DisplayAllCategory(props) {
     setIconSaveCancel(true);
   };
   const handleDelete = async () => {
-    var body = { categoryid: categoryID };
-    var result = await postData("categories/", body);
+    let body = { categoryid: categoryID };
+    let result = await postData("categories/", body);
     if (result) {
       swal({
         title: "Category Deleted Successfully",
@@ -106,8 +106,8 @@ export default function DisplayAllCategory(props) {
   };
 
   const handleClick = async () => {
-    var error = false;
-    var msg = "<div>";
+    let error = false;
+    let msg = "<div>";
     if (isBlank(categoryName)) {
       error = true;
       msg +=
@@ -128,14 +128,14 @@ export default function DisplayAllCategory(props) {
     if (error) {
       swalhtml(renderHTML(msg));
     } else {
-      var body = {
+      let body = {
         categoryid: categoryID,
         categoryname: categoryName,
         description: categoryDescription,
         adstatus: adStatus,
       };
 
-      var result = await postData("categories/editcategorydata", body);
+      let result = await postData("categories/editcategorydata", body);
       if (result) {
         swal({
           title: "Category Updated Successfully",
@@ -154,13 +154,13 @@ export default function DisplayAllCategory(props) {
     setAd({ bytes: "", file: `${serverURL}/images/${getRowData.ad}` });
   };
   const handleClickSaveIcon = async () => {
-    var formData = new FormData();
+    let formData = new FormData();
     formData.append("categoryid", categoryID);
 
     formData.append("icon", icon.bytes);
 
-    var config = { headers: { "content-type": "multipart/form-data" } };
-    var result = await postDataAndImage(
+    let config = { headers: { "content-type": "multipart/form-data" } };
+    let result = await postDataAndImage(
       "categories/editicon",
       formData,
       config
@@ -176,13 +176,13 @@ export default function DisplayAllCategory(props) {
   };
 
   const handleClickSaveAd = async () => {
-    var formData = new FormData();
+    let formData = new FormData();
     formData.append("categoryid", categoryID);
 
     formData.append("ad", ad.bytes);
 
-    var config = { headers: { "content-type": "multipart/form-data" } };
-    var result = await postDataAndImage("categories/editad", formData, config);
+    let config = { headers: { "content-type": "multipart/form-data" } };
+    let result = await postDataAndImage("categories/editad", formData, config);
     if (result) {
       swal({
         title: "Ad Updated Successfully",
@@ -430,7 +430,7 @@ export default function DisplayAllCategory(props) {
   ////////////////////////////////////////////////////////////
 
   const fetchAllCategory = async () => {
-    var result = await getData("categories//dispalyallcategory");
+    let result = await getData("categories//dispalyallcategory");
     setList(result);
   };
 

@@ -82,8 +82,8 @@ export default function DisplayConsolePicture(props) {
   };
 
   const handleDelete = async () => {
-    var body = { imageid: imageID };
-    var result = await postData("consolepicture/deleteconsolepicture", body);
+    let body = { imageid: imageID };
+    let result = await postData("consolepicture/deleteconsolepicture", body);
 
     if (result) {
       swal({
@@ -101,8 +101,8 @@ export default function DisplayConsolePicture(props) {
   };
 
   const handleClick = async () => {
-    var error = false;
-    var msg = "<div>";
+    let error = false;
+    let msg = "<div>";
     if (isBlank(categoryId)) {
       error = true;
       msg +=
@@ -119,13 +119,13 @@ export default function DisplayConsolePicture(props) {
     if (error) {
       swalhtml(renderHTML(msg));
     } else {
-      var body = {
+      let body = {
         imageid: imageID,
         categoryid: categoryId,
         subcategoryid: subcategoryId,
       };
 
-      var result = await postData(
+      let result = await postData(
         "consolepicture/editconsolepicturedata",
         body
       );
@@ -145,11 +145,11 @@ export default function DisplayConsolePicture(props) {
   };
 
   const handleClickSaveImage = async () => {
-    var formData = new FormData();
+    let formData = new FormData();
     formData.append("imageid", imageID);
     formData.append("image", image.bytes);
-    var config = { headers: { "content-type": "multipart/form-data" } };
-    var result = await postDataAndImage(
+    let config = { headers: { "content-type": "multipart/form-data" } };
+    let result = await postDataAndImage(
       "consolepicture/editimage",
       formData,
       config
@@ -353,12 +353,12 @@ export default function DisplayConsolePicture(props) {
   ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
   const fetchAllConsolePicture = async () => {
-    var result = await getData("consolepicture/displayall");
+    let result = await getData("consolepicture/displayall");
     setList(result);
   };
 
   const fetchAllCategory = async () => {
-    var result = await getData("categories/displayall");
+    let result = await getData("categories/displayall");
     setListCategory(result);
   };
 
@@ -368,8 +368,8 @@ export default function DisplayConsolePicture(props) {
   };
 
   const fillSubCategoryByCategoryId = async (cid) => {
-    var body = { categoryid: cid };
-    var result = await postData(
+    let body = { categoryid: cid };
+    let result = await postData(
       "subcategory/displaysubcategorybycategoryid",
       body
     );

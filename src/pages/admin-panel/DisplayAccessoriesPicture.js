@@ -84,8 +84,8 @@ export default function DisplayGamesPicture(props) {
   };
 
   const handleDelete = async () => {
-    var body = { imageid: imageID };
-    var result = await postData(
+    let body = { imageid: imageID };
+    let result = await postData(
       "accessoriespicture/deleteaccessoriespicture",
       body
     );
@@ -106,8 +106,8 @@ export default function DisplayGamesPicture(props) {
   };
 
   const handleClick = async () => {
-    var error = false;
-    var msg = "<div>";
+    let error = false;
+    let msg = "<div>";
     if (isBlank(categoryId)) {
       error = true;
       msg +=
@@ -128,14 +128,14 @@ export default function DisplayGamesPicture(props) {
     if (error) {
       swalhtml(renderHTML(msg));
     } else {
-      var body = {
+      let body = {
         imageid: imageID,
         categoryid: categoryId,
         subcategoryid: subcategoryId,
         accessoriesid: accessoriesId,
       };
 
-      var result = await postData(
+      let result = await postData(
         "accessoriespicture/editaccessoriespicturedata",
         body
       );
@@ -155,11 +155,11 @@ export default function DisplayGamesPicture(props) {
   };
 
   const handleClickSaveImage = async () => {
-    var formData = new FormData();
+    let formData = new FormData();
     formData.append("imageid", imageID);
     formData.append("image", image.bytes);
-    var config = { headers: { "content-type": "multipart/form-data" } };
-    var result = await postDataAndImage(
+    let config = { headers: { "content-type": "multipart/form-data" } };
+    let result = await postDataAndImage(
       "accessoriespicture/editimage",
       formData,
       config
@@ -386,12 +386,12 @@ export default function DisplayGamesPicture(props) {
   ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
   const fetchAllAccessoriesPicture = async () => {
-    var result = await getData("accessoriespicture/displayall");
+    let result = await getData("accessoriespicture/displayall");
     setList(result);
   };
 
   const fetchAllCategory = async () => {
-    var result = await getData("categories/displayall");
+    let result = await getData("categories/displayall");
     setListCategory(result);
   };
 
@@ -406,8 +406,8 @@ export default function DisplayGamesPicture(props) {
   };
 
   const fillAccessoriesBySubCategoryId = async (cid) => {
-    var body = { subcategoryid: cid };
-    var result = await postData(
+    let body = { subcategoryid: cid };
+    let result = await postData(
       "accessories/displayallaccessoriesbysubcategoryid",
       body
     );
@@ -415,8 +415,8 @@ export default function DisplayGamesPicture(props) {
   };
 
   const fillSubCategoryByCategoryId = async (cid) => {
-    var body = { categoryid: cid };
-    var result = await postData(
+    let body = { categoryid: cid };
+    let result = await postData(
       "subcategory/displaysubcategorybycategoryid",
       body
     );

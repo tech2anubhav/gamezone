@@ -59,8 +59,8 @@ export default function Displaydocuments(props) {
   const [documents, setdocuments] = useState("");
 
   const handleDelete = async () => {
-    var body = { id: id };
-    var result = await postData("documents/deletedocuments", body);
+    let body = { id: id };
+    let result = await postData("documents/deletedocuments", body);
     if (result) {
       swal({
         title: "Data Deleted Successfully",
@@ -76,8 +76,8 @@ export default function Displaydocuments(props) {
     }
   };
   const handleClick = async () => {
-    var error = false;
-    var msg = "<div>";
+    let error = false;
+    let msg = "<div>";
     if (isBlank(id)) {
       error = true;
       msg +=
@@ -93,8 +93,8 @@ export default function Displaydocuments(props) {
     if (error) {
       swalhtml(renderHTML(msg));
     } else {
-      var body = { id: id, documents: documents };
-      var result = await postData("documents/editdocuments", body);
+      let body = { id: id, documents: documents };
+      let result = await postData("documents/editdocuments", body);
 
       if (result) {
         swal({
@@ -209,7 +209,7 @@ export default function Displaydocuments(props) {
   };
   ///////////////////////////////////////////////////////////////////
   const fetchAllGame = async () => {
-    var result = await getData("documents/displayall");
+    let result = await getData("documents/displayall");
     setList(result);
   };
   useEffect(function () {

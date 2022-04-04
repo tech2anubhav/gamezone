@@ -47,8 +47,8 @@ export default function GamesPicture(props) {
 
   const handleCategoryChange = async (event) => {
     setCategoryId(event.target.value);
-    var body = { categoryid: event.target.value };
-    var result = await postData(
+    let body = { categoryid: event.target.value };
+    let result = await postData(
       "subcategory/displaysubcategorybycategoryid",
       body
     );
@@ -57,13 +57,13 @@ export default function GamesPicture(props) {
 
   const handleSubCategoryChange = async (event) => {
     setSubCategoryId(event.target.value);
-    var body = { subcategoryid: event.target.value };
-    var result = await postData("game/displaygamebysubcategoryid", body);
+    let body = { subcategoryid: event.target.value };
+    let result = await postData("game/displaygamebysubcategoryid", body);
     setListGame(result);
   };
 
   const fetchAllCategory = async () => {
-    var result = await getData("categories/getAll");
+    let result = await getData("categories/getAll");
     setListCategory(result);
   };
   useEffect(function () {
@@ -108,8 +108,8 @@ export default function GamesPicture(props) {
   };
 
   const handleClick = async () => {
-    var error = false;
-    var msg = "<div>";
+    let error = false;
+    let msg = "<div>";
     if (isBlank(categoryId)) {
       error = true;
       msg +=
@@ -136,14 +136,14 @@ export default function GamesPicture(props) {
     if (error) {
       swalhtml(renderHTML(msg));
     } else {
-      var formData = new FormData();
+      let formData = new FormData();
       formData.append("categoryid", categoryId);
       formData.append("subcategoryid", subcategoryId);
       formData.append("gameid", gameId);
       formData.append("image", image.bytes);
 
-      var config = { headers: { "content-type": "multipart/form-data" } };
-      var result = await postDataAndImage(
+      let config = { headers: { "content-type": "multipart/form-data" } };
+      let result = await postDataAndImage(
         "gamepicture/addgamepic",
         formData,
         config

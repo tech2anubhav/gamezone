@@ -133,7 +133,6 @@ const useStyle = makeStyles((theme) => ({
   menuDropdown: {
     "&:hover": {
       backgroundImage: "linear-gradient(to left, #1289A7  50%, #60a3bc 50%)",
-      backgroundPosition: "0%",
       backgroundSize: "200%",
       transition: "0.4s !important",
       backgroundPosition: "100%",
@@ -516,7 +515,10 @@ export default function Header(props) {
       {renderMobileMenu}
       {renderMenu}
 
-      <div className={classes.sectionMobile} style={{ width: "100%" }}>
+      <div
+        className={classes.sectionMobile}
+        style={{ width: "100%", flexDirection: "column" }}
+      >
         <SearchBar />
       </div>
 

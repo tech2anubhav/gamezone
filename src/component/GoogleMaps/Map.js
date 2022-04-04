@@ -98,7 +98,7 @@ export default function MyComponent(props) {
   };
 
   const success = (pos) => {
-    var crd = pos.coords;
+    let crd = pos.coords;
 
     if (!props.lat) {
       let newLat = crd.latitude;
@@ -174,7 +174,7 @@ export default function MyComponent(props) {
   //   return area;
   // }
 
-  useEffect(()=> {
+  useEffect(() => {
     if (!props.area && props.lat && props.lng) {
       Geocode.fromLatLng(props.lat, props.lng).then((response) => {
         const address = response.results[0].formatted_address,
@@ -184,7 +184,7 @@ export default function MyComponent(props) {
         setArea(area);
       });
     }
-  }, [props.lat, props.lng])
+  }, [props.lat, props.lng]);
 
   const SettingSchema = Yup.object().shape({
     latitude: Yup.number().required("Latitude required."),

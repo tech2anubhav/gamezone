@@ -53,7 +53,7 @@ export default function ProductView(props) {
   let dispatch = useDispatch();
 
   const fetchDocuments = async () => {
-    let result = await postData("document/displayall");
+    let result = await getData("document/displayall");
     setDocuments(result[0].documents);
   };
 
