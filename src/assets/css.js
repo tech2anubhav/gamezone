@@ -4,25 +4,37 @@ const useStyles = makeStyles((theme) => ({
   grow: {
     flexGrow: 1,
   },
+
+  flexCenterSpace: {
+    width: "100%",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+
   root: {
     backgroundColor: theme.palette.background.paper,
     width: "100%",
   },
+
   gridContent: {
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
     width: 150,
   },
+
   menuButton: {
     marginRight: theme.spacing(2),
   },
+
   title: {
     display: "none",
     [theme.breakpoints.up("sm")]: {
       display: "block",
     },
   },
+
   search: {
     position: "relative",
     borderRadius: theme.shape.borderRadius,
@@ -38,6 +50,7 @@ const useStyles = makeStyles((theme) => ({
       width: "auto",
     },
   },
+
   searchIcon: {
     padding: theme.spacing(0, 2),
     height: "100%",
@@ -47,9 +60,11 @@ const useStyles = makeStyles((theme) => ({
     alignItems: "center",
     justifyContent: "center",
   },
+
   inputRoot: {
     color: "inherit",
   },
+
   inputInput: {
     padding: theme.spacing(1, 1, 1, 0),
     // vertical padding + font size from searchIcon
@@ -60,18 +75,21 @@ const useStyles = makeStyles((theme) => ({
       width: "20ch",
     },
   },
+
   sectionDesktop: {
     display: "none",
     [theme.breakpoints.up("md")]: {
       display: "flex",
     },
   },
+
   sectionMobile: {
     display: "flex",
     [theme.breakpoints.up("md")]: {
       display: "none",
     },
   },
+
   secAppbarDesktop: {
     background: "#1289A7",
     overflow: "hidden",
@@ -82,6 +100,7 @@ const useStyles = makeStyles((theme) => ({
     borderTop: "5px solid #151b39",
     borderBottom: "5px solid #151b39",
   },
+
   secAppbarMobile: {
     background: "#151b39",
     position: "absolute",
@@ -93,10 +112,12 @@ const useStyles = makeStyles((theme) => ({
     },
     overflow: "hidden",
   },
+
   button: {
     color: "#FFF",
     width: 160,
   },
+
   paperStyles: {
     display: "flex",
     flexDirection: "column",
@@ -109,6 +130,7 @@ const useStyles = makeStyles((theme) => ({
     borderTopLeftRadius: 30,
     borderBottomRightRadius: 30,
   },
+
   paper: {
     padding: theme.spacing(2),
     textAlign: "center",
@@ -117,6 +139,7 @@ const useStyles = makeStyles((theme) => ({
     justifyContent: "space-between",
     alignItems: "center",
   },
+
   imageView: {
     width: 160,
     height: 133,
@@ -132,6 +155,7 @@ const useStyles = makeStyles((theme) => ({
       transition: "all 0.5s ease 0s",
     },
   },
+
   textStyles: {
     fontSize: 22,
     color: "#636e72",
@@ -229,6 +253,8 @@ const useStyles = makeStyles((theme) => ({
     display: "flex",
     flexDirection: "column",
     margin: "20px !important",
+    minHeight: 160,
+    minWidth: 250,
     justifyContent: "space-between",
   },
 
@@ -567,6 +593,7 @@ const useStyles = makeStyles((theme) => ({
   mobileDrawer: {
     display: "flex !important",
     flexDirection: "column",
+    justifyContent: "space-between",
     width: "calc(100% - 20px)",
     height: "100vh",
     position: "fixed !important",
@@ -574,18 +601,59 @@ const useStyles = makeStyles((theme) => ({
     background: "#fff",
     top: 60,
     padding: 10,
-    overflow: "hidden",
+    overflow: "hidden scroll",
+  },
+
+  mobileDrawerItems: {
+    width: "100%",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    flexDirection: "column",
+  },
+
+  mobileDrawerItemButton: {
+    width: "90%",
+    cursor: "pointer",
+    display: "flex !important",
+    alignItems: "center",
+    justifyContent: "space-between !important",
+    backgroundImage: "linear-gradient(to left, #1289A7  50%, #fff 50%)",
+    backgroundPosition: "0%",
+    backgroundSize: "200%",
+    transition: "0.4s !important",
+    "&:hover": {
+      color: "#fff",
+      backgroundPosition: "100%",
+    },
   },
 
   drawerOption: {
     color: "#636e72",
     "&:hover": {
       color: "#1289A7",
+      cursor: "pointer",
     },
   },
 
   drawerOptionActive: {
     color: "#1289A7",
+    cursor: "text",
+  },
+
+  drawerLinks: {
+    marginLeft: 20,
+    marginTop: 20,
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "flex-start",
+    background: "#fff",
+    width: "100%",
+  },
+
+  drawerLink: {
+    marginBottom: 10,
+    cursor: "pointer",
   },
 }));
 

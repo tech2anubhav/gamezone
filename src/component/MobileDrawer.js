@@ -20,229 +20,9 @@ export default function MobileDrawer(props) {
   const accessories = useSelector((state) => state?.accessories?.data);
 
   const [category, setCategory] = useState({ _id: "", name: "" });
-  const [products, setProducts] = useState([]);
   const [productType, setProductType] = useState("");
   const [drawerItems, setDrawerItems] = useState([]);
   const [ind, setInd] = useState(0);
-
-  const productTypes = [
-    {
-      type: "Consoles",
-      icon: category.name.includes("Sony") ? "G2.PNG" : "G1.PNG",
-    },
-    {
-      type: "Games",
-      icon: category.name.includes("Sony") ? "ps31.jpg" : "ps35.jpg",
-    },
-    {
-      type: "Accessories",
-      icon: category.name.includes("Sony")
-        ? "Controller One.jpg"
-        : "nithodrivepro.webp",
-    },
-  ];
-
-  useEffect(() => {
-    if (ind === 0 && categories) {
-      setDrawerItems(categories);
-    } else if (ind === 1) {
-      setDrawerItems(productTypes);
-    } else if (ind === 2) {
-      setDrawerItems(products);
-    } else setDrawerItems([]);
-  }, [ind, categories]);
-
-  const fetchCategoryData = (cId, cName) => {
-    setCategory({ _id: cId, name: cName });
-    setInd(1);
-  };
-
-  const setDrawerItem = (product) => {
-    if (product === "Consoles")
-      setDrawerItems(
-        consoles.filter((item) => item.categoryid === category._id)
-      );
-    else if (product === "Games")
-      setDrawerItems(games.filter((item) => item.categoryid === category._id));
-    else
-      setDrawerItems(
-        accessories.filter((item) => item.categoryid === category._id)
-      );
-
-    setProductType(product);
-    setInd(2);
-  };
-
-  const showCategories = () =>
-    drawerItems?.map((item, index) => (
-      <div
-        style={{
-          width: "100%",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          flexDirection: "column",
-        }}
-        key={index}
-      >
-        <Button
-          className={classes.textStyles2}
-          style={{
-            width: "90%",
-            color: "#000",
-            cursor: "pointer",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-          onClick={() => {
-            if (!ind) {
-              fetchCategoryData(item.categoryid, item.categoryname);
-            } else if (ind === 1) {
-              setDrawerItem(item.type);
-            } else if (ind === 2) {
-              fetchCategoryData(item.categoryid, item.categoryname);
-            }
-          }}
-        >
-          <img
-            alt={!ind ? item.categoryname : ind === 1 ? item.type : ""}
-            src={`${serverURL}/images/${item.icon}`}
-            width="80"
-            height="80"
-          />
-          <span>
-            {ind === 0 ? item.categoryname : ind === 1 ? item.type : ""}
-          </span>
-          <NavigateNext />
-        </Button>
-        {!index ? <hr color={"aliceblue"} width="100%" /> : null}
-      </div>
-    ));
-
-  const showProductTypes = () => (
-    <div
-      style={{
-        width: "100%",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        flexDirection: "column",
-      }}
-    >
-      <Button
-        className={classes.textStyles2}
-        style={{
-          width: "90%",
-          color: "#000",
-          marginRight: 25,
-          cursor: "pointer",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-        }}
-        onClick={() => setDrawerItem("Consoles")}
-      >
-        <img
-          alt={""}
-          src={`${serverURL}/images/${
-            category.name.includes("Sony") ? "G2.PNG" : "G1.PNG"
-          }`}
-          width="80"
-          height="80"
-        />
-        <span>Consoles</span>
-        <NavigateNext />
-      </Button>
-      <hr color={"aliceblue"} width="100%" />
-      <Button
-        className={classes.textStyles2}
-        style={{
-          width: "90%",
-          color: "#000",
-          marginRight: 25,
-          cursor: "pointer",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-        }}
-        onClick={() => setDrawerItem("Accessories")}
-      >
-        <img
-          alt={""}
-          src={`${serverURL}/images/${
-            category.name.includes("Sony")
-              ? "Controller One.jpg"
-              : "nithodrivepro.webp"
-          }`}
-          width="80"
-          height="80"
-        />
-        <span>Accessories</span>
-        <NavigateNext />
-      </Button>
-      <hr color={"aliceblue"} width="100%" />
-      <Button
-        className={classes.textStyles2}
-        style={{
-          width: "90%",
-          color: "#000",
-          marginRight: 25,
-          cursor: "pointer",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-        }}
-        onClick={() => setDrawerItem("Games")}
-      >
-        <img
-          alt={""}
-          src={`${serverURL}/images/${
-            category.name.includes("Sony") ? "ps31.jpg" : "ps35.jpg"
-          }`}
-          width="80"
-          height="80"
-        />
-        <span>Games</span>
-        <NavigateNext />
-      </Button>
-      <hr color={"aliceblue"} width="100%" />
-    </div>
-  );
-
-  const showProducts = () =>
-    products.map((item, index) => (
-      <div style={{ width: "100%" }} key={index}>
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            cursor: "pointer",
-          }}
-          onClick={() => {
-            changeItem(item, history);
-            setDrawer(!drawer);
-          }}
-        >
-          <span>
-            {productType === "Consoles"
-              ? item.subcategoryname
-              : productType === "Games"
-              ? item.gamename
-              : item.accessoryname}
-          </span>
-
-          <img
-            src={`${serverURL}/images/${item.picture}`}
-            width="100px"
-            height="100px"
-            alt={""}
-          />
-        </div>
-        <hr color={"aliceblue"} />
-      </div>
-    ));
 
   const drawerOptions = [
     ["Popular Categories"],
@@ -250,92 +30,134 @@ export default function MobileDrawer(props) {
     ["Popular Categories", category.name, productType],
   ];
 
-  return drawer ? (
-    <div className={classes.mobileDrawer}>
-      <div
-        style={{
-          width: "100%",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-        }}
-      >
-        <ModeButton view="mobile" mode={mode} product={props.product} />
-        <div className={classes.closeIcon} onClick={() => setDrawer(!drawer)}>
-          <CloseIcon />
-        </div>
-      </div>
-      <div
-        className={classes.textStyles2}
-        style={{
-          justifyContent: "flex-start",
-          marginTop: 20,
-        }}
-      >
-        {drawerOptions &&
-          drawerOptions[ind].map((option, index) => (
-            <div
-              style={{
-                display: "flex",
-                cursor: "pointer",
-                alignItems: "center",
-                fontSize: 12,
-              }}
-              key={index}
-            >
-              <span
-                className={
-                  index === ind
-                    ? classes.drawerOptionActive
-                    : classes.drawerOption
-                }
-                onClick={() => setInd(index)}
-              >
-                {option}
-              </span>
-              {ind > 0 && index < drawerOptions[ind].length - 1 && (
-                <NavigateNext style={{ fontSize: 12, margin: "0 5px 0 5px" }} />
-              )}
-            </div>
-          ))}
-      </div>
-      <hr color="#1289A7" width="100%" />
-      {showCategories()}
-      <div style={{ width: "100%" }}>
-        <div
-          style={{
-            marginLeft: 20,
-            marginTop: 20,
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "flex-start",
-            background: "#fff",
-            width: "100%",
+  const productTypes = [
+    {
+      type: "Consoles",
+      picture: category.name.includes("Sony") ? "G2.PNG" : "G1.PNG",
+    },
+    {
+      type: "Games",
+      picture: category.name.includes("Sony") ? "ps31.jpg" : "ps35.jpg",
+    },
+    {
+      type: "Accessories",
+      picture: category.name.includes("Sony")
+        ? "Controller One.jpg"
+        : "nithodrivepro.webp",
+    },
+  ];
+
+  useEffect(() => {
+    if (ind === 0 && categories) setDrawerItems(categories);
+    else if (ind === 1) setDrawerItems(productTypes);
+  }, [ind, categories]); // eslint-disable-line
+
+  const handleSetCategory = (cId, cName) => {
+    setCategory({ _id: cId, name: cName });
+    setInd(1);
+  };
+
+  const handleSetDrawerItems = (productType) => {
+    if (productType === "Consoles")
+      setDrawerItems(
+        consoles.filter((item) => item.categoryid === category._id)
+      );
+    else if (productType === "Games")
+      setDrawerItems(games.filter((item) => item.categoryid === category._id));
+    else
+      setDrawerItems(
+        accessories.filter((item) => item.categoryid === category._id)
+      );
+    setInd(2);
+    setProductType(productType);
+  };
+
+  const renderDrawerItems = () =>
+    drawerItems?.map((item, index) => (
+      <div className={classes.mobileDrawerItems} key={index}>
+        <Button
+          className={classes.mobileDrawerItemButton}
+          onClick={() => {
+            if (!ind) {
+              handleSetCategory(item.categoryid, item.categoryname);
+            } else if (ind === 1) {
+              handleSetDrawerItems(item.type);
+            } else if (ind === 2) {
+              changeItem(item, history);
+              setDrawer(!drawer);
+            }
           }}
         >
-          <a href={() => false} style={{ marginBottom: 10, cursor: "pointer" }}>
-            Order Tracker
-          </a>
-          <a href={() => false} style={{ marginBottom: 10, cursor: "pointer" }}>
-            Help & Customer Service
-          </a>
-          <a href={() => false} style={{ marginBottom: 10, cursor: "pointer" }}>
-            Returns
-          </a>
+          <img
+            alt={!ind ? item.categoryname : ind === 1 ? item.type : ""}
+            src={`${serverURL}/images/${!ind ? item.icon : item.picture}`}
+            width="80"
+            height="80"
+          />
+          <span>
+            {ind === 0
+              ? item.categoryname
+              : ind === 1
+              ? item.type
+              : item.subcategoryname || item.gamename || item.accessoryname}
+          </span>
+          <NavigateNext />
+        </Button>
+        {index !== drawerItems.length - 1 ? (
+          <hr color={"aliceblue"} width="100%" />
+        ) : null}
+      </div>
+    ));
+
+  return drawer ? (
+    <div className={classes.mobileDrawer}>
+      <div>
+        <div className={classes.flexCenterSpace}>
+          <ModeButton view="mobile" mode={mode} product={props.product} />
+          <div className={classes.closeIcon} onClick={() => setDrawer(!drawer)}>
+            <CloseIcon />
+          </div>
+        </div>
+        <div
+          className={classes.textStyles2}
+          style={{
+            justifyContent: "flex-start",
+            marginTop: 20,
+          }}
+        >
+          {drawerOptions &&
+            drawerOptions[ind].map((option, index) => (
+              <div key={index}>
+                <span
+                  className={
+                    index === ind
+                      ? classes.drawerOptionActive
+                      : classes.drawerOption
+                  }
+                  onClick={() => setInd(index)}
+                >
+                  {option}
+                </span>
+                {ind > 0 && index < drawerOptions[ind].length - 1 && (
+                  <NavigateNext
+                    style={{ fontSize: 12, margin: "0 5px 0 5px" }}
+                  />
+                )}
+              </div>
+            ))}
+        </div>
+        <hr color="#1289A7" width="100%" />
+        {renderDrawerItems()}
+      </div>
+      <div>
+        <div className={classes.drawerLinks}>
+          <span className={classes.drawerLink}>Order Tracker</span>
+          <span className={classes.drawerLink}>Help & Customer Service</span>
+          <span className={classes.drawerLink}>Returns</span>
           {!Object.keys(userData).length ? (
-            <a
-              href={() => false}
-              style={{ marginBottom: 10, cursor: "pointer" }}
-            >
-              SignIn
-            </a>
+            <span className={classes.drawerLink}>SignIn</span>
           ) : (
-            <a
-              href={() => false}
-              style={{ marginBottom: 10, cursor: "pointer" }}
-            >
-              My Account
-            </a>
+            <span className={classes.drawerLink}>My Account</span>
           )}
         </div>
       </div>

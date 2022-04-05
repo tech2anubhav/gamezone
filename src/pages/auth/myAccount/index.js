@@ -11,7 +11,7 @@ export default function MyAccount(props) {
     <Grid container spacing={3}>
       {accountCards.map((card, index) => (
         <Card
-          key={index}
+          Key={index}
           heading={card.heading}
           description={card.description}
           image={card.image}

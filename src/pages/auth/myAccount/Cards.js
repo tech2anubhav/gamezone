@@ -5,15 +5,16 @@ import useStyles from "../../../assets/css";
 export default function Card(props) {
   const classes = useStyles();
   const history = useHistory();
-  const { heading, image, description, key, path } = props;
+  const { heading, image, description, Key, path } = props;
 
   return (
-    <Grid item xs={12} sm={4} key={key}>
+    <Grid item xs key={Key}>
       <div
         style={{
           display: "flex",
           height: 100,
           maxwidth: 300,
+          minWidth: 250,
           border: "1px solid cyan",
           borderRadius: 10,
           cursor: "pointer",

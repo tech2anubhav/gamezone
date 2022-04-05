@@ -98,14 +98,14 @@ export default function Footer() {
       </Grid>
       <div className={classes.footerCredits}>
         © 2021{" "}
-        <a
+        <span
           style={{ color: "#000" }}
           target="_blank"
           rel="noreferrer"
           href="http://www.numericinfosystems.in"
         >
           NUMERIC INFOSYSTEM{" "}
-        </a>{" "}
+        </span>{" "}
         <span style={{ color: "#000" }}>Pvt. Ltd. </span>
         All Rights Reserved
       </div>

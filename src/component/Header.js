@@ -136,6 +136,7 @@ const useStyle = makeStyles((theme) => ({
       backgroundSize: "200%",
       transition: "0.4s !important",
       backgroundPosition: "100%",
+      color: "#fff",
     },
   },
 }));
