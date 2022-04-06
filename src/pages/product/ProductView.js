@@ -42,6 +42,7 @@ export default function ProductView(props) {
   const product = useSelector((state) => state?.product?.data);
   const { error } = useSelector((state) => state?.product);
   const { loading } = useSelector((state) => state?.product);
+  const { items } = useSelector((state) => state?.cart);
 
   const [refresh, setRefresh] = useState(false);
   const [startDate, setStartDate] = useState(getCurrentDate());
@@ -71,6 +72,13 @@ export default function ProductView(props) {
     setProductPictures(result);
   };
 
+  const findProductInCart = () => {
+    for (let i = 0; i < items?.length; i++) {
+      if (productName + ` - ${mode}` === items[i].cart_item_id) return items[i];
+    }
+    return [];
+  };
+
   useEffect(() => {
     let body = {};
     if (productType === "accessory")
@@ -84,14 +92,20 @@ export default function ProductView(props) {
     !documents && fetchDocuments();
     !tc && fetchTC();
     fetchProductPictures();
+    product && setImage(product.picture);
+
     window.scrollTo(0, 0);
     // eslint-disable-next-line
   }, [productName]);
 
   useEffect(() => {
-    product && setImage(product.picture);
-    window.scrollTo(0, 0);
-  }, [product]); // eslint-disable-line
+    let itemInCart = findProductInCart();
+    if (itemInCart?.cart_quantity) {
+      setStartDate(
+        mode === "rent" ? itemInCart.start_date : itemInCart.play_date
+      );
+    } else setStartDate(getCurrentDate());
+  }, [mode]); // eslint-disable-line
 
   useEffect(() => {
     if (productType === "console" && mode === "play") {
@@ -315,6 +329,7 @@ export default function ProductView(props) {
 
                   {mode === "rent" ? (
                     <ProductViewRent
+                      findProductInCart={findProductInCart}
                       product={product}
                       productName={productName}
                       startDate={startDate}
@@ -324,6 +339,7 @@ export default function ProductView(props) {
                     />
                   ) : (
                     <ProductViewPlay
+                      findProductInCart={findProductInCart}
                       product={product}
                       productName={productName}
                       startDate={startDate}

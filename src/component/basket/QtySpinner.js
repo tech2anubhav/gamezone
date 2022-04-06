@@ -7,50 +7,49 @@ import Loader from "../Loader";
 export default function QtySpinner({ quantity, onChange, product }) {
   const classes = useStyles();
   const [qty, setQty] = useState(quantity);
+  const [loading, setLoading] = useState(false);
 
-  const { items, loading } = useSelector((state) => state?.cart);
+  const { items } = useSelector((state) => state?.cart);
 
   const handleIncrement = () => {
     setQty(qty + 1);
     onChange(qty + 1);
+    setLoading(true);
   };
 
   const handleDecrement = () => {
     setQty(qty - 1);
     onChange(qty - 1);
+    setLoading(true);
   };
 
   useEffect(() => {
     setQty(quantity);
-    // eslint-disable-next-line
-  }, [product, items]);
+    loading && setLoading(false);
+  }, [product, items]); // eslint-disable-line
 
-  return loading ? (
-    <Loader height={25} width={7} />
-  ) : (
-    <div>
-      {qty === 0 ? (
-        <div
-          style={{
-            alignItems: "center",
-            display: "flex",
-          }}
+  return (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "flex-start",
+      }}
+    >
+      {loading ? (
+        <Button style={{ background: "#fff" }} className={classes.submit}>
+          <Loader height={25} width={7} />
+        </Button>
+      ) : qty === 0 ? (
+        <Button
+          variant="contained"
+          className={classes.submit}
+          onClick={handleIncrement}
         >
-          <Button
-            variant="contained"
-            className={classes.submit}
-            onClick={handleIncrement}
-          >
-            ADD TO CART
-          </Button>
-        </div>
+          ADD TO CART
+        </Button>
       ) : (
-        <div
-          style={{
-            alignItems: "center",
-            display: "flex",
-          }}
-        >
+        <>
           <Avatar onClick={handleDecrement} className={classes.countBtn}>
             -
           </Avatar>
@@ -71,7 +70,7 @@ export default function QtySpinner({ quantity, onChange, product }) {
           >
             +
           </Avatar>
-        </div>
+        </>
       )}
     </div>
   );

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import useStyles from "../../assets/css";
 import { useDispatch, useSelector } from "react-redux";
 import QtySpinner from "../../component/basket/QtySpinner";
@@ -12,6 +12,7 @@ import { updateInCart } from "../../redux/action/cartAction";
 import { Grid, TextField } from "../../assets/elements";
 
 const ProductViewRent = ({
+  findProductInCart,
   product,
   productName,
   startDate,
@@ -36,7 +37,7 @@ const ProductViewRent = ({
     let ed = addDays(duration, sd);
     setEndDate(ed);
     let itemInCart = findProductInCart();
-    if (itemInCart) {
+    if (itemInCart?.cart_quantity) {
       updateItemInCart(
         cartId,
         cartItems,
@@ -91,7 +92,7 @@ const ProductViewRent = ({
     setMsg(`Rent for ${state} is Rs. ${price}`);
 
     let itemInCart = findProductInCart();
-    if (itemInCart) {
+    if (itemInCart?.cart_quantity) {
       updateItemInCart(
         cartId,
         cartItems,
@@ -102,14 +103,6 @@ const ProductViewRent = ({
         token
       );
     }
-  };
-
-  const findProductInCart = () => {
-    for (let i = 0; i < cartItems?.length; i++) {
-      if (productName + " - on rent" === cartItems[i].cart_item_id)
-        return cartItems[i];
-    }
-    return 0;
   };
 
   const handleQtyChange = (quantity) => {
@@ -124,7 +117,7 @@ const ProductViewRent = ({
         dispatch
       );
     } else {
-      if (itemInCart) {
+      if (itemInCart?.cart_quantity) {
         updateItemInCart(
           cartId,
           cartItems,
@@ -137,7 +130,7 @@ const ProductViewRent = ({
         return;
       }
       let item = {};
-      item.cart_item_id = productName + " - on rent";
+      item.cart_item_id = productName + " - rent";
       item.cart_quantity = quantity;
       item.duration = handleDateDifference(endDate);
       item.time = "day";
@@ -149,14 +142,6 @@ const ProductViewRent = ({
       dispatch(updateInCart(cartId, items, token));
     }
   };
-
-  useEffect(() => {
-    let itemInCart = findProductInCart();
-    if (itemInCart) {
-      setStartDate(itemInCart.start_date);
-      setEndDate(itemInCart.end_date);
-    } else setStartDate(getCurrentDate());
-  }, [product]); // eslint-disable-line
 
   const DurationTile = ({ type, rentamt }) => (
     <div

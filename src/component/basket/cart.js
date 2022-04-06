@@ -135,7 +135,7 @@ const Cart = (props) => {
               </div>
               <div style={{ fontSize: 12 }}>
                 {(item.player ? item.player : item.cart_quantity) +
-                  (item.cart_item_id.includes(" - to play") ? "p " : "u ")}
+                  (item.cart_item_id.includes(" - play") ? "p " : "u ")}
                 <b>x</b>{" "}
                 {item.duration +
                   "-" +

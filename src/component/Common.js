@@ -7,7 +7,7 @@ export const changeItem = (
   let ID = "";
   let name = "";
   if (item.product) {
-    mode = item.cart_item_id.includes(" - to play") ? "play" : "rent";
+    mode = item.cart_item_id.includes(" - play") ? "play" : "rent";
     item = item.product;
   }
   if ("gamename" in item) {

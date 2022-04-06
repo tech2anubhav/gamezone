@@ -12,6 +12,7 @@ import { updateInCart } from "../../redux/action/cartAction";
 import { Grid, TextField } from "../../assets/elements";
 
 const ProductViewPlay = ({
+  findProductInCart,
   productName,
   product,
   startDate,
@@ -24,13 +25,6 @@ const ProductViewPlay = ({
   const { cartId } = useSelector((state) => state?.cart);
   const { token } = useSelector((state) => state?.auth?.user);
 
-  const findProductInCart = () => {
-    for (let i = 0; i < cartItems?.length; i++) {
-      if (productName + " - to play" === cartItems[i].cart_item_id)
-        return cartItems[i];
-    }
-    return [];
-  };
   const [player, setPlayer] = useState(findProductInCart().player || 1);
 
   const handleQtyChange = (slots) => {
@@ -39,7 +33,7 @@ const ProductViewPlay = ({
       removeItemFromCart(
         cartItems,
         cartId,
-        `${productName} - to play`,
+        `${productName} - play`,
         token,
         dispatch
       );
@@ -58,7 +52,7 @@ const ProductViewPlay = ({
         return;
       }
       let item = {};
-      item.cart_item_id = productName + " - to play";
+      item.cart_item_id = productName + " - play";
       item.slotsSelected = slots;
       item.duration = slots.length;
       item.player = player;

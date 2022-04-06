@@ -72,7 +72,7 @@ export default function SlotSelector(props) {
               removeItemFromCart(
                 items,
                 cartId,
-                `${productName} - to play`,
+                `${productName} - play`,
                 token,
                 dispatch
               );
