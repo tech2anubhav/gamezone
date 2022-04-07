@@ -23,7 +23,7 @@ import { customerRoutes } from "./routes/customerRoutes";
 import { authRoutes } from "./routes/authRoutes";
 import { useDispatch, useSelector } from "react-redux";
 import { authActionType } from "./redux/constant/authActionType";
-import Home from "./pages";
+import NotFound from "./pages/404";
 
 function App() {
   const dispatch = useDispatch();
@@ -92,7 +92,7 @@ function App() {
         <Switch>
           {authRoute}
           {customerRoute}
-          <Route component={Home} path="*" />
+          <Route component={NotFound} path="*" />
         </Switch>
         <Footer />
       </Suspense>

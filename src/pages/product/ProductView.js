@@ -92,20 +92,23 @@ export default function ProductView(props) {
     !documents && fetchDocuments();
     !tc && fetchTC();
     fetchProductPictures();
-    product && setImage(product.picture);
 
     window.scrollTo(0, 0);
     // eslint-disable-next-line
   }, [productName]);
 
   useEffect(() => {
+    product && setImage(product.picture);
+  }, [product]);
+
+  useEffect(() => {
     let itemInCart = findProductInCart();
-    if (itemInCart?.cart_quantity) {
+    if (itemInCart?.duration) {
       setStartDate(
         mode === "rent" ? itemInCart.start_date : itemInCart.play_date
       );
     } else setStartDate(getCurrentDate());
-  }, [mode]); // eslint-disable-line
+  }, [mode, product]); // eslint-disable-line
 
   useEffect(() => {
     if (productType === "console" && mode === "play") {

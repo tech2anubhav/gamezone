@@ -655,6 +655,17 @@ const useStyles = makeStyles((theme) => ({
     marginBottom: 10,
     cursor: "pointer",
   },
+
+  notFound: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    justifyContent: "center",
+    height: "50vh !important",
+    fontSize: 30,
+    fontWeight: 800,
+    color: "red",
+  },
 }));
 
 export default useStyles;

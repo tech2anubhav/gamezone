@@ -27,7 +27,9 @@ const ProductViewRent = ({
   const { token } = useSelector((state) => state?.auth?.user);
   const rentamt = product?.offer > 0 ? product?.offer : product?.rentamt;
 
-  const [endDate, setEndDate] = useState(addDays(1, getCurrentDate()));
+  const [endDate, setEndDate] = useState(
+    findProductInCart()?.end_date || addDays(1, getCurrentDate())
+  );
   const [msg, setMsg] = useState("");
 
   const handleSelectDate = (e) => {
@@ -37,7 +39,7 @@ const ProductViewRent = ({
     let ed = addDays(duration, sd);
     setEndDate(ed);
     let itemInCart = findProductInCart();
-    if (itemInCart?.cart_quantity) {
+    if (itemInCart?.duration) {
       updateItemInCart(
         cartId,
         cartItems,
@@ -92,7 +94,7 @@ const ProductViewRent = ({
     setMsg(`Rent for ${state} is Rs. ${price}`);
 
     let itemInCart = findProductInCart();
-    if (itemInCart?.cart_quantity) {
+    if (itemInCart?.duration) {
       updateItemInCart(
         cartId,
         cartItems,
@@ -117,7 +119,7 @@ const ProductViewRent = ({
         dispatch
       );
     } else {
-      if (itemInCart?.cart_quantity) {
+      if (itemInCart?.duration) {
         updateItemInCart(
           cartId,
           cartItems,
