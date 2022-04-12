@@ -13,7 +13,7 @@ import {
   TextField,
   Typography,
 } from "../assets/elements";
-import { postData } from "./FetchNodeServices";
+import { postData } from "../../config/index";
 import { LockOutlinedIcon } from "../assets/icons";
 
 function Copyright() {

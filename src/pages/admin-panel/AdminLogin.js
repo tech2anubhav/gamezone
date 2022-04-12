@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Avatar,
   Box,
@@ -13,8 +13,12 @@ import {
   TextField,
   Typography,
 } from "../../assets/elements";
-import { postData } from "./FetchNodeServices";
+import { postData } from "../../config/index";
 import { LockOutlinedIcon } from "../../assets/icons";
+import { useHistory } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { handleAdminLogin } from "../../redux/action/authAction";
+import Loader from "../../component/Loader";
 
 function Copyright() {
   return (
@@ -64,18 +68,22 @@ const useStyles = makeStyles((theme) => ({
 
 export default function AdminLogin(props) {
   const classes = useStyles();
+  const history = useHistory();
+  const dispatch = useDispatch();
+  const { reload, loading } = useSelector((state) => state?.auth);
   const [emailAddress, setEmailAddress] = useState("");
   const [password, setPassword] = useState("");
   const [msg, setMsg] = useState("");
 
-  const handleClick = async () => {
-    let body = { emailid: emailAddress, password: password };
-    let result = await postData("admin/chkadminlogin", body);
-    if (result.result) {
-      props.history.push({ pathname: "/admindashboard" });
-    } else {
-      setMsg("Invalid AdminId/Password.....");
+  useEffect(() => {
+    if (reload) {
+      window.location.reload();
     }
+  }, [reload]);
+
+  const handleLogin = async () => {
+    let body = { email: emailAddress, password: password };
+    dispatch(handleAdminLogin(body));
   };
   return (
     <Grid container component="main" className={classes.root}>
@@ -124,9 +132,10 @@ export default function AdminLogin(props) {
             variant="contained"
             color="primary"
             className={classes.submit}
-            onClick={() => handleClick()}
+            onClick={handleLogin}
+            disabled={loading}
           >
-            Sign In
+            {loading ? <Loader /> : "Sign In"}
           </Button>
           <div style={{ fontWeight: 600, color: "red" }}>{msg}</div>
 

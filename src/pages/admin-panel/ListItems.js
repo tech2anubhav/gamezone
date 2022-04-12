@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import {
   ListItem,
   ListItemIcon,
@@ -31,6 +31,10 @@ export default function ListItems(props) {
     props.setComponent(v);
   };
 
+  useEffect(() => {
+    handleClick(<CategoryInterface />);
+  }, []); // eslint-disable-line
+
   return (
     <div>
       <div>
@@ -62,9 +66,7 @@ export default function ListItems(props) {
           />
         </ListItem>
         <ListItem button>
-          <ListItemIcon>
-            <BarChartIcon />
-          </ListItemIcon>
+          <ListItemIcon>{/* <BarChartIcon /> */}</ListItemIcon>
           <ListItemText
             primary="List Subcategories"
             onClick={() => handleClick(<DisplayAllSubCategory />)}

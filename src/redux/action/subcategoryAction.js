@@ -2,7 +2,7 @@ import { subcategoryActionType } from "../constant/subcategoryActionType";
 import { getData } from "../../config/index";
 import { toast } from "react-toastify";
 
-export const getSubcategories = () => async (dispatch) => {
+export const getConsoles = () => async (dispatch) => {
   dispatch({ type: subcategoryActionType.GET_SUBCATEGORY_REQUEST });
   const subcategories = await getData("subcategory/getAllSubcategories");
   const data = subcategories?.data;

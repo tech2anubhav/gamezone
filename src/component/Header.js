@@ -16,7 +16,7 @@ import { serverURL } from "../config/index";
 import { useDispatch, useSelector } from "react-redux";
 import clsx from "clsx";
 import { getCategories } from "../redux/action/categoryAction";
-import { getSubcategories } from "../redux/action/subcategoryAction";
+import { getConsoles } from "../redux/action/subcategoryAction";
 import { getGames } from "../redux/action/gameAction";
 import { getAccessories } from "../redux/action/accessoryAction";
 import Cart from "./basket/cart";
@@ -220,7 +220,7 @@ export default function Header(props) {
 
   useEffect(() => {
     !categories && dispatch(getCategories());
-    !consoles && dispatch(getSubcategories());
+    !consoles && dispatch(getConsoles());
     !games && dispatch(getGames());
     !accessories && dispatch(getAccessories());
     !localStorage.getItem("mode") &&

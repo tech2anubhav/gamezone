@@ -1,8 +1,8 @@
 import MaterialTable from "material-table";
 import React, { useState, useEffect } from "react";
 import { CloseIcon } from "../../assets/icons";
-import { getData, postData } from "./FetchNodeServices";
-import swalhtml from "@sweetalert/with-react";
+import { getData, postData } from "../../config/index";
+import // swalhtml from "@sweetalert/with-react";
 import swal from "sweetalert";
 import { isBlank } from "./Checks";
 import renderHTML from "react-render-html";
@@ -91,7 +91,7 @@ export default function Displaydocuments(props) {
 
     msg += "</div>";
     if (error) {
-      swalhtml(renderHTML(msg));
+      // swalhtml(renderHTML(msg));
     } else {
       let body = { id: id, documents: documents };
       let result = await postData("documents/editdocuments", body);

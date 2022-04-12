@@ -12,22 +12,16 @@ import {
   TextField,
 } from "../../assets/elements";
 import { PhotoCamera } from "../../assets/icons";
-import swalhtml from "@sweetalert/with-react";
 import swal from "sweetalert";
-import { postDataAndImage } from "./FetchNodeServices";
+import { postDataAndImage } from "../../config/index";
 import { isBlank } from "./Checks";
-import renderHTML from "react-render-html";
 const useStyles = makeStyles((theme) => ({
   root: {
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
-  },
-  subdiv: {
-    padding: 20,
-    width: 700,
-    marginTop: 20,
-    background: "#FFF",
+    width: "100%",
+    padding: 10,
   },
   input: {
     display: "none",
@@ -90,7 +84,7 @@ export default function CategoryInterface(props) {
     }
     msg += "</div>";
     if (error) {
-      swalhtml(renderHTML(msg));
+      // swalhtml(renderHTML(msg));
     } else {
       let formData = new FormData();
       formData.append("categoryname", categoryName);
@@ -117,177 +111,175 @@ export default function CategoryInterface(props) {
 
   return (
     <div className={classes.root}>
-      <div className={classes.subdiv}>
-        <Grid container spacing={1}>
-          <Grid
-            item
-            xs={12}
+      <Grid container spacing={1}>
+        <Grid
+          item
+          xs={12}
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+        >
+          <div
             style={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
+              fontSize: 22,
+              fontWeight: 700,
+              letterSpacing: 2,
+              padding: 20,
             }}
           >
-            <div
-              style={{
-                fontSize: 22,
-                fontWeight: 700,
-                letterSpacing: 2,
-                padding: 20,
-              }}
-            >
-              Category Interface
-            </div>
-          </Grid>
-          <Grid item xs={12}>
-            <TextField
-              onChange={(event) => setCategoryName(event.target.value)}
-              label="Category Name"
-              variant="outlined"
-              fullWidth
-            />
-          </Grid>
-
-          <Grid item xs={12}>
-            <TextField
-              onChange={(event) => setCategoryDescription(event.target.value)}
-              label="Description"
-              variant="outlined"
-              fullWidth
-            />
-          </Grid>
-
-          <Grid item xs={6}>
-            <span style={{ fontSize: 16, fontWeight: 300 }}>
-              Upload Category Icon
-            </span>
-            <input
-              onChange={(event) => handleIcon(event)}
-              accept="image/*"
-              className={classes.input}
-              id="icon-button-file"
-              type="file"
-            />
-            <label htmlFor="icon-button-file">
-              <IconButton
-                color="primary"
-                aria-label="upload picture"
-                component="span"
-              >
-                <PhotoCamera />
-              </IconButton>
-            </label>
-          </Grid>
-          <Grid
-            item
-            xs={12}
-            sm={6}
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-            }}
-          >
-            <Avatar
-              variant="rounded"
-              src={icon.file}
-              style={{ width: 60, height: 60 }}
-            />
-          </Grid>
-
-          <Grid item xs={12} sm={6}>
-            <span style={{ fontSize: 16, fontWeight: 300 }}>
-              Upload Category Ad
-            </span>
-            <input
-              onChange={(event) => handleAd(event)}
-              accept="image/*"
-              className={classes.input}
-              id="icon-button-ad"
-              type="file"
-            />
-            <label htmlFor="icon-button-ad">
-              <IconButton
-                color="primary"
-                aria-label="upload picture"
-                component="span"
-              >
-                <PhotoCamera />
-              </IconButton>
-            </label>
-          </Grid>
-
-          <Grid
-            item
-            xs={12}
-            sm={6}
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-            }}
-          >
-            <Avatar
-              variant="rounded"
-              src={ad.file}
-              style={{ width: 60, height: 60 }}
-            />
-          </Grid>
-
-          <Grid item xs={12}>
-            <FormControl variant="outlined" className={classes.formControl}>
-              <InputLabel id="demo-simple-select-outlined-label">
-                Ad Status
-              </InputLabel>
-              <Select
-                labelId="demo-simple-select-outlined-label"
-                id="demo-simple-select-outlined"
-                //value={age}
-                onChange={(event) => setAdStatus(event.target.value)}
-                label="Ad Status"
-              >
-                <MenuItem value={"Activate"}>Activate</MenuItem>
-                <MenuItem value={"Deactivate"}>Deactivate</MenuItem>
-              </Select>
-            </FormControl>
-          </Grid>
-
-          <Grid
-            item
-            xs={12}
-            sm={6}
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-            }}
-          >
-            <Button
-              onClick={() => handleClick()}
-              fullWidth
-              variant="contained"
-              color="primary"
-            >
-              Save
-            </Button>
-          </Grid>
-
-          <Grid
-            item
-            xs={12}
-            sm={6}
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-            }}
-          >
-            <Button fullWidth variant="contained" color="primary">
-              Reset
-            </Button>
-          </Grid>
+            Category Interface
+          </div>
         </Grid>
-      </div>
+        <Grid item xs={12}>
+          <TextField
+            onChange={(event) => setCategoryName(event.target.value)}
+            label="Category Name"
+            variant="outlined"
+            fullWidth
+          />
+        </Grid>
+
+        <Grid item xs={12}>
+          <TextField
+            onChange={(event) => setCategoryDescription(event.target.value)}
+            label="Description"
+            variant="outlined"
+            fullWidth
+          />
+        </Grid>
+
+        <Grid item xs={6}>
+          <span style={{ fontSize: 16, fontWeight: 300 }}>
+            Upload Category Icon
+          </span>
+          <input
+            onChange={(event) => handleIcon(event)}
+            accept="image/*"
+            className={classes.input}
+            id="icon-button-file"
+            type="file"
+          />
+          <label htmlFor="icon-button-file">
+            <IconButton
+              color="primary"
+              aria-label="upload picture"
+              component="span"
+            >
+              <PhotoCamera />
+            </IconButton>
+          </label>
+        </Grid>
+        <Grid
+          item
+          xs={12}
+          sm={6}
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+        >
+          <Avatar
+            variant="rounded"
+            src={icon.file}
+            style={{ width: 60, height: 60 }}
+          />
+        </Grid>
+
+        <Grid item xs={12} sm={6}>
+          <span style={{ fontSize: 16, fontWeight: 300 }}>
+            Upload Category Ad
+          </span>
+          <input
+            onChange={(event) => handleAd(event)}
+            accept="image/*"
+            className={classes.input}
+            id="icon-button-ad"
+            type="file"
+          />
+          <label htmlFor="icon-button-ad">
+            <IconButton
+              color="primary"
+              aria-label="upload picture"
+              component="span"
+            >
+              <PhotoCamera />
+            </IconButton>
+          </label>
+        </Grid>
+
+        <Grid
+          item
+          xs={12}
+          sm={6}
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+        >
+          <Avatar
+            variant="rounded"
+            src={ad.file}
+            style={{ width: 60, height: 60 }}
+          />
+        </Grid>
+
+        <Grid item xs={12}>
+          <FormControl variant="outlined" className={classes.formControl}>
+            <InputLabel id="demo-simple-select-outlined-label">
+              Ad Status
+            </InputLabel>
+            <Select
+              labelId="demo-simple-select-outlined-label"
+              id="demo-simple-select-outlined"
+              //value={age}
+              onChange={(event) => setAdStatus(event.target.value)}
+              label="Ad Status"
+            >
+              <MenuItem value={"Activate"}>Activate</MenuItem>
+              <MenuItem value={"Deactivate"}>Deactivate</MenuItem>
+            </Select>
+          </FormControl>
+        </Grid>
+
+        <Grid
+          item
+          xs={12}
+          sm={6}
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+        >
+          <Button
+            onClick={() => handleClick()}
+            fullWidth
+            variant="contained"
+            color="primary"
+          >
+            Save
+          </Button>
+        </Grid>
+
+        <Grid
+          item
+          xs={12}
+          sm={6}
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+        >
+          <Button fullWidth variant="contained" color="primary">
+            Reset
+          </Button>
+        </Grid>
+      </Grid>
     </div>
   );
 }

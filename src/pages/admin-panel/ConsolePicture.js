@@ -9,7 +9,7 @@ import {
   Select,
 } from "../../assets/elements";
 import swal from "sweetalert";
-import { postDataAndImage, getData, postData } from "./FetchNodeServices";
+import { postDataAndImage, getData, postData } from "../../config/index";
 import { DropzoneArea } from "material-ui-dropzone";
 
 const useStyles = makeStyles((theme) => ({

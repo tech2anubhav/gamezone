@@ -18,17 +18,18 @@ import {
   Typography,
 } from "../../assets/elements";
 import { CloseIcon, PhotoCamera } from "../../assets/icons";
-import swalhtml from "@sweetalert/with-react";
 import swal from "sweetalert";
-
 import {
   serverURL,
   postData,
   postDataAndImage,
   getData,
-} from "./FetchNodeServices";
+} from "../../config/index";
 import { isBlank } from "./Checks";
 import renderHTML from "react-render-html";
+import { useDispatch, useSelector } from "react-redux";
+import { getCategories } from "../../redux/action/categoryAction";
+import { getConsoles } from "../../redux/action/subcategoryAction";
 const useStyles = makeStyles((theme) => ({
   appBar: {
     position: "relative",
@@ -60,6 +61,8 @@ const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="up" ref={ref} {...props} />;
 });
 export default function DisplayAllCategory(props) {
+  const dispatch = useDispatch();
+  const categories = useSelector((state) => state?.categories?.data);
   const [list, setList] = useState();
   const classes = useStyles();
   ////////////////////////Edit Form////////////////////////
@@ -89,7 +92,7 @@ export default function DisplayAllCategory(props) {
   };
   const handleDelete = async () => {
     let body = { categoryid: categoryID };
-    let result = await postData("categories/", body);
+    let result = await postData("categories/deletecategory", body);
     if (result) {
       swal({
         title: "Category Deleted Successfully",
@@ -126,7 +129,7 @@ export default function DisplayAllCategory(props) {
     msg += "</div>";
 
     if (error) {
-      swalhtml(renderHTML(msg));
+      // swalhtml(renderHTML(msg));
     } else {
       let body = {
         categoryid: categoryID,
@@ -388,7 +391,7 @@ export default function DisplayAllCategory(props) {
 
   const handleClose = () => {
     setOpen(false);
-    fetchAllCategory();
+    // fetchAllCategory();
   };
 
   const showEditDialog = () => {
@@ -429,14 +432,14 @@ export default function DisplayAllCategory(props) {
 
   ////////////////////////////////////////////////////////////
 
-  const fetchAllCategory = async () => {
-    let result = await getData("categories//dispalyallcategory");
-    setList(result);
-  };
+  // const fetchAllCategory = async () => {
+  //   let result = await getData("categories/dispalyallcategory");
+  //   setList(result);
+  // };
 
-  useEffect(function () {
-    fetchAllCategory().then((r) => 0);
-  }, []);
+  useEffect(() => {
+    !categories && dispatch(getCategories());
+  }, []); // eslint-disable-line
 
   function displayALL() {
     return (
@@ -479,7 +482,7 @@ export default function DisplayAllCategory(props) {
             },
             { title: "Status", field: "adstatus" },
           ]}
-          data={list}
+          data={categories}
           actions={[
             {
               icon: "editoutlined",
@@ -501,9 +504,7 @@ export default function DisplayAllCategory(props) {
         alignItems: "center",
       }}
     >
-      <div style={{ width: 900, marginTop: 10, padding: 3 }}>
-        {displayALL()}
-      </div>
+      <div style={{ width: "100%", padding: 10 }}>{displayALL()}</div>
     </div>
   );
 }

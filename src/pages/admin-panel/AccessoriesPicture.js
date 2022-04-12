@@ -7,14 +7,12 @@ import {
   FormControl,
   makeStyles,
   MenuItem,
-  PhotoCamera,
   Select,
   Grid,
 } from "../../assets/elements";
-import swalhtml from "@sweetalert/with-react";
+import { PhotoCamera } from "../../assets/icons";
 import swal from "sweetalert";
-
-import { postDataAndImage, getData, postData } from "./FetchNodeServices";
+import { postDataAndImage, getData, postData } from "../../config/index";
 import { isBlank } from "./Checks";
 import renderHTML from "react-render-html";
 
@@ -138,7 +136,7 @@ export default function AccessoriesPicture(props) {
     msg += "</div>";
 
     if (error) {
-      swalhtml(renderHTML(msg));
+      // swalhtml(renderHTML(msg));
     } else {
       let formData = new FormData();
       formData.append("categoryid", categoryId);

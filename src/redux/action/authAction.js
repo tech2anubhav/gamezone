@@ -248,3 +248,20 @@ export const generateOtp = (body) => async (dispatch) => {
 export const resetOtp = () => async (dispatch) => {
   dispatch({ type: authActionType.RESET_OTP });
 };
+
+export const handleAdminLogin = (body) => async (dispatch) => {
+  dispatch({ type: authActionType.ADMIN_SIGNIN_REQUEST });
+  const response = await postData("admin/login", body);
+  if (response?.status === 200) {
+    const data = response?.data;
+    toast.success(response?.message);
+    dispatch({
+      type: authActionType.ADMIN_SIGNIN_SUCCESS,
+      payload: { data: { ...data, role: "admin" } },
+    });
+  } else {
+    const error = response?.error;
+    dispatch({ type: authActionType.ADMIN_SIGNIN_FAILED, payload: { error } });
+    toast.error(error);
+  }
+};

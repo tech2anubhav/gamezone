@@ -16,7 +16,6 @@ export const authReducer = (state = initialState, { type, payload }) => {
         loading: false,
         error: null,
         reload: true,
-        otp: null,
       });
 
     case authActionType.USER_SIGNIN_REQUEST:
@@ -30,7 +29,6 @@ export const authReducer = (state = initialState, { type, payload }) => {
         user: payload.data,
         error: null,
         reload: true,
-        otp: null,
       });
 
     case authActionType.USER_SIGNIN_FAILED:
@@ -69,7 +67,6 @@ export const authReducer = (state = initialState, { type, payload }) => {
       return (state = {
         ...state,
         loading: false,
-        otp: null,
         error: null,
       });
 
@@ -200,7 +197,6 @@ export const authReducer = (state = initialState, { type, payload }) => {
       return (state = {
         ...state,
         loading: false,
-        otp: payload.otp,
       });
 
     case authActionType.GET_OTP_FAILED:
@@ -214,7 +210,30 @@ export const authReducer = (state = initialState, { type, payload }) => {
       return (state = {
         ...state,
         loading: false,
-        otp: null,
+      });
+
+    case authActionType.ADMIN_SIGNIN_REQUEST:
+      return (state = {
+        ...state,
+        loading: true,
+      });
+
+    case authActionType.ADMIN_SIGNIN_SUCCESS:
+      return (state = {
+        ...state,
+        loading: false,
+        authenticating: false,
+        user: payload.data,
+        error: null,
+        reload: true,
+      });
+
+    case authActionType.ADMIN_SIGNIN_FAILED:
+      return (state = {
+        ...state,
+        loading: false,
+        authenticating: false,
+        error: payload.error,
       });
 
     default:

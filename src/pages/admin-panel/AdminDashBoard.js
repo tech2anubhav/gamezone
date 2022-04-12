@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import clsx from "clsx";
 import {
   AppBar,
@@ -21,24 +22,12 @@ import {
 } from "../../assets/icons";
 import ListItem from "./ListItems";
 
-function Copyright() {
-  return (
-    <Typography variant="body2" color="textSecondary" align="center">
-      {"Copyright © "}
-      <Link color="inherit" href="https://material-ui.com/">
-        Your Website
-      </Link>{" "}
-      {new Date().getFullYear()}
-      {"."}
-    </Typography>
-  );
-}
-
 const drawerWidth = 240;
 
 const useStyles = makeStyles((theme) => ({
   root: {
     display: "flex",
+    width: "100%",
   },
   toolbar: {
     paddingRight: 24, // keep right padding when drawer closed
@@ -98,16 +87,14 @@ const useStyles = makeStyles((theme) => ({
   content: {
     flexGrow: 1,
     height: "100vh",
+    width: "100%",
     overflow: "auto",
   },
-  container: {
-    paddingTop: theme.spacing(4),
-    paddingBottom: theme.spacing(4),
-  },
+  container: { width: "100%" },
   paper: {
-    padding: theme.spacing(2),
     display: "flex",
     overflow: "auto",
+    width: "100%",
     flexDirection: "column",
   },
   fixedHeight: {
@@ -115,10 +102,11 @@ const useStyles = makeStyles((theme) => ({
   },
 }));
 
-export default function AdminDashBoard() {
+export default function AdminDashboard() {
   const classes = useStyles();
-  const [open, setOpen] = React.useState(true);
-  const [view, setView] = React.useState("");
+  const [open, setOpen] = useState(true);
+  const [view, setView] = useState(null);
+  const { user } = useSelector((state) => state?.auth);
 
   const setComponent = (v) => {
     setView(v);
@@ -135,7 +123,7 @@ export default function AdminDashBoard() {
     <div className={classes.root}>
       <CssBaseline />
       <AppBar
-        position="absolute"
+        position="fixed"
         className={clsx(classes.appBar, open && classes.appBarShift)}
       >
         <Toolbar className={classes.toolbar}>
@@ -158,7 +146,7 @@ export default function AdminDashBoard() {
             noWrap
             className={classes.title}
           >
-            Dashboard
+            {user.name}
           </Typography>
           <IconButton color="inherit">
             <Badge badgeContent={4} color="secondary">
@@ -184,13 +172,7 @@ export default function AdminDashBoard() {
       </Drawer>
       <main className={classes.content}>
         <div className={classes.appBarSpacer} />
-        <Container maxWidth="lg" className={classes.container}>
-          {view}
-
-          <Box pt={4}>
-            <Copyright />
-          </Box>
-        </Container>
+        <Container className={classes.container}>{view}</Container>
       </main>
     </div>
   );

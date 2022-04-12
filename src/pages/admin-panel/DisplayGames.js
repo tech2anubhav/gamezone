@@ -20,31 +20,13 @@ import {
 } from "../../assets/elements";
 import swal from "sweetalert";
 import { isBlank } from "./Checks";
-import swalhtml from "@sweetalert/with-react";
 import renderHTML from "react-render-html";
 import {
   serverURL,
   postData,
   postDataAndImage,
   getData,
-} from "./FetchNodeServices";
-import {
-  AppBar,
-  Avatar,
-  Button,
-  Dialog,
-  FormControl,
-  Grid,
-  IconButton,
-  InputLabel,
-  makeStyles,
-  MenuItem,
-  Select,
-  Slide,
-  TextField,
-  Toolbar,
-  Typography,
-} from "../../assets/elements";
+} from "../../config/index";
 
 const useStyles = makeStyles((theme) => ({
   appBar: {
@@ -214,7 +196,7 @@ export default function DisplayGames(props) {
     }
 
     if (error) {
-      swalhtml(renderHTML(msg));
+      // swalhtml(renderHTML(msg));
     } else {
       let body = {
         categoryid: categoryId,

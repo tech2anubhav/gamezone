@@ -1,9 +1,8 @@
 import React, { useState } from "react";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
-import swalhtml from "@sweetalert/with-react";
 import swal from "sweetalert";
-import { postDataAndImage } from "./FetchNodeServices";
+import { postDataAndImage } from "../../config/index";
 import { isBlank } from "./Checks";
 import renderHTML from "react-render-html";
 import { Button, Grid, makeStyles } from "../../assets/elements";
@@ -80,7 +79,7 @@ export default function Termsandcondition(Props) {
 
     msg += "</div>";
     if (error) {
-      swalhtml(renderHTML(msg));
+      // swalhtml(renderHTML(msg));
     } else {
       let formData = new FormData();
 

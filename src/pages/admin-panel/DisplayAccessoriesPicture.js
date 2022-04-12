@@ -17,14 +17,14 @@ import {
 } from "../../assets/elements";
 import React, { useState, useEffect } from "react";
 import { CloseIcon, PhotoCamera } from "../../assets/icons";
-import swalhtml from "@sweetalert/with-react";
+import // swalhtml from "@sweetalert/with-react";
 import swal from "sweetalert";
 import {
   serverURL,
   postDataAndImage,
   getData,
   postData,
-} from "./FetchNodeServices";
+} from "../../config/index";
 import { isBlank } from "./Checks";
 import renderHTML from "react-render-html";
 
@@ -126,7 +126,7 @@ export default function DisplayGamesPicture(props) {
     msg += "</div>";
 
     if (error) {
-      swalhtml(renderHTML(msg));
+      // swalhtml(renderHTML(msg));
     } else {
       let body = {
         imageid: imageID,

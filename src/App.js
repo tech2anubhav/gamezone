@@ -21,6 +21,7 @@ import { ToastContainer } from "react-toastify";
 import Footer from "./component/footer/index";
 import { customerRoutes } from "./routes/customerRoutes";
 import { authRoutes } from "./routes/authRoutes";
+import { adminRoutes } from "./routes/adminRoutes";
 import { useDispatch, useSelector } from "react-redux";
 import { authActionType } from "./redux/constant/authActionType";
 import NotFound from "./pages/404";
@@ -28,9 +29,7 @@ import NotFound from "./pages/404";
 function App() {
   const dispatch = useDispatch();
   const { reload } = useSelector((state) => state?.auth);
-  const { token } = useSelector((state) =>
-    state?.auth?.user ? state.auth.user : ""
-  );
+  const { token, role } = useSelector((state) => state?.auth?.user);
 
   const handleReload = (path) => {
     dispatch({ type: authActionType.TURN_OFF_RELOAD });
@@ -45,7 +44,7 @@ function App() {
         exact={route.exact}
         name={route.name}
         render={(props) =>
-          route.path === "/sign_in" && reload ? (
+          route.path === "/sign_in" && (reload || token) ? (
             <Redirect to={handleReload("/")} />
           ) : route.path === "/sign_up" && reload ? (
             <Redirect to={handleReload("/sign_in")} />
@@ -75,6 +74,28 @@ function App() {
     ) : null;
   });
 
+  const adminRoute = adminRoutes.map((route, index) => {
+    return route.component ? (
+      <Route
+        key={index}
+        path={route.path}
+        exact={route.exact}
+        name={route.name}
+        render={(props) =>
+          !token && route.path !== "/admin/login" ? (
+            <Redirect to={"/admin/login"} />
+          ) : route.path === "/admin/login" &&
+            (reload || token) &&
+            role === "admin" ? (
+            <Redirect to={handleReload("/admin/dashboard")} />
+          ) : (
+            <route.component {...props} title={route.title} />
+          )
+        }
+      />
+    ) : null;
+  });
+
   return (
     <>
       <ToastContainer
@@ -92,6 +113,7 @@ function App() {
         <Switch>
           {authRoute}
           {customerRoute}
+          {adminRoute}
           <Route component={NotFound} path="*" />
         </Switch>
         <Footer />

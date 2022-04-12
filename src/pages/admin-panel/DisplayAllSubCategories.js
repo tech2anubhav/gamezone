@@ -21,14 +21,16 @@ import {
 
 import swal from "sweetalert";
 import { isBlank } from "./Checks";
-import swalhtml from "@sweetalert/with-react";
 import renderHTML from "react-render-html";
 import {
   serverURL,
   postData,
   postDataAndImage,
   getData,
-} from "./FetchNodeServices";
+} from "../../config/index";
+import { useDispatch, useSelector } from "react-redux";
+import { getCategories } from "../../redux/action/categoryAction";
+import { getConsoles } from "../../redux/action/subcategoryAction";
 
 const useStyles = makeStyles((theme) => ({
   appBar: {
@@ -70,7 +72,9 @@ const Transition = React.forwardRef(function Transition(props, ref) {
 });
 
 export default function DisplayAllSubCategory(props) {
-  const [list, setList] = useState();
+  const dispatch = useDispatch();
+  const categories = useSelector((state) => state?.categories?.data);
+  const consoles = useSelector((state) => state?.subcategories?.data);
   const classes = useStyles();
   //////////////////////Edit Form///////////////////////////////////////////////////
   const [categoryId, setCategoryId] = useState("");
@@ -88,7 +92,11 @@ export default function DisplayAllSubCategory(props) {
   const [iconSaveCancel, setIconSaveCancel] = useState(false);
   const [adSaveCancel, setAdSaveCancel] = useState(false);
   const [getRowData, setRowData] = useState([]);
-  const [listCategory, setListCategory] = useState([]);
+
+  useEffect(() => {
+    !categories && dispatch(getCategories());
+    !consoles && dispatch(getConsoles());
+  }, []); // eslint-disable-line
 
   const handleAd = (event) => {
     setAd({
@@ -170,7 +178,7 @@ export default function DisplayAllSubCategory(props) {
     }
 
     if (error) {
-      swalhtml(renderHTML(msg));
+      // swalhtml(renderHTML(msg));
     } else {
       let body = {
         subcategoryid: subCategoryId,
@@ -523,7 +531,6 @@ export default function DisplayAllSubCategory(props) {
 
   const handleClose = () => {
     setOpen(false);
-    fetchAllSubCategory();
   };
 
   const showEditDialog = () => {
@@ -564,29 +571,15 @@ export default function DisplayAllSubCategory(props) {
 
   //////////////////////////////////////////////////////////////////////////////////
 
-  const fetchAllSubCategory = async () => {
-    let result = await getData("subcategory/displayall");
-    setList(result);
-  };
-  const fetchAllCategory = async () => {
-    let result = await getData("categories/getAll");
-    setListCategory(result);
-  };
-
   const showCategory = () => {
-    return listCategory.map((item, index) => {
+    return categories?.map((category, index) => {
       return (
-        <MenuItem key={index} value={item.categoryid}>
-          {item.categoryname}
+        <MenuItem key={index} value={category.categoryid}>
+          {category.categoryname}
         </MenuItem>
       );
     });
   };
-
-  useEffect(function () {
-    fetchAllSubCategory();
-    fetchAllCategory();
-  }, []);
 
   function displayAll() {
     return (
@@ -633,7 +626,7 @@ export default function DisplayAllSubCategory(props) {
             },
             { title: "Status", field: "adstatus" },
           ]}
-          data={list}
+          data={consoles}
           actions={[
             {
               icon: "edit",
@@ -655,9 +648,7 @@ export default function DisplayAllSubCategory(props) {
         alignItem: "center",
       }}
     >
-      <div style={{ width: 900, marginTop: 40, padding: 3 }}>
-        {displayAll()}
-      </div>
+      <div style={{ width: "100%" }}>{displayAll()}</div>
     </div>
   );
 }

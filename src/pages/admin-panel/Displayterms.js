@@ -13,9 +13,9 @@ import {
   Toolbar,
   Typography,
 } from "../../assets/elements";
-import { getData, postData } from "./FetchNodeServices";
+import { getData, postData } from "../../config/index";
 
-import swalhtml from "@sweetalert/with-react";
+import // swalhtml from "@sweetalert/with-react";
 import swal from "sweetalert";
 
 import { isBlank } from "./Checks";
@@ -93,7 +93,7 @@ export default function Displayterms(props) {
 
     msg += "</div>";
     if (error) {
-      swalhtml(renderHTML(msg));
+      // swalhtml(renderHTML(msg));
     } else {
       let body = { termsid: termsid, conditioned: condition };
 

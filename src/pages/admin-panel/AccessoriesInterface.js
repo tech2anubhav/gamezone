@@ -14,9 +14,11 @@ import {
 import swal from "sweetalert";
 import { PhotoCamera } from "../../assets/icons";
 import { isBlank } from "./Checks";
-import swalhtml from "@sweetalert/with-react";
-import renderHTML from "react-render-html";
-import { getData, postDataAndImage, postData } from "./FetchNodeServices";
+import { postDataAndImage } from "../../config/index";
+import { useDispatch, useSelector } from "react-redux";
+import { getCategories } from "../../redux/action/categoryAction";
+import { getConsoles } from "../../redux/action/subcategoryAction";
+import { getAccessories } from "../../redux/action/accessoryAction";
 
 const useStyles = makeStyles((theme) => ({
   root: {
@@ -38,6 +40,10 @@ const useStyles = makeStyles((theme) => ({
 
 export default function AccessoriesInterface(props) {
   const classes = useStyles();
+  const dispatch = useDispatch();
+  const categories = useSelector((state) => state?.categories?.data);
+  const consoles = useSelector((state) => state?.subcategories?.data);
+  const accessories = useSelector((state) => state?.accessories?.data);
   const [categoryId, setCategoryId] = useState("");
   const [SubCategoryId, setSubCategoryId] = useState("");
   const [AccessoryName, setAccessoryName] = useState("");
@@ -49,29 +55,18 @@ export default function AccessoriesInterface(props) {
   const [Rentamt, setRentamt] = useState("");
   const [offer, setOffer] = useState("");
 
-  const [listCategory, setListCategory] = useState([]);
-  const [listSubCategory, setListSubCategory] = useState([]);
+  useEffect(() => {
+    !categories && dispatch(getCategories());
+    !consoles && dispatch(getConsoles());
+    !accessories && dispatch(getAccessories());
+  }, []); // eslint-disable-line
 
   const handleCategoryChange = async (event) => {
     setCategoryId(event.target.value);
-    let body = { categoryid: event.target.value };
-    let result = await postData(
-      "subcategory/displaysubcategorybycategoryid",
-      body
-    );
-    setListSubCategory(result);
   };
-
-  const fetchAllCategory = async () => {
-    let result = await getData("categories/getAll");
-    setListCategory(result);
-  };
-  useEffect(function () {
-    fetchAllCategory();
-  }, []);
 
   const fillCategory = () => {
-    return listCategory.map((item, index) => {
+    return categories?.map((item, index) => {
       return (
         <MenuItem key={index} value={item.categoryid}>
           {item.categoryname}
@@ -81,13 +76,15 @@ export default function AccessoriesInterface(props) {
   };
 
   const fillSubCategory = () => {
-    return listSubCategory.map((item, index) => {
-      return (
-        <MenuItem key={index} value={item.subcategoryid}>
-          {item.subcategoryname}
-        </MenuItem>
-      );
-    });
+    return consoles
+      ?.filter((console) => console.categoryid === categoryId)
+      .map((item, index) => {
+        return (
+          <MenuItem key={index} value={item.subcategoryid}>
+            {item.subcategoryname}
+          </MenuItem>
+        );
+      });
   };
 
   const handlePicture = (event) => {
@@ -147,7 +144,7 @@ export default function AccessoriesInterface(props) {
     }
 
     if (error) {
-      swalhtml(renderHTML(msg));
+      // swalhtml(renderHTML(msg));
     } else {
       let formData = new FormData();
       formData.append("categoryid", categoryId);

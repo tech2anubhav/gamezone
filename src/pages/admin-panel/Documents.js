@@ -1,10 +1,9 @@
 import React, { useState } from "react";
 import { Button, Grid, makeStyles } from "../../assets/elements";
-import swalhtml from "@sweetalert/with-react";
 import swal from "sweetalert";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
-import { postDataAndImage } from "./FetchNodeServices";
+import { postDataAndImage } from "../../config/index";
 import { isBlank } from "./Checks";
 import renderHTML from "react-render-html";
 
@@ -85,7 +84,7 @@ export default function Documents(Props) {
 
     msg += "</div>";
     if (error) {
-      swalhtml(renderHTML(msg));
+      // swalhtml(renderHTML(msg));
     } else {
       let formData = new FormData();
 

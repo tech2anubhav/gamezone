@@ -2,9 +2,8 @@ import React, { useState, useEffect } from "react";
 import { PhotoCamera } from "../../assets/icons";
 import swal from "sweetalert";
 import { isBlank } from "./Checks";
-import swalhtml from "@sweetalert/with-react";
 import renderHTML from "react-render-html";
-import { getData, postDataAndImage, postData } from "./FetchNodeServices";
+import { getData, postDataAndImage, postData } from "../../config/index";
 import {
   Avatar,
   Button,
@@ -184,7 +183,7 @@ export default function GameInterface(props) {
     }
 
     if (error) {
-      swalhtml(renderHTML(msg));
+      // swalhtml(renderHTML(msg));
     } else {
       let formData = new FormData();
       formData.append("categoryid", categoryId);

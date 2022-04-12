@@ -6,6 +6,7 @@ import {
   Button,
   Dialog,
   FormControl,
+  Grid,
   IconButton,
   InputLabel,
   makeStyles,
@@ -19,14 +20,11 @@ import {
 import { CloseIcon, PhotoCamera } from "../../assets/icons";
 import swal from "sweetalert";
 import { isBlank } from "./Checks";
-import swalhtml from "@sweetalert/with-react";
-import renderHTML from "react-render-html";
-import {
-  serverURL,
-  postData,
-  postDataAndImage,
-  getData,
-} from "./FetchNodeServices";
+import { serverURL, postData, postDataAndImage } from "../../config/index";
+import { useDispatch, useSelector } from "react-redux";
+import { getCategories } from "../../redux/action/categoryAction";
+import { getConsoles } from "../../redux/action/subcategoryAction";
+import { getAccessories } from "../../redux/action/accessoryAction";
 
 const useStyles = makeStyles((theme) => ({
   appBar: {
@@ -65,8 +63,11 @@ const Transition = React.forwardRef(function Transition(props, ref) {
 });
 
 export default function DisplayAccessories(props) {
-  const [list, setList] = useState();
   const classes = useStyles();
+  const dispatch = useDispatch();
+  const categories = useSelector((state) => state?.categories?.data);
+  const consoles = useSelector((state) => state?.subcategories?.data);
+  const accessories = useSelector((state) => state?.accessories?.data);
   //////////////////////Edit Form///////////////////////////////////////////////////
   const [categoryId, setCategoryId] = useState("");
   const [subCategoryId, setSubCategoryId] = useState("");
@@ -80,31 +81,14 @@ export default function DisplayAccessories(props) {
   const [Rentamt, setRentamt] = useState("");
   const [PictureSaveCancel, setPictureSaveCancel] = useState(false);
   const [getRowData, setRowData] = useState([]);
-  const [listCategory, setListCategory] = useState([]);
   const [offer, setOffer] = useState("");
-  const [listSubCategory, setListSubCategory] = useState([]);
 
   const handleCategoryChange = async (event) => {
     setCategoryId(event.target.value);
-    fillSubCategoryByCategoryId(event.target.value);
-  };
-
-  const fillSubCategoryByCategoryId = async (cid) => {
-    let body = { categoryid: cid };
-    let result = await postData(
-      "subcategory/displaysubcategorybycategoryid",
-      body
-    );
-    setListSubCategory(result);
-  };
-
-  const fetchAllCategory = async () => {
-    let result = await getData("categories/getAll");
-    setListCategory(result);
   };
 
   const fillCategory = () => {
-    return listCategory.map((item, index) => {
+    return categories.map((item, index) => {
       return (
         <MenuItem key={index} value={item.categoryid}>
           {item.categoryname}
@@ -114,13 +98,15 @@ export default function DisplayAccessories(props) {
   };
 
   const fillSubCategory = () => {
-    return listSubCategory.map((item, index) => {
-      return (
-        <MenuItem key={index} value={item.subcategoryid}>
-          {item.subcategoryname}
-        </MenuItem>
-      );
-    });
+    return consoles
+      ?.filter((console) => console.categoryid === categoryId)
+      .map((item, index) => {
+        return (
+          <MenuItem key={index} value={item.subcategoryid}>
+            {item.subcategoryname}
+          </MenuItem>
+        );
+      });
   };
 
   const handlePicture = (event) => {
@@ -194,7 +180,7 @@ export default function DisplayAccessories(props) {
     }
 
     if (error) {
-      swalhtml(renderHTML(msg));
+      // swalhtml(renderHTML(msg));
     } else {
       let body = {
         categoryid: categoryId,
@@ -218,7 +204,6 @@ export default function DisplayAccessories(props) {
           icon: "success",
           dangerMode: true,
         });
-        fetchAllAccessories();
       }
     }
   };
@@ -448,12 +433,18 @@ export default function DisplayAccessories(props) {
   //////////////////////////////////////////////////////////////////////////////////
 
   //////////////////////Edit Dialoge////////////////////////////////////////////////
+
+  useEffect(() => {
+    !categories && dispatch(getCategories());
+    !consoles && dispatch(getConsoles());
+    !accessories && dispatch(getAccessories());
+  }, []); // eslint-disable-line
+
   const [open, setOpen] = React.useState(false);
   const handleClickOpen = (rowData) => {
     setRowData(rowData);
     setOpen(true);
     setCategoryId(rowData.categoryid);
-    fillSubCategoryByCategoryId(rowData.categoryid);
     setSubCategoryId(rowData.subcategoryid);
     setAccessoryId(rowData.accessoryid);
     setAccessoryName(rowData.accessoryname);
@@ -468,7 +459,6 @@ export default function DisplayAccessories(props) {
 
   const handleClose = () => {
     setOpen(false);
-    fetchAllAccessories();
   };
 
   const showEditDialog = () => {
@@ -509,16 +499,6 @@ export default function DisplayAccessories(props) {
 
   //////////////////////////////////////////////////////////////////////////////////
 
-  const fetchAllAccessories = async () => {
-    let result = await getData("accessories/displayall");
-    setList(result);
-  };
-
-  useEffect(function () {
-    fetchAllAccessories();
-    fetchAllCategory();
-  }, []);
-
   function displayAll() {
     return (
       <div>
@@ -549,7 +529,7 @@ export default function DisplayAccessories(props) {
               ),
             },
           ]}
-          data={list}
+          data={accessories}
           actions={[
             {
               icon: "edit",

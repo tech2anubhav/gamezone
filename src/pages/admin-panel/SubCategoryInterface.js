@@ -14,9 +14,11 @@ import {
 } from "../../assets/elements";
 import swal from "sweetalert";
 import { isBlank } from "./Checks";
-import swalhtml from "@sweetalert/with-react";
 import renderHTML from "react-render-html";
-import { getData, postDataAndImage } from "./FetchNodeServices";
+import { getData, postDataAndImage } from "../../config/index";
+import { useDispatch, useSelector } from "react-redux";
+import { getCategories } from "../../redux/action/categoryAction";
+import { getConsoles } from "../../redux/action/subcategoryAction";
 
 const useStyles = makeStyles((theme) => ({
   root: {
@@ -36,6 +38,9 @@ const useStyles = makeStyles((theme) => ({
   },
 }));
 export default function SubCategoryInterface(props) {
+  const dispatch = useDispatch();
+  const categories = useSelector((state) => state?.categories?.data);
+  const consoles = useSelector((state) => state?.consoles?.data);
   const classes = useStyles();
   const [categoryId, setCategoryId] = useState("");
   const [SubCategoryName, setSubCategoryName] = useState("");
@@ -49,18 +54,13 @@ export default function SubCategoryInterface(props) {
   const [rentamt, setRentamt] = useState("");
   const [offer, setOffer] = useState("");
 
-  const [listCategory, setListCategory] = useState([]);
-
-  const fetchAllCategory = async () => {
-    let result = await getData("categories/getAll");
-    setListCategory(result);
-  };
-  useEffect(function () {
-    fetchAllCategory();
-  }, []);
+  useEffect(() => {
+    !categories && dispatch(getCategories());
+    !consoles && dispatch(getConsoles());
+  }, []); // eslint-disable-line
 
   const showCategory = () => {
-    return listCategory.map((item, index) => {
+    return categories?.map((item, index) => {
       return (
         <MenuItem key={index} value={item.categoryid}>
           {item.categoryname}
@@ -139,7 +139,7 @@ export default function SubCategoryInterface(props) {
     }
 
     if (error) {
-      swalhtml(renderHTML(msg));
+      // swalhtml(renderHTML(msg));
     } else {
       let formData = new FormData();
       formData.append("categoryid", categoryId);
